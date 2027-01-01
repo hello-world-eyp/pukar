@@ -911,4 +911,115 @@ describe('Discard Pickup Optimization & Incidents (Game 1 & Game 2 Scenarios)', 
       expect(decideSmartChachaTurn(stateWithMeld as GameState, 2, memory).drawAction.type).toBe('TAKE_DISCARD');
     });
   });
+
+  describe('Fast Chachi Personality Nuances', () => {
+    it('prefers throwing out an unconnected rank 3 card over other deadwood', () => {
+      const memory = createInitialBotMemory();
+      const state: any = {
+        round: 1,
+        phase: 'DISCARD',
+        turnPhase: 'DISCARD',
+        roundStatus: 'PLAYING',
+        playerCount: 4,
+        currentPlayerIndex: 1,
+        players: [
+          { id: 'p0', name: 'You', team: 'A', hand: [makeCard('a1', 'DIAMONDS', 6)] },
+          {
+            id: 'p1',
+            name: 'Chachi',
+            team: 'B',
+            hand: [
+              makeCard('h3', 'HEARTS', 3), // Unconnected 3 -> Chachi hates it!
+              makeCard('c8', 'CLUBS', 8),
+              makeCard('d12', 'DIAMONDS', 12),
+            ],
+          },
+          { id: 'p2', name: 'Sid', team: 'A', hand: [makeCard('a2', 'DIAMONDS', 7)] },
+          { id: 'p3', name: 'Harsh', team: 'B', hand: [makeCard('b1', 'SPADES', 9)] },
+        ],
+        melds: { A: [], B: [] },
+        hasOpened: { A: false, B: false },
+        discardPile: [],
+        stockDeck: [makeCard('stock1', 'CLUBS', 5)],
+        pukarPool: [makeCard('p1', 'HEARTS', 14)],
+      };
+
+      const plan = decideBotTurn(state as GameState, 1, 'fast_chachi', memory);
+      expect(plan.discardAction.cardId).toBe('h3');
+    });
+
+    it('keeps a rank 3 when it directly connects in her own hand/sequence OR in an opponent sequence', () => {
+      const memory = createInitialBotMemory();
+      const stateOwnConnect: any = {
+        round: 1,
+        phase: 'DISCARD',
+        turnPhase: 'DISCARD',
+        roundStatus: 'PLAYING',
+        playerCount: 4,
+        currentPlayerIndex: 1,
+        players: [
+          { id: 'p0', name: 'You', team: 'A', hand: [makeCard('a1', 'DIAMONDS', 6)] },
+          {
+            id: 'p1',
+            name: 'Chachi',
+            team: 'B',
+            hand: [
+              makeCard('h3', 'HEARTS', 3), // Directly connects with h4
+              makeCard('h4', 'HEARTS', 4),
+              makeCard('c8', 'CLUBS', 8),
+            ],
+          },
+          { id: 'p2', name: 'Sid', team: 'A', hand: [makeCard('a2', 'DIAMONDS', 7)] },
+          { id: 'p3', name: 'Harsh', team: 'B', hand: [makeCard('b1', 'SPADES', 9)] },
+        ],
+        melds: { A: [], B: [] },
+        hasOpened: { A: false, B: false },
+        discardPile: [],
+        stockDeck: [makeCard('stock1', 'CLUBS', 5)],
+        pukarPool: [makeCard('p1', 'HEARTS', 14)],
+      };
+
+      expect(decideBotTurn(stateOwnConnect as GameState, 1, 'fast_chachi', memory).discardAction.cardId).toBe('c8');
+
+      // Opponent has 4♥-5♥-6♥ run -> h3 directly connects to opponent sequence, so Chachi does NOT throw it!
+      const oppHeartsRun: Meld = {
+        id: 'meld-opp-hearts',
+        team: 'A',
+        type: 'RUN',
+        suit: 'HEARTS',
+        cards: [makeCard('mh4', 'HEARTS', 4), makeCard('mh5', 'HEARTS', 5), makeCard('mh6', 'HEARTS', 6)],
+        slots: [4, 5, 6].map((r) => ({
+          card: makeCard(`mh${r}`, 'HEARTS', r as Rank),
+          representedRank: r,
+          representedSuit: 'HEARTS' as const,
+          isWildcard: false,
+        })),
+        isPure: true,
+        isClean: false,
+        isPure13: false,
+        points: 0,
+      };
+      const stateOppConnect: any = {
+        ...stateOwnConnect,
+        players: [
+          stateOwnConnect.players[0],
+          {
+            id: 'p1',
+            name: 'Chachi',
+            team: 'B',
+            hand: [
+              makeCard('h3', 'HEARTS', 3),
+              makeCard('c8', 'CLUBS', 8),
+              makeCard('d11', 'DIAMONDS', 11),
+            ],
+          },
+          stateOwnConnect.players[2],
+          stateOwnConnect.players[3],
+        ],
+        melds: { A: [oppHeartsRun], B: [] },
+      };
+
+      expect(decideBotTurn(stateOppConnect as GameState, 1, 'fast_chachi', memory).discardAction.cardId).not.toBe('h3');
+    });
+  });
 });

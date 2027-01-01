@@ -10,6 +10,7 @@
  */
 import { GameAction, GameState, Team } from '../../types';
 import { BotMemory, BotTurnPlan } from '../types';
+import { canAddCardsToMeld } from '../../meld-validator';
 import {
   findBestMeldPlan,
   evaluateDeadwoodAndDiscard,
@@ -158,7 +159,32 @@ export function decideFastChachiTurn(
     }
   );
 
+  // Personality nuance: Fast Chachi really hates the rank 3 card!
+  // Unless a 3 directly connects in her own hand/team sequence or an opponent's sequence,
+  // she prefers throwing it out over other discards.
+  const candidatePool = remainingHand.length > 0 ? remainingHand : hand;
+  const hatedThreeToDiscard = candidatePool.find((c) => {
+    if (c.rank !== 3) return false;
+    if (disallowedCardId && c.id === disallowedCardId) return false;
+
+    const connectsInOwnHand = candidatePool.some(
+      (other) =>
+        other.id !== c.id &&
+        other.suit === c.suit &&
+        Math.abs(other.rank - 3) <= 1
+    );
+    const connectsToTeamMeld = myTeamMelds.some((m) =>
+      canAddCardsToMeld(m, [c]).valid
+    );
+    const connectsToOpponentMeld = opponentMelds.some((m) =>
+      canAddCardsToMeld(m, [c]).valid
+    );
+
+    return !connectsInOwnHand && !connectsToTeamMeld && !connectsToOpponentMeld;
+  });
+
   const cardToDiscard =
+    hatedThreeToDiscard ||
     discardEval.recommendedDiscard ||
     remainingHand.find((c) => !disallowedCardId || c.id !== disallowedCardId) ||
     hand.find((c) => !disallowedCardId || c.id !== disallowedCardId) ||
