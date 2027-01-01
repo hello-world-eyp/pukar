@@ -1,6 +1,6 @@
 {
   "0": "react",
-  "1": "vitest",
+  "1": "engine/types.ts",
   "2": "RoomManager",
   "3": "TableMeldBoard.tsx",
   "4": "SanitizedGameState",
@@ -10,10 +10,11 @@
   "21": "Game Rules & Mechanics",
   "22": "Design Specification: Pukar Multiplayer (LAN & Online)",
   "23": "server.ts",
-  "24": "App",
+  "24": "vitest",
   "25": "3. Game Rules & Formal Specification",
   "26": "room-manager.ts",
   "27": "useMultiplayerGame.test.ts",
+  "28": "MockResizeObserver",
   "29": "App.tsx",
   "30": "build-royal-heritage-deck.py",
   "31": "CLAUDE.md",
@@ -22,6 +23,5 @@
   "34": "PlayerHand.tsx",
   "35": "PukarSlamOverlay.tsx",
   "36": "Global Constraints",
-  "40": "Team",
-  "41": "MockResizeObserver"
+  "40": "Team"
 }

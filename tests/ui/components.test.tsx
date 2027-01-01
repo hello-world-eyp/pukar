@@ -363,8 +363,9 @@ describe('UI Components', () => {
       expect(html).toContain('Complete Sequence - 500 pts');
       expect(html).toContain('500 pts');
       expect(html).toContain('data-complete="true"');
-      expect(html).toContain('grayscale-[45%]');
+      expect(html).toContain('border-amber-400');
       expect(html).toContain('cursor-not-allowed');
+      expect(html).not.toContain('grayscale-[45%]');
       expect(html).not.toContain('badge-complete-locked');
       expect(html).not.toContain('Closed');
       expect(html).not.toContain('btn-zoom-meld');

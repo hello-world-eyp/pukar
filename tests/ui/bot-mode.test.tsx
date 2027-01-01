@@ -155,8 +155,8 @@ describe('Bot Mode UI Components & Integration', () => {
       expect(html).toContain('data-testid="top-nav-bar"');
       expect(html).toContain('aria-label="Center Table Decks"');
 
-      // Dev inspector is available in BOTS mode
-      expect(html).toContain('data-testid="dev-inspector"');
+      // Dev inspector is hidden in BOTS mode (local pass-and-play only)
+      expect(html).not.toContain('data-testid="dev-inspector"');
 
       // Bot thinking banner is rendered
       expect(html).toContain('data-testid="bot-thinking-banner"');

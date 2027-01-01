@@ -378,7 +378,7 @@ const EnlargedMeldCard: React.FC<EnlargedMeldCardProps> = ({
       data-complete={isPure13 || points === 500 ? 'true' : undefined}
       className={`rounded-2xl p-3 sm:p-5 border-2 flex flex-col justify-between gap-3 shadow-md transition-all ${
         isPure13 || points === 500
-          ? 'bg-stone-200/50 border-stone-300/90 text-stone-600 opacity-65 filter grayscale-[45%] shadow-inner'
+          ? 'bg-gradient-to-br from-amber-50 via-yellow-50 to-amber-100/80 border-amber-400 text-amber-950 ring-2 ring-amber-300/60 shadow-md'
           : team === 'A'
           ? 'bg-white/90 border-blue-200/90 hover:border-blue-400 text-stone-900 shadow-sm'
           : 'bg-white/90 border-amber-200/90 hover:border-amber-400 text-stone-900 shadow-sm'
@@ -407,10 +407,10 @@ const EnlargedMeldCard: React.FC<EnlargedMeldCardProps> = ({
             {(isPure13 || points === 500) && (
               <span
                 data-testid={`badge-complete-locked-${meld.id}`}
-                className="text-[10px] sm:text-xs font-black uppercase px-2 py-0.5 rounded-md bg-stone-300/80 border border-stone-400/80 text-stone-700 flex items-center gap-1 shadow-sm shrink-0"
+                className="text-[10px] sm:text-xs font-black uppercase px-2 py-0.5 rounded-md bg-amber-200/90 border border-amber-400 text-amber-950 flex items-center gap-1 shadow-sm shrink-0"
                 title="Complete Sequence is full (13 cards). No cards can be added."
               >
-                <Lock className="w-3 h-3 text-stone-600" />
+                <Lock className="w-3 h-3 text-amber-800" />
                 <span>Closed</span>
               </span>
             )}

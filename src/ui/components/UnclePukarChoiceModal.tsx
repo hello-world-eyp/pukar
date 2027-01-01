@@ -14,7 +14,7 @@ export const UnclePukarChoiceModal: React.FC<UnclePukarChoiceModalProps> = ({
   isOpen,
   availableDecksCount,
   onSelectDeck,
-  onClose,
+  onClose: _onClose,
   playerName,
   team,
 }) => {
@@ -65,11 +65,6 @@ export const UnclePukarChoiceModal: React.FC<UnclePukarChoiceModalProps> = ({
       aria-modal="true"
       aria-label="Sid's Auspicious Pukar Time Deck Selection"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto animate-fade-in"
-      onClick={() => {
-        // Fallback default on backdrop click
-        if (onClose) onClose();
-        else onSelectDeck(0);
-      }}
     >
       <div
         className="relative w-full max-w-4xl bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 border-2 border-amber-500/50 rounded-3xl shadow-2xl shadow-amber-500/20 overflow-hidden flex flex-col my-auto"

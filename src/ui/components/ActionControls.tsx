@@ -251,9 +251,9 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
                   ? meldValidation.error
                   : undefined
               }
-              className={`h-7 md:h-10 px-1.5 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-all shadow-sm md:shadow-md shrink-0 cursor-pointer ${
+              className={`h-7 md:h-10 px-1.5 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-all shadow-sm md:shadow-md shrink-0 ${
                 canPlayNewMeld
-                  ? 'btn-game-primary'
+                  ? 'btn-game-primary cursor-pointer'
                   : 'bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60'
               }`}
             >
@@ -321,9 +321,9 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
               disabled={!canDiscard}
               onClick={handleDiscardClick}
               title={discardTooltip}
-              className={`h-7 md:h-10 px-1.5 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-all shadow-sm md:shadow-md shrink-0 min-w-fit cursor-pointer ${
+              className={`h-7 md:h-10 px-1.5 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-all shadow-sm md:shadow-md shrink-0 min-w-fit ${
                 canDiscard
-                  ? 'btn-game-danger'
+                  ? 'btn-game-danger cursor-pointer'
                   : 'bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60'
               }`}
             >

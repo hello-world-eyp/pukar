@@ -869,7 +869,7 @@ export const MeldCardItem: React.FC<MeldCardItemProps> = ({
   };
 
   const containerClasses = isCompleteSequence
-    ? 'bg-stone-200/50 border-2 border-stone-300/90 text-stone-600 opacity-65 filter grayscale-[45%] shadow-inner cursor-not-allowed hover:opacity-75'
+    ? 'bg-gradient-to-br from-amber-50 via-yellow-50 to-amber-100/80 border-2 border-amber-400 text-amber-950 ring-2 ring-amber-300/60 shadow-md cursor-not-allowed'
     : isDragOverTarget
     ? 'border-2 border-emerald-400 ring-4 ring-emerald-400/80 shadow-2xl shadow-emerald-500/30 bg-emerald-50/95 scale-[1.02] cursor-copy transition-all'
     : isEligibleToAutoAdd

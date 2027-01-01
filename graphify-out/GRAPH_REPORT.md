@@ -1,7 +1,7 @@
 # Graph Report - Pukar game  (2027-01-01)
 
 ## Corpus Check
-- 175 files · ~240,244 words
+- 175 files · ~240,253 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 4, .css 1, .command 1)
 
@@ -11,13 +11,13 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1531630a`
+- Built from commit: `50863208`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - react
-- vitest
+- engine/types.ts
 - RoomManager
 - TableMeldBoard.tsx
 - SanitizedGameState
@@ -38,10 +38,11 @@
 - Game Rules & Mechanics
 - Design Specification: Pukar Multiplayer (LAN & Online)
 - server.ts
-- App
+- vitest
 - 3. Game Rules & Formal Specification
 - room-manager.ts
 - useMultiplayerGame.test.ts
+- MockResizeObserver
 - App.tsx
 - build-royal-heritage-deck.py
 - CLAUDE.md
@@ -51,7 +52,6 @@
 - PukarSlamOverlay.tsx
 - Global Constraints
 - Team
-- MockResizeObserver
 
 ## God Nodes (most connected - your core abstractions)
 1. `Card` - 95 edges
@@ -86,7 +86,7 @@
 Cohesion: 0.21
 Nodes (3): ErrorBoundary, ErrorBoundaryProps, ErrorBoundaryState
 
-### Community 1 - "vitest"
+### Community 1 - "engine/types.ts"
 Cohesion: 0.06
 Nodes (67): Global Constraints, Pukar Multiplayer (LAN & Online) Implementation Plan, Task 2: Decoupled Room Manager & Reconnection Session Store, Task 3: Authoritative Game Coordinator & State Sanitization, Task 4: WebSocket Server, Connection Lifecycle & Multi-Client E2E Test Suite, Task 5: Client Networking Layer & React State Hook (`useMultiplayerGame`), Core Objectives:, AppProps (+59 more)
 
@@ -158,7 +158,7 @@ Nodes (19): 1. Executive Summary & Objective, 2. High-Level Architecture & Syste
 Cohesion: 0.18
 Nodes (15): ws, broadcastGameState(), broadcastLobby(), broadcastToRoom(), __dirname, distDir, ExtWebSocket, __filename (+7 more)
 
-### Community 24 - "App"
+### Community 24 - "vitest"
 Cohesion: 0.18
 Nodes (9): react-dom, vitest, ScoreboardPage(), SequencesPage(), PlayerInfo, TEAM_AVATAR_PALETTE, TopNavBar(), TopNavBarProps (+1 more)
 
@@ -206,15 +206,15 @@ Nodes (35): Global Constraints, Pukar Table UI Redesign & Sequence Renaming Plan
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `App` to `react`, `vitest`, `PlayerHand.tsx`, `PukarSlamOverlay.tsx`, `SanitizedGameState`, `useLocalGame.ts`, `Bot AI & Turn Decision Strategies`, `server/types.ts`, `TableMeldBoard.tsx`, `Team`, `Package Manifest & Metadata`, `Card`, `server.ts`, `room-manager.ts`, `useMultiplayerGame.test.ts`, `App.tsx`?**
+- **Why does `vitest` connect `vitest` to `react`, `engine/types.ts`, `PlayerHand.tsx`, `PukarSlamOverlay.tsx`, `SanitizedGameState`, `useLocalGame.ts`, `Bot AI & Turn Decision Strategies`, `server/types.ts`, `TableMeldBoard.tsx`, `Team`, `Package Manifest & Metadata`, `Card`, `server.ts`, `room-manager.ts`, `useMultiplayerGame.test.ts`, `App.tsx`?**
   _High betweenness centrality (0.139) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Card` (e.g. with `Task 2: Core Data Types & Deck Management` and `Task 5: Visual Card & Meld Board UI Components`) actually correct?**
   _`Card` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `@types/node`, `@types/react`, `@types/react-dom` to the rest of the system?**
   _12 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `vitest` be split into smaller, more focused modules?**
+- **Should `engine/types.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.05728924080111784 - nodes in this community are weakly interconnected._
-- **Why does `Card` connect `Card` to `vitest`, `PlayerHand.tsx`, `TableMeldBoard.tsx`, `SanitizedGameState`, `useLocalGame.ts`, `Bot AI & Turn Decision Strategies`, `PukarSlamOverlay.tsx`, `Team`, `App`, `App.tsx`?**
+- **Why does `Card` connect `Card` to `engine/types.ts`, `PlayerHand.tsx`, `TableMeldBoard.tsx`, `SanitizedGameState`, `useLocalGame.ts`, `Bot AI & Turn Decision Strategies`, `PukarSlamOverlay.tsx`, `Team`, `vitest`, `App.tsx`?**
   _High betweenness centrality (0.063) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Meld` (e.g. with `Task 2: Core Data Types & Deck Management` and `Task 5: Visual Card & Meld Board UI Components`) actually correct?**
   _`Meld` has 3 INFERRED edges - model-reasoned connections that need verification._

@@ -1138,8 +1138,8 @@ export function App({
             </div>
           </section>
 
-          {/* 5. Dev Inspector & Hot-Seat Switcher (Hidden on mobile <768px for clean gameplay, and in Multiplayer mode for fairness) */}
-          {(appMode === 'LOCAL' || appMode === 'BOTS') && (
+          {/* 5. Dev Inspector & Hot-Seat Switcher (Local pass-and-play only; hidden in Bots, Multiplayer, and mobile <768px) */}
+          {appMode === 'LOCAL' && (
             <section aria-label="Hot-Seat Tools & Dev Inspector" className="hidden md:block shrink-0">
               <DevInspector
                 players={gameState.players}

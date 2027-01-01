@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1798823060.0678444,
-    "seen": 1798823077.5400379,
-    "ast_hash": "7f7d8f8ce9afa8d79a5e99cb3e44d163",
+    "mtime": 1798824757.2202096,
+    "seen": 1798824799.296003,
+    "ast_hash": "875a5e0cd4c3e51ad382a8903ac62a9d",
     "semantic_hash": ""
   },
   "src/engine/bots/bot-player.ts": {
@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "src/ui/components/ActionControls.tsx": {
-    "mtime": 1798823025.812668,
-    "seen": 1798823077.540071,
-    "ast_hash": "4878101628e6e9bc2be99b01ac6ae831",
+    "mtime": 1798824757.3466892,
+    "seen": 1798824799.296036,
+    "ast_hash": "60725ae28e627035a5a745e7c4d0861c",
     "semantic_hash": ""
   },
   "src/ui/components/BotSetupModal.tsx": {
@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "src/ui/components/CenterTable.tsx": {
-    "mtime": 1792585905.2157772,
-    "seen": 1792585939.08599,
-    "ast_hash": "8b55bb797d12dcd3d43f199e7a7ba637",
+    "mtime": 1798824757.328155,
+    "seen": 1798824799.2960389,
+    "ast_hash": "081172cff653c3bc0260826cef8359f4",
     "semantic_hash": ""
   },
   "src/ui/components/DevInspector.tsx": {
@@ -300,15 +300,15 @@
     "semantic_hash": ""
   },
   "src/ui/components/SequencesPage.tsx": {
-    "mtime": 1792583636.5634825,
-    "seen": 1792583806.477942,
-    "ast_hash": "8a9b5a8552770d7c135f54e299069cf7",
+    "mtime": 1798824757.3070383,
+    "seen": 1798824799.296066,
+    "ast_hash": "aa3ffb59349339a34bfad42023c39129",
     "semantic_hash": ""
   },
   "src/ui/components/TableMeldBoard.tsx": {
-    "mtime": 1798823025.8235743,
-    "seen": 1798823077.540103,
-    "ast_hash": "4a0ce611a7cfb37b9ab4b5bd27ab6284",
+    "mtime": 1798824757.288674,
+    "seen": 1798824799.296067,
+    "ast_hash": "1a3169d09cbd59958ae9046fb414de2a",
     "semantic_hash": ""
   },
   "src/ui/components/TableSeating.tsx": {
@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "src/ui/components/UnclePukarChoiceModal.tsx": {
-    "mtime": 1798822781.6874933,
-    "seen": 1798822813.796862,
-    "ast_hash": "14da9a4200c7cc62cbe676288e934d84",
+    "mtime": 1798824780.4778495,
+    "seen": 1798824799.296074,
+    "ast_hash": "809163959b7786b9e7fe78619f47f5f1",
     "semantic_hash": ""
   },
   "src/ui/components/multiplayer/CreateJoinView.tsx": {
@@ -648,16 +648,16 @@
     "semantic_hash": "839cbff00ae8a1ec1e1b4133869133da"
   },
   "tests/ui/bot-mode.test.tsx": {
-    "mtime": 1792229644.402818,
-    "seen": 1792235760.449735,
-    "ast_hash": "6fa69c51ea58bf7444491846c2e07767",
-    "semantic_hash": "6fa69c51ea58bf7444491846c2e07767"
+    "mtime": 1798824757.3619676,
+    "seen": 1798824799.296161,
+    "ast_hash": "be1987b7a38e7b20093994d0506dce33",
+    "semantic_hash": ""
   },
   "tests/ui/components.test.tsx": {
-    "mtime": 1792234713.246087,
-    "seen": 1792235760.449737,
-    "ast_hash": "0e57f43aa8009a6b953daa974dbf236a",
-    "semantic_hash": "0e57f43aa8009a6b953daa974dbf236a"
+    "mtime": 1798824757.3785145,
+    "seen": 1798824799.2961621,
+    "ast_hash": "8872ff9f592d13646b1fd505d692b9c5",
+    "semantic_hash": ""
   },
   "tests/ui/controls.test.tsx": {
     "mtime": 1798822978.0423608,

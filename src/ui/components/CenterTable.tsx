@@ -197,14 +197,19 @@ export const CenterTable: React.FC<CenterTableProps> = ({
             <span className="sr-only">Stock Deck</span>
             <div className="flex items-center justify-center gap-2 flex-1 min-h-0">
               {actualStockCount > 0 ? (
-                <div
+                <button
+                  type="button"
                   onClick={drawStockAllowed ? handleDrawStock : undefined}
-                  className={`relative cursor-pointer transition-all ${
-                    drawStockAllowed ? 'hover:scale-105 active:scale-95 ring-2 ring-sky-500 rounded-lg' : ''
+                  disabled={!drawStockAllowed}
+                  aria-label={`Draw 1 card from Stock (${actualStockCount} left)`}
+                  className={`relative transition-all ${
+                    drawStockAllowed
+                      ? 'cursor-pointer hover:scale-105 active:scale-95 ring-2 ring-sky-500 rounded-lg'
+                      : 'cursor-default'
                   }`}
                 >
                   <PlayingCard card={dummyStockCard} faceDown size="sm" />
-                </div>
+                </button>
               ) : (
                 <div className="w-10 h-14 rounded-lg border border-dashed border-stone-300 flex flex-col items-center justify-center p-1 text-center text-stone-500 text-[10px] bg-stone-100">
                   <span className="font-bold">0</span>
@@ -219,9 +224,9 @@ export const CenterTable: React.FC<CenterTableProps> = ({
               type="button"
               onClick={handleDrawStock}
               disabled={!drawStockAllowed || actualStockCount === 0}
-              className={`w-full h-7 px-1 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1 cursor-pointer shadow-sm ${
+              className={`w-full h-7 px-1 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1 shadow-sm ${
                 drawStockAllowed && actualStockCount > 0
-                  ? 'btn-game-primary'
+                  ? 'btn-game-primary cursor-pointer'
                   : 'bg-stone-300 text-stone-500 cursor-not-allowed opacity-60'
               }`}
             >
@@ -245,13 +250,15 @@ export const CenterTable: React.FC<CenterTableProps> = ({
             <span className="sr-only">Discard Pile</span>
             <div className="flex items-center justify-center gap-2 flex-1 min-h-0 relative">
               {recentCards.length > 0 ? (
-                <div
+                <button
+                  type="button"
                   onClick={handleOpenPeek}
+                  aria-label="Zoom discard pile"
                   className="relative cursor-pointer hover:scale-105 active:scale-95"
                   title="Tap to zoom discard pile"
                 >
                   <PlayingCard card={recentCards[recentCards.length - 1]} size="sm" />
-                </div>
+                </button>
               ) : (
                 <div className="w-10 h-14 rounded-lg border border-dashed border-stone-300 flex flex-col items-center justify-center p-1 text-center text-stone-500 text-[10px] bg-stone-100">
                   <span className="font-bold">Empty</span>
@@ -273,9 +280,9 @@ export const CenterTable: React.FC<CenterTableProps> = ({
               type="button"
               onClick={handleDrawDiscard}
               disabled={!drawDiscardAllowed || discardPile.length === 0}
-              className={`w-full h-7 px-1 rounded-lg text-xs font-black transition-all flex items-center justify-center gap-1 cursor-pointer shadow-sm ${
+              className={`w-full h-7 px-1 rounded-lg text-xs font-black transition-all flex items-center justify-center gap-1 shadow-sm ${
                 drawDiscardAllowed && discardPile.length > 0
-                  ? 'btn-game-amber'
+                  ? 'btn-game-amber cursor-pointer'
                   : 'bg-stone-300 text-stone-500 cursor-not-allowed opacity-60'
               }`}
             >
@@ -319,19 +326,22 @@ export const CenterTable: React.FC<CenterTableProps> = ({
                   )}
 
                   {/* Top face-down card */}
-                  <div
+                  <button
+                    type="button"
                     onClick={drawStockAllowed ? handleDrawStock : undefined}
+                    disabled={!drawStockAllowed}
+                    aria-label={`Draw 1 card from Stock Deck (${actualStockCount} remaining)`}
                     className={`relative z-10 transition-all ${
                       isRippling ? 'animate-card-ripple' : ''
                     } ${
                       drawStockAllowed
                         ? 'cursor-pointer hover:scale-105 active:scale-95 ring-4 ring-sky-500 ring-offset-2 ring-offset-amber-50 rounded-xl shadow-xl'
-                        : ''
+                        : 'cursor-default'
                     }`}
                     style={isRippling ? { animationDelay: '60ms' } : undefined}
                   >
                     <PlayingCard card={dummyStockCard} faceDown size="md" />
-                  </div>
+                  </button>
                 </div>
               ) : (
                 <div className="w-20 h-[120px] sm:w-24 sm:h-[144px] rounded-xl border-2 border-dashed border-stone-300 flex flex-col items-center justify-center p-2 text-center text-stone-500 text-xs sm:text-sm bg-stone-100/60">
@@ -350,9 +360,9 @@ export const CenterTable: React.FC<CenterTableProps> = ({
                 type="button"
                 onClick={handleDrawStock}
                 disabled={!drawStockAllowed || actualStockCount === 0}
-                className={`w-full max-w-[220px] sm:max-w-[240px] h-8 sm:h-8.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-md ${
+                className={`w-full max-w-[220px] sm:max-w-[240px] h-8 sm:h-8.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5 shadow-md ${
                   drawStockAllowed && actualStockCount > 0
-                    ? 'btn-game-primary'
+                    ? 'btn-game-primary cursor-pointer'
                     : 'bg-stone-300 text-stone-500 cursor-not-allowed opacity-60'
                 }`}
               >
@@ -502,9 +512,9 @@ export const CenterTable: React.FC<CenterTableProps> = ({
                 type="button"
                 onClick={handleDrawDiscard}
                 disabled={!drawDiscardAllowed || discardPile.length === 0}
-                className={`w-full max-w-[240px] sm:max-w-[260px] h-8 sm:h-8.5 px-3 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-md ${
+                className={`w-full max-w-[240px] sm:max-w-[260px] h-8 sm:h-8.5 px-3 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 shadow-md ${
                   drawDiscardAllowed && discardPile.length > 0
-                    ? 'btn-game-amber'
+                    ? 'btn-game-amber cursor-pointer'
                     : 'bg-stone-300 text-stone-500 cursor-not-allowed opacity-60'
                 }`}
               >
