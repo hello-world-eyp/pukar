@@ -210,8 +210,8 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
           <h3 className="text-xs font-black uppercase tracking-wider text-stone-400">
             Seating Arrangement (Alternating Teams)
           </h3>
-          <span className="text-[11px] text-stone-500">
-            Team A (Emerald) vs Team B (Violet)
+          <span className="text-xs text-stone-400">
+            Team A (Blue) vs Team B (Amber)
           </span>
         </div>
 
@@ -239,8 +239,8 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                     data-testid={`team-badge-${seat.seatIndex}`}
                     className={`w-9 h-9 rounded-xl font-black text-xs flex items-center justify-center shrink-0 ${
                       isTeamA
-                        ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-                        : 'bg-violet-500/20 text-violet-400 border border-violet-500/40'
+                        ? 'bg-blue-500/20 text-blue-300 border border-blue-500/40'
+                        : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                     }`}
                   >
                     {seatLabel}

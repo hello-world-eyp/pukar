@@ -35,19 +35,19 @@ export const MainMenu: React.FC<MainMenuProps> = ({
       {/* Top Header Bar */}
       <header className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-amber-500/20">
+          <div className="w-10 h-10 rounded-xl bg-amber-400 flex items-center justify-center text-slate-950 font-black text-xl shadow-md">
             ♠
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-black text-lg sm:text-xl tracking-tight bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 bg-clip-text text-transparent">
-                PUKAR
+              <span className="font-black text-lg sm:text-xl tracking-tight text-white lowercase">
+                pukar
               </span>
-              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">
+              <span className="pukar-badge-amber uppercase text-xs">
                 Royal Rummy
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 font-medium">Classic Strategic Card Game</p>
+            <p className="text-xs text-slate-400 font-medium">Classic Strategic Card Game</p>
           </div>
         </div>
 

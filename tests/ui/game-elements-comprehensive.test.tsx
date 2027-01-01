@@ -350,7 +350,7 @@ describe('Comprehensive UI Game Elements (src/ui/components/)', () => {
         />
       );
 
-      expect(html).toContain('PUKAR');
+      expect(html).toContain('pukar');
       expect(html).toContain('Round 1');
       expect(html).toContain('Team A');
       expect(html).toContain('Team B');

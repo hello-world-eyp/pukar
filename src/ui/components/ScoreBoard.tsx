@@ -107,18 +107,18 @@ export const ScoreBoard: React.FC<ScoreBoardProps> = ({
             1. LEFT: BRANDING & ROUND STATUS
         ==================================================================== */}
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-black text-lg sm:text-xl shadow-md shrink-0">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-400 flex items-center justify-center text-slate-950 font-black text-lg sm:text-xl shadow-md shrink-0">
             ♠
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-black text-base sm:text-lg tracking-tight bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 bg-clip-text text-transparent">
-                PUKAR
+              <span className="font-black text-base sm:text-lg tracking-tight text-white lowercase">
+                pukar
               </span>
-              <span className="text-sm font-extrabold uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+              <span className="text-xs font-extrabold uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                 Royal Rummy
               </span>
-              <span className="text-sm font-bold text-slate-200">
+              <span className="text-sm font-bold text-slate-200 pukar-num">
                 {`Round ${resolvedRound}`}
               </span>
             </div>

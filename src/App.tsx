@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { GameState, SanitizedGameState } from './engine/types';
-import { hasTeamOpened } from './engine/meld-validator';
+import { hasTeamOpened, validateNewMeld } from './engine/meld-validator';
 import { getNewMeldCardIds } from './engine/sanitizer';
 import { exportDebugLogFile } from './engine/debug-logger';
 import { TopNavBar } from './ui/components/TopNavBar';
@@ -9,7 +9,7 @@ import { ScoreboardPage } from './ui/components/ScoreboardPage';
 import { TableMeldBoard } from './ui/components/TableMeldBoard';
 import { CenterTable } from './ui/components/CenterTable';
 import { PlayerHand } from './ui/components/PlayerHand';
-import { preloadCardImages } from './ui/components/PlayingCard';
+import { PlayingCard, preloadCardImages } from './ui/components/PlayingCard';
 import { ActionControls } from './ui/components/ActionControls';
 import { DevInspector } from './ui/components/DevInspector';
 import { RoundSummaryModal } from './ui/components/RoundSummaryModal';
@@ -28,6 +28,7 @@ import { ModeSelectorModal } from './ui/components/ModeSelectorModal';
 import { MainMenu } from './ui/components/MainMenu';
 import { MultiplayerHub } from './ui/components/multiplayer/MultiplayerHub';
 import { MultiplayerStatusBar } from './ui/components/multiplayer/MultiplayerStatusBar';
+import { ConfirmDialog } from './ui/components/ConfirmDialog';
 import { useMultiplayerGame, syncRoomUrl } from './network/useMultiplayerGame';
 import { getSessionCredentials, clearSessionCredentials } from './network/session-storage';
 import { UseMultiplayerGameReturn } from './network/types';
@@ -52,7 +53,6 @@ import {
   Info,
   Bot,
   Zap,
-  AlertTriangle,
 } from 'lucide-react';
 
 export interface AppProps {
@@ -659,59 +659,34 @@ export function App({
         />
       )}
 
-      {/* Host End Game Confirmation Modal from TopNavBar Exit */}
-      {isHostEndGameConfirmOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="nav-end-game-dialog-title"
-          data-testid="nav-end-game-confirm-modal"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in"
-        >
-          <div className="bg-slate-900 border border-red-800/80 rounded-2xl p-6 max-w-md w-full shadow-2xl flex flex-col gap-4 text-slate-100">
-            <div className="flex items-center gap-3 text-red-400">
-              <AlertTriangle className="w-6 h-6 shrink-0" />
-              <h3 id="nav-end-game-dialog-title" className="text-lg font-black tracking-tight">
-                Leave & End Game?
-              </h3>
-            </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              As the game host, returning to the menu will terminate this match and close the room for all players. The game will no longer run.
-            </p>
-            <div className="flex items-center justify-end gap-3 pt-2">
-              <button
-                type="button"
-                data-testid="btn-cancel-nav-end-game"
-                onClick={() => setIsHostEndGameConfirmOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 transition-colors cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                data-testid="btn-confirm-nav-end-game"
-                onClick={() => {
-                  setIsHostEndGameConfirmOpen(false);
-                  multiplayerHook.endGame();
-                  syncRoomUrl(null);
-                  setSelectedCardIds([]);
-                  setSelectedMeldId(null);
-                  setDisconnectToast(null);
-                  setErrorMessage(null);
-                  setPukarBanner(null);
-                  setPukarSlamEvent(null);
-                  setJokerPickupBanner(null);
-                  setExhaustNotification(null);
-                  setCurrentScreen('MENU');
-                }}
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-500 text-white shadow-lg transition-colors cursor-pointer"
-              >
-                Yes, End Game
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Shared Host End Game Confirmation Modal from TopNavBar Exit */}
+      <ConfirmDialog
+        isOpen={isHostEndGameConfirmOpen}
+        title="Leave & End Game?"
+        description="As the game host, returning to the menu will terminate this match and close the room for all players. The game will no longer run."
+        confirmLabel="Yes, End Game"
+        cancelLabel="Cancel"
+        variant="danger"
+        titleId="nav-end-game-dialog-title"
+        dialogTestId="nav-end-game-confirm-modal"
+        cancelTestId="btn-cancel-nav-end-game"
+        confirmTestId="btn-confirm-nav-end-game"
+        onCancel={() => setIsHostEndGameConfirmOpen(false)}
+        onConfirm={() => {
+          setIsHostEndGameConfirmOpen(false);
+          multiplayerHook.endGame();
+          syncRoomUrl(null);
+          setSelectedCardIds([]);
+          setSelectedMeldId(null);
+          setDisconnectToast(null);
+          setErrorMessage(null);
+          setPukarBanner(null);
+          setPukarSlamEvent(null);
+          setJokerPickupBanner(null);
+          setExhaustNotification(null);
+          setCurrentScreen('MENU');
+        }}
+      />
 
 
       {/* =====================================================================
@@ -725,22 +700,34 @@ export function App({
             role="alert"
             className="flex items-center justify-between gap-3 px-4 py-2 rounded-xl bg-red-950/90 border border-red-600/70 text-red-200 shadow-lg shadow-red-950/50 text-xs sm:text-sm animate-in fade-in slide-in-from-top duration-200"
           >
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 min-w-0">
               <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
               <span className="font-medium">{errorMessage ?? multiplayerHook.errorMessage}</span>
             </div>
-            <button
-              type="button"
-              data-testid="btn-dismiss-error"
-              onClick={() => {
-                setErrorMessage(null);
-                multiplayerHook.clearError();
-              }}
-              className="p-1 rounded-lg hover:bg-red-900/50 text-red-300 hover:text-white transition-colors cursor-pointer"
-              aria-label="Dismiss Error"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                data-testid="btn-error-rules-help"
+                onClick={() => setIsRulesModalOpen(true)}
+                className="p-1 rounded-lg hover:bg-red-900/50 text-red-200 hover:text-white transition-colors cursor-pointer"
+                aria-label="Open Pukar rules"
+                title="View Pukar rules"
+              >
+                <HelpCircle className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                data-testid="btn-dismiss-error"
+                onClick={() => {
+                  setErrorMessage(null);
+                  multiplayerHook.clearError();
+                }}
+                className="p-1 rounded-lg hover:bg-red-900/50 text-red-300 hover:text-white transition-colors cursor-pointer"
+                aria-label="Dismiss Error"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         )}
 
@@ -1081,8 +1068,34 @@ export function App({
                     playerName: viewingPlayer?.name ?? 'Player',
                   })
                 }
+                validationMessage={(() => {
+                  if (
+                    !isViewingActivePlayer ||
+                    activeGameState.phase !== 'MELD' ||
+                    activeGameState.roundStatus === 'ROUND_OVER' ||
+                    selectedCards.length < 3
+                  ) {
+                    return null;
+                  }
+                  const handCards = viewingPlayer.hand ?? [];
+                  if (handCards.length > 0 && selectedCards.length >= handCards.length) {
+                    return {
+                      text: 'Must keep at least 1 card in hand to discard',
+                      onHelp: () => setIsRulesModalOpen(true),
+                    };
+                  }
+                  const check = validateNewMeld(selectedCards, undefined, {
+                    requirePure: !hasTeamOpened(activeGameState, viewingPlayer?.team ?? 'A'),
+                  });
+                  if (check.valid) return null;
+                  return {
+                    text: check.error ?? 'Selected cards do not form a valid sequence',
+                    onHelp: () => setIsRulesModalOpen(true),
+                  };
+                })()}
                 actionsSlot={
                   <ActionControls
+                    onOpenRules={() => setIsRulesModalOpen(true)}
                     phase={activeGameState.phase}
                     selectedCards={selectedCards}
                     selectedCardIds={selectedCardIds}
@@ -1394,6 +1407,39 @@ export function App({
                     <strong className="text-white font-bold">Normal Joker Lock &amp; Pickup:</strong> Normal Jokers designate a fixed rank on placement. If a player holds the natural card replacing that Joker, they can play it to pick the Joker back into their hand!
                   </li>
                 </ul>
+                <div
+                  data-testid="rules-visual-examples"
+                  className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-800/80"
+                >
+                  <div className="rounded-2xl bg-slate-950/70 border border-emerald-500/30 p-3 flex flex-col gap-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-black uppercase tracking-wider text-emerald-300">
+                        Pure Opening Run
+                      </span>
+                      <span className="text-xs font-bold text-emerald-400">Valid</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <PlayingCard card={{ id: 'rules-5s', suit: 'SPADES', rank: 5 }} size="sm" disabled />
+                      <PlayingCard card={{ id: 'rules-6s', suit: 'SPADES', rank: 6 }} size="sm" disabled />
+                      <PlayingCard card={{ id: 'rules-7s', suit: 'SPADES', rank: 7 }} size="sm" disabled />
+                    </div>
+                    <p className="text-xs text-slate-400">Same suit, consecutive, 0 wildcards.</p>
+                  </div>
+                  <div className="rounded-2xl bg-slate-950/70 border border-amber-500/30 p-3 flex flex-col gap-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-black uppercase tracking-wider text-amber-300">
+                        Wildcard Run (Max 1)
+                      </span>
+                      <span className="text-xs font-bold text-amber-400">After Open</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <PlayingCard card={{ id: 'rules-8h', suit: 'HEARTS', rank: 8 }} size="sm" disabled />
+                      <PlayingCard card={{ id: 'rules-jk', suit: null, rank: 0, isNaturalJoker: true }} size="sm" isWild wildcardLabel="9♥" disabled />
+                      <PlayingCard card={{ id: 'rules-10h', suit: 'HEARTS', rank: 10 }} size="sm" disabled />
+                    </div>
+                    <p className="text-xs text-slate-400">Swap JK back to hand when you play 9♥.</p>
+                  </div>
+                </div>
               </div>
 
               {/* Card 4: Pukar Claim & Scoring */}
@@ -1419,6 +1465,25 @@ export function App({
                     <strong className="text-white font-bold">Complete Sequence:</strong> Full 13 natural cards in suit (2-to-A) = <span className="text-emerald-400 font-extrabold pukar-num text-base sm:text-lg">+500 pts</span>.
                   </li>
                 </ul>
+                <div className="mt-2 rounded-2xl bg-slate-950/70 border border-emerald-500/30 p-3 flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-black uppercase tracking-wider text-emerald-300">
+                      Complete Sequence (Closed)
+                    </span>
+                    <span className="text-xs font-black text-emerald-400 pukar-num">+500 pts</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    {(['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'] as const).map((r) => (
+                      <span
+                        key={r}
+                        className="min-w-[26px] h-8 px-1 rounded-md bg-stone-50 border border-stone-300 text-stone-900 font-black text-xs flex flex-col items-center justify-center leading-none shadow-sm pukar-num"
+                      >
+                        <span>{r}</span>
+                        <span className="text-[10px] text-stone-700 leading-none">♠</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 

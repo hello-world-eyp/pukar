@@ -13,7 +13,7 @@ describe('MainMenu Component', () => {
     );
 
     expect(html).toContain('data-testid="main-menu"');
-    expect(html).toContain('PUKAR');
+    expect(html).toContain('pukar');
     expect(html).toContain('Royal Rummy');
     expect(html).toContain('Official Royal Edition');
   });

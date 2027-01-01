@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react';
 import { Card, Suit, Team } from '../../engine/types';
 import { PlayingCard } from './PlayingCard';
-import { X, Pin, Eye, EyeOff } from 'lucide-react';
+import { X, Pin, Eye, EyeOff, AlertCircle, HelpCircle } from 'lucide-react';
 
 export type SortMode = 'suit' | 'rank' | 'none';
 export type SortDirection = 'desc' | 'asc';
@@ -163,6 +163,7 @@ export interface PlayerHandProps {
   isChoosingPukar?: boolean;
   isCollapsed?: boolean;
   onToggleCollapse?: (collapsed: boolean) => void;
+  validationMessage?: { text: string; onHelp?: () => void } | null;
 }
 
 export const PlayerHand: React.FC<PlayerHandProps> = ({
@@ -197,6 +198,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
   isChoosingPukar = false,
   isCollapsed: controlledIsCollapsed,
   onToggleCollapse,
+  validationMessage,
 }) => {
   const [internalSortMode, setInternalSortMode] = useState<SortMode>(initialSort);
   const [internalSortDirection] = useState<SortDirection>(initialSortDirection);
@@ -800,6 +802,32 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
           </button>
         </div>
       </div>
+
+      {/* UNCLIPPED INLINE VALIDATION ERROR ROW */}
+      {!isChoosingPukar && validationMessage && (
+        <div
+          role="alert"
+          data-testid="hand-validation-error-row"
+          className="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-amber-100 border border-amber-400 text-amber-950 text-xs font-bold shadow-sm"
+        >
+          <span className="flex items-center gap-1.5 min-w-0 leading-snug">
+            <AlertCircle className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+            <span className="break-words">{validationMessage.text}</span>
+          </span>
+          {validationMessage.onHelp && (
+            <button
+              type="button"
+              data-testid="btn-validation-help"
+              onClick={validationMessage.onHelp}
+              aria-label="Open sequence rules"
+              title="View sequence rules"
+              className="shrink-0 w-5 h-5 rounded-full bg-amber-200 hover:bg-amber-300 border border-amber-500/60 text-amber-950 flex items-center justify-center cursor-pointer transition-colors"
+            >
+              <HelpCircle className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+      )}
 
       {/* CARDS DISPLAY CONTAINER (RECESSED WOODEN TRAY SLOT OR COLLAPSED BAR) */}
       {isCollapsed ? (

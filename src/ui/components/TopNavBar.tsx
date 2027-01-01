@@ -56,11 +56,11 @@ export interface TopNavBarProps {
   voiceChat?: VoiceChatControlProps;
 }
 
-// Distinctive team avatar shades:
-// Team A: Cyan shade (Player 1, 3, 5)
+// Unified team avatar shades matching Table, Scoreboard, and Summary:
+// Team A: Blue shade (Player 1, 3, 5)
 // Team B: Amber shade (Player 2, 4, 6)
 export const TEAM_AVATAR_PALETTE: Record<'A' | 'B', { bg: string }> = {
-  A: { bg: 'bg-cyan-200 text-cyan-950 ring-cyan-400' },
+  A: { bg: 'bg-blue-200 text-blue-950 ring-blue-400' },
   B: { bg: 'bg-amber-300 text-amber-950 ring-amber-400' },
 };
 
@@ -207,7 +207,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
             onExitToMenu ? 'cursor-pointer hover:scale-105 active:scale-95' : 'cursor-default'
           }`}
         >
-          <div className="h-9 w-9 rounded-xl bg-lime-400 flex items-center justify-center text-slate-950 font-black text-lg shadow-md shrink-0">
+          <div className="h-9 w-9 rounded-xl bg-amber-400 flex items-center justify-center text-slate-950 font-black text-lg shadow-md shrink-0">
             ♠
           </div>
           <span className="font-black text-lg tracking-tight text-white lowercase">
@@ -267,7 +267,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
             onExitToMenu ? 'cursor-pointer hover:scale-105 active:scale-95' : 'cursor-default'
           }`}
         >
-          <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-lime-400 flex items-center justify-center text-slate-950 font-black text-xl shadow-md shrink-0">
+          <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-amber-400 flex items-center justify-center text-slate-950 font-black text-xl shadow-md shrink-0">
             ♠
           </div>
           <div className="flex items-center gap-3">

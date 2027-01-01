@@ -171,19 +171,19 @@ export const BotSetupModal: React.FC<BotSetupModalProps> = ({
           {/* 2. Team Configurations */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Team A (Your Team) */}
-            <div className="bg-cyan-950/30 border border-cyan-800/50 rounded-2xl p-4 flex flex-col gap-3">
-              <div className="flex items-center gap-2 text-cyan-300 font-extrabold text-sm border-b border-cyan-800/40 pb-2">
-                <Shield className="w-4 h-4 text-cyan-400" />
+            <div className="bg-blue-950/30 border border-blue-500/40 rounded-2xl p-4 flex flex-col gap-3">
+              <div className="flex items-center gap-2 text-blue-300 font-extrabold text-sm border-b border-blue-500/30 pb-2">
+                <Shield className="w-4 h-4 text-blue-400" />
                 <span>Team A (Your Team)</span>
               </div>
 
               {/* Seat 0 (You) */}
               <div className="flex flex-col gap-1">
-                <label htmlFor="human-player-name" className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <label htmlFor="human-player-name" className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                   You (Player 1)
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-cyan-400 pointer-events-none" />
+                  <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-blue-400 pointer-events-none" />
                   <input
                     id="human-player-name"
                     data-testid="input-human-player-name"
@@ -191,7 +191,7 @@ export const BotSetupModal: React.FC<BotSetupModalProps> = ({
                     value={playerName}
                     onChange={(e) => setPlayerName(e.target.value)}
                     maxLength={18}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl py-2 pl-9 pr-3 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+                    className="pukar-input py-2 pl-9 pr-3 text-xs sm:text-sm font-semibold focus:border-blue-400 focus:ring-blue-400/30"
                     placeholder="Enter your name"
                   />
                 </div>
@@ -199,17 +199,17 @@ export const BotSetupModal: React.FC<BotSetupModalProps> = ({
 
               {/* Seat 2 (Partner 1) */}
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="select-bot-partner-1" className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <label htmlFor="select-bot-partner-1" className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                   Partner Bot
                 </label>
                 <div className="relative">
-                  <Bot className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-cyan-400 pointer-events-none" />
+                  <Bot className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-blue-400 pointer-events-none" />
                   <select
                     id="select-bot-partner-1"
                     data-testid="select-bot-partner-1"
                     value={seat2Personality}
                     onChange={(e) => setSeat2Personality(e.target.value as BotPersonality)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl py-2 pl-9 pr-3 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-cyan-400"
+                    className="pukar-input py-2 pl-9 pr-3 text-xs sm:text-sm font-semibold focus:border-blue-400 focus:ring-blue-400/30"
                   >
                     {botOptions.map((opt) => (
                       <option key={opt.id} value={opt.id}>
@@ -223,17 +223,17 @@ export const BotSetupModal: React.FC<BotSetupModalProps> = ({
               {/* Seat 4 (Partner 2 if 6p) */}
               {playerCount === 6 && (
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="select-bot-partner-2" className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                  <label htmlFor="select-bot-partner-2" className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                     2nd Partner Bot
                   </label>
                   <div className="relative">
-                    <Bot className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-cyan-400 pointer-events-none" />
+                    <Bot className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-blue-400 pointer-events-none" />
                     <select
                       id="select-bot-partner-2"
                       data-testid="select-bot-partner-2"
                       value={seat4Personality}
                       onChange={(e) => setSeat4Personality(e.target.value as BotPersonality)}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl py-2 pl-9 pr-3 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-cyan-400"
+                      className="pukar-input py-2 pl-9 pr-3 text-xs sm:text-sm font-semibold focus:border-blue-400 focus:ring-blue-400/30"
                     >
                       {botOptions.map((opt) => (
                         <option key={opt.id} value={opt.id}>

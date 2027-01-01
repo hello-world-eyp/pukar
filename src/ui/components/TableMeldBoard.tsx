@@ -343,8 +343,8 @@ const TeamMeldColumn: React.FC<TeamMeldColumnProps> = ({
         {sortedMelds.length === 0 ? (
           <div className="col-span-full flex-1 flex flex-col items-center justify-center p-2 sm:p-2.5 border-2 border-dashed border-stone-300/80 rounded-xl text-stone-500 text-xs sm:text-sm text-center bg-white/40 min-h-[50px]">
             <p className="font-bold text-stone-700">No sequences placed yet</p>
-            <p className="text-xs text-stone-500 mt-0.5">
-              {`Sequences placed by ${teamName} will appear here.`}
+            <p className="text-xs text-stone-600 mt-0.5 max-w-sm">
+              Opening sequence must be a <strong className="text-stone-800">pure run</strong> (3+ consecutive suited cards, no wildcards).
             </p>
           </div>
         ) : (

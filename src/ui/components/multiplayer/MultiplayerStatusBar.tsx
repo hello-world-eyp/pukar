@@ -1,6 +1,7 @@
 import React from 'react';
-import { Wifi, WifiOff, LogOut, Radio, AlertTriangle, Square } from 'lucide-react';
+import { Wifi, WifiOff, LogOut, Radio, Square } from 'lucide-react';
 import { ConnectionStatus } from '../../../network/types';
+import { ConfirmDialog } from '../ConfirmDialog';
 
 export interface MultiplayerStatusBarProps {
   roomCode: string;
@@ -84,10 +85,10 @@ export const MultiplayerStatusBar: React.FC<MultiplayerStatusBarProps> = ({
         {isSeated && (
           <div
             data-testid="status-seat-badge"
-            className={`px-2.5 py-0.5 rounded-lg border font-bold text-[11px] flex items-center gap-1.5 ${
+            className={`px-2.5 py-0.5 rounded-lg border font-bold text-xs flex items-center gap-1.5 pukar-num ${
               teamLetter === 'A'
-                ? 'bg-emerald-950/60 text-emerald-300 border-emerald-700/60'
-                : 'bg-indigo-950/60 text-indigo-300 border-indigo-700/60'
+                ? 'bg-blue-950/60 text-blue-300 border-blue-600/60'
+                : 'bg-amber-950/60 text-amber-300 border-amber-600/60'
             }`}
           >
             <span>{`Seat ${seatIndex! + 1}`}</span>
@@ -122,53 +123,28 @@ export const MultiplayerStatusBar: React.FC<MultiplayerStatusBarProps> = ({
         </button>
       )}
 
-      {/* Confirmation Modal for Host Leave & End Game */}
-      {showConfirmModal && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="end-game-dialog-title"
-          data-testid="end-game-confirm-modal"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in"
-        >
-          <div className="bg-slate-900 border border-red-800/80 rounded-2xl p-6 max-w-md w-full shadow-2xl flex flex-col gap-4 text-slate-100">
-            <div className="flex items-center gap-3 text-red-400">
-              <AlertTriangle className="w-6 h-6 shrink-0" />
-              <h3 id="end-game-dialog-title" className="text-lg font-black tracking-tight">
-                Leave & End Game?
-              </h3>
-            </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              As the game host, leaving will terminate this match and close the room for all players. The game will no longer run.
-            </p>
-            <div className="flex items-center justify-end gap-3 pt-2">
-              <button
-                type="button"
-                data-testid="btn-cancel-end-game"
-                onClick={() => setShowConfirmModal(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 transition-colors cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                data-testid="btn-confirm-end-game"
-                onClick={() => {
-                  setShowConfirmModal(false);
-                  if (onEndGame) {
-                    onEndGame();
-                  } else {
-                    onLeave();
-                  }
-                }}
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-500 text-white shadow-lg transition-colors cursor-pointer"
-              >
-                Yes, End Game
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Shared Confirmation Modal for Host Leave & End Game */}
+      <ConfirmDialog
+        isOpen={showConfirmModal}
+        title="Leave & End Game?"
+        description="As the game host, leaving will terminate this match and close the room for all players. The game will no longer run."
+        confirmLabel="Yes, End Game"
+        cancelLabel="Cancel"
+        variant="danger"
+        titleId="end-game-dialog-title"
+        dialogTestId="end-game-confirm-modal"
+        cancelTestId="btn-cancel-end-game"
+        confirmTestId="btn-confirm-end-game"
+        onCancel={() => setShowConfirmModal(false)}
+        onConfirm={() => {
+          setShowConfirmModal(false);
+          if (onEndGame) {
+            onEndGame();
+          } else {
+            onLeave();
+          }
+        }}
+      />
     </div>
   );
 };

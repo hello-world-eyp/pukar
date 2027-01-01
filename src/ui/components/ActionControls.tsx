@@ -10,6 +10,7 @@ import {
   AlertCircle,
   Inbox,
   MousePointerClick,
+  HelpCircle,
 } from 'lucide-react';
 
 export interface ActionControlsProps {
@@ -34,6 +35,7 @@ export interface ActionControlsProps {
   requiresPureSequence?: boolean;
   cardsPickedUpThisTurn?: string[];
   initialHandSizeThisTurn?: number;
+  onOpenRules?: () => void;
 }
 
 export const ActionControls: React.FC<ActionControlsProps> = ({
@@ -57,6 +59,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
   requiresPureSequence = false,
   cardsPickedUpThisTurn,
   initialHandSizeThisTurn,
+  onOpenRules,
 }) => {
   // Resolve effective selected cards
   const selectedCards: Card[] = useMemo(() => {
@@ -277,9 +280,24 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
                     <span className="lg:hidden">{`+pts`}</span>
                   </span>
                 ) : selectedCardCount >= 3 ? (
-                  <span className="inline-flex items-center gap-1 text-amber-950 font-bold bg-amber-100 border border-amber-400 px-1.5 py-0.5 sm:px-2 sm:py-0.5 md:px-2.5 md:py-1 rounded-lg shadow-sm text-[11px] sm:text-xs md:text-sm">
+                  <span
+                    title={meldValidation.error}
+                    className="inline-flex items-center gap-1 text-amber-950 font-bold bg-amber-100 border border-amber-400 px-1.5 py-0.5 sm:px-2 sm:py-0.5 md:px-2.5 md:py-1 rounded-lg shadow-sm text-xs whitespace-nowrap"
+                  >
                     <AlertCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-700 shrink-0" />
-                    <span className="truncate max-w-[80px] sm:max-w-[140px] md:max-w-none">{meldValidation.error}</span>
+                    <span className="2xl:hidden">Invalid</span>
+                    <span className="hidden 2xl:inline">{meldValidation.error}</span>
+                    {onOpenRules && (
+                      <button
+                        type="button"
+                        onClick={onOpenRules}
+                        aria-label="Open sequence rules"
+                        title="View sequence rules"
+                        className="ml-0.5 w-4 h-4 rounded-full bg-amber-200 hover:bg-amber-300 border border-amber-500/60 text-amber-950 flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                      >
+                        <HelpCircle className="w-3 h-3" />
+                      </button>
+                    )}
                   </span>
                 ) : null
               )}
@@ -472,9 +490,20 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
                   {`Valid ${meldValidation.type} Sequence`}
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 text-slate-400 bg-slate-800/70 border border-slate-700/60 px-2 py-0.5 rounded">
+                <span className="inline-flex items-center gap-1 text-slate-300 bg-slate-800/70 border border-slate-700/60 px-2 py-0.5 rounded text-xs">
                   <AlertCircle className="w-3 h-3 shrink-0 text-amber-400" />
-                  {meldValidation.error}
+                  <span>{meldValidation.error}</span>
+                  {onOpenRules && (
+                    <button
+                      type="button"
+                      onClick={onOpenRules}
+                      aria-label="Open sequence rules"
+                      title="View sequence rules"
+                      className="ml-0.5 w-4 h-4 rounded-full bg-slate-700 hover:bg-slate-600 text-amber-300 flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                    >
+                      <HelpCircle className="w-3 h-3" />
+                    </button>
+                  )}
                 </span>
               )
             ) : (

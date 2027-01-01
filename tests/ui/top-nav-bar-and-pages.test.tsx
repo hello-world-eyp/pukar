@@ -144,8 +144,8 @@ describe('Top Navigation Bar, Sequences Page & Scoreboard Page', () => {
         />
       );
 
-      // Team A players have cyan avatar badges
-      expect(html).toContain('bg-cyan-200 text-cyan-950 ring-cyan-400');
+      // Team A players have unified blue avatar badges
+      expect(html).toContain('bg-blue-200 text-blue-950 ring-blue-400');
       // Team B players have amber avatar badges
       expect(html).toContain('bg-amber-300 text-amber-950 ring-amber-400');
       // Old multi-color palette items (lime, pink, purple) are no longer used

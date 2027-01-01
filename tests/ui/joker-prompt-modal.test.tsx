@@ -194,6 +194,6 @@ describe('JokerPromptModal & UI Integration for Normal Joker', () => {
   it('renders the complete App component cleanly with Joker modal wired', () => {
     const html = renderToString(<App />);
     expect(html).toContain('data-testid="pukar-app"');
-    expect(html).toContain('PUKAR');
+    expect(html).toContain('pukar');
   });
 });

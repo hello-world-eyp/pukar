@@ -29,7 +29,7 @@ describe('Pukar Card Game - End-to-End Application Integration', () => {
       expect(html).toContain('data-testid="main-menu"');
 
       // Header branding
-      expect(html).toContain('PUKAR');
+      expect(html).toContain('pukar');
       expect(html).toContain('Royal Rummy');
 
       // The two main options

@@ -41,7 +41,7 @@ describe('UI Controls, Hand, Scoreboard & Inspector Components', () => {
         />
       );
 
-      expect(html).toContain('PUKAR');
+      expect(html).toContain('pukar');
       expect(html).toContain('Royal Rummy');
       expect(html).toContain('Round 2');
       expect(html).toContain('Team A');
