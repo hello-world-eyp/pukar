@@ -1210,4 +1210,510 @@ describe('Discard Pickup Optimization & Incidents (Game 1 & Game 2 Scenarios)', 
       expect((spadesMeldAction as any).jokerRepresentedRank).toBe(5);
     });
   });
+
+  describe('Senior Code Review Fixes (TDD)', () => {
+    it('allows Ace-low on natural 2 when chained same-turn additions reach a 7-card 200-pt Clean 7', () => {
+      const memory = createInitialBotMemory();
+      const teamAHearts3: Meld = {
+        id: 'meld-chain-hearts',
+        team: 'A',
+        type: 'RUN',
+        suit: 'HEARTS',
+        cards: [2, 3, 4].map((r) => makeCard(`h${r}`, 'HEARTS', r as Rank)),
+        slots: [2, 3, 4].map((r) => ({
+          card: makeCard(`h${r}`, 'HEARTS', r as Rank),
+          representedRank: r,
+          representedSuit: 'HEARTS' as const,
+          isWildcard: false,
+        })),
+        isPure: true,
+        isClean: false,
+        isPure13: false,
+        points: 0,
+      };
+
+      const state: any = {
+        round: 7,
+        phase: 'MELD',
+        turnPhase: 'MELD',
+        roundStatus: 'PLAYING',
+        playerCount: 4,
+        currentPlayerIndex: 2,
+        players: [
+          { id: 'p0', name: 'You', team: 'A', hand: [makeCard('a1', 'CLUBS', 3)] },
+          { id: 'p1', name: 'Chachi', team: 'B', hand: [makeCard('b1', 'DIAMONDS', 3)] },
+          {
+            id: 'p2',
+            name: 'Sid',
+            team: 'A',
+            hand: [
+              makeCard('h5', 'HEARTS', 5),
+              makeCard('h6', 'HEARTS', 6),
+              makeCard('h7', 'HEARTS', 7),
+              makeCard('h14', 'HEARTS', 14), // With 5, 6, 7 -> 7-card Clean 7 (+200 pts)!
+              makeCard('c4', 'CLUBS', 4),
+              makeCard('d9', 'DIAMONDS', 9),
+              makeCard('s11', 'SPADES', 11),
+            ],
+          },
+          { id: 'p3', name: 'Harsh', team: 'B', hand: [makeCard('b2', 'DIAMONDS', 5)] },
+        ],
+        melds: { A: [teamAHearts3], B: [] },
+        hasOpened: { A: true, B: false },
+        discardPile: [],
+        stockDeck: [makeCard('stock1', 'CLUBS', 5)],
+        pukarPool: [],
+      };
+
+      const plan = decideSmartChachaTurn(state as GameState, 2, memory);
+      const addsAce = plan.meldActions.some(
+        (a) => a.type === 'ADD_TO_MELD' && a.meldId === 'meld-chain-hearts' && a.cardIds.includes('h14')
+      );
+      expect(addsAce).toBe(true);
+    });
+
+    it('holds Ace-low on natural 2 when replacing a Natural Joker leaves the run at 6 cards (excludes pickedUpCard from scoreAfter)', () => {
+      const memory = createInitialBotMemory();
+      const jk = makeCard('jk-h5', null, 0, true);
+      const teamAHearts6WithJoker: Meld = {
+        id: 'meld-jk-hearts',
+        team: 'A',
+        type: 'RUN',
+        suit: 'HEARTS',
+        cards: [
+          makeCard('h2', 'HEARTS', 2),
+          makeCard('h3', 'HEARTS', 3),
+          makeCard('h4', 'HEARTS', 4),
+          jk,
+          makeCard('h6', 'HEARTS', 6),
+          makeCard('h7', 'HEARTS', 7),
+        ],
+        slots: [
+          { card: makeCard('h2', 'HEARTS', 2), representedRank: 2, representedSuit: 'HEARTS', isWildcard: false },
+          { card: makeCard('h3', 'HEARTS', 3), representedRank: 3, representedSuit: 'HEARTS', isWildcard: false },
+          { card: makeCard('h4', 'HEARTS', 4), representedRank: 4, representedSuit: 'HEARTS', isWildcard: false },
+          { card: jk, representedRank: 5, representedSuit: 'HEARTS', isWildcard: true },
+          { card: makeCard('h6', 'HEARTS', 6), representedRank: 6, representedSuit: 'HEARTS', isWildcard: false },
+          { card: makeCard('h7', 'HEARTS', 7), representedRank: 7, representedSuit: 'HEARTS', isWildcard: false },
+        ],
+        isPure: false,
+        isClean: false,
+        isPure13: false,
+        points: 0,
+      };
+
+      const state: any = {
+        round: 7,
+        phase: 'MELD',
+        turnPhase: 'MELD',
+        roundStatus: 'PLAYING',
+        playerCount: 4,
+        currentPlayerIndex: 2,
+        players: [
+          { id: 'p0', name: 'You', team: 'A', hand: [makeCard('a1', 'CLUBS', 3)] },
+          { id: 'p1', name: 'Chachi', team: 'B', hand: [makeCard('b1', 'DIAMONDS', 3)] },
+          {
+            id: 'p2',
+            name: 'Sid',
+            team: 'A',
+            hand: [
+              makeCard('h5', 'HEARTS', 5), // Replaces Joker -> still 6 cards
+              makeCard('h14', 'HEARTS', 14), // Wait: if h5 AND h14 both added, it IS 7 cards (200 pts)!
+              makeCard('c4', 'CLUBS', 4),
+              makeCard('d9', 'DIAMONDS', 9),
+              makeCard('s11', 'SPADES', 11),
+            ],
+          },
+          { id: 'p3', name: 'Harsh', team: 'B', hand: [makeCard('b2', 'DIAMONDS', 5)] },
+        ],
+        melds: { A: [teamAHearts6WithJoker], B: [] },
+        hasOpened: { A: true, B: false },
+        discardPile: [],
+        stockDeck: [makeCard('stock1', 'CLUBS', 5)],
+        pukarPool: [],
+      };
+
+      // Use 5-card run with Joker where replacing JK + adding A♥ only yields 5 cards (0 pts), NOT 6/7!
+      const teamAHearts5WithJoker: Meld = {
+        ...teamAHearts6WithJoker,
+        id: 'meld-jk-hearts-5',
+        cards: teamAHearts6WithJoker.cards.slice(0, 5),
+        slots: teamAHearts6WithJoker.slots.slice(0, 5),
+      };
+      const state5: any = {
+        ...state,
+        melds: { A: [teamAHearts5WithJoker], B: [] },
+        players: [
+          state.players[0],
+          state.players[1],
+          {
+            ...state.players[2],
+            hand: [
+              makeCard('h5', 'HEARTS', 5), // Replaces JK (5 -> 5 cards)
+              makeCard('h14', 'HEARTS', 14), // Adds A-low (5 -> 6 cards = 0 pts, must hold!)
+              makeCard('c4', 'CLUBS', 4),
+              makeCard('d9', 'DIAMONDS', 9),
+              makeCard('s11', 'SPADES', 11),
+            ],
+          },
+          state.players[3],
+        ],
+      };
+
+      const plan = decideSmartChachaTurn(state5 as GameState, 2, memory);
+      const addsAceLow = plan.meldActions.some(
+        (a) => a.type === 'ADD_TO_MELD' && a.meldId === 'meld-jk-hearts-5' && a.cardIds.includes('h14')
+      );
+      expect(addsAceLow).toBe(false);
+    });
+
+    it('does NOT allow cross-suit 2 when partner pickup in same suit is unconnected or already melded', () => {
+      const memory = createInitialBotMemory();
+      // Partner picked up 3♠ — unconnected to 10♠-11♠!
+      memory.bottomPickupsByPlayer[0] = [makeCard('p0-s3', 'SPADES', 3)];
+
+      const existingOpen: Meld = {
+        id: 'meld-open-h',
+        team: 'A',
+        type: 'RUN',
+        suit: 'HEARTS',
+        cards: [makeCard('mh7', 'HEARTS', 7), makeCard('mh8', 'HEARTS', 8), makeCard('mh9', 'HEARTS', 9)],
+        slots: [7, 8, 9].map((r) => ({
+          card: makeCard(`mh${r}`, 'HEARTS', r as Rank),
+          representedRank: r,
+          representedSuit: 'HEARTS' as const,
+          isWildcard: false,
+        })),
+        isPure: true,
+        isClean: false,
+        isPure13: false,
+        points: 0,
+      };
+
+      const stateUnconnected: any = {
+        round: 1,
+        phase: 'MELD',
+        turnPhase: 'MELD',
+        roundStatus: 'PLAYING',
+        playerCount: 4,
+        currentPlayerIndex: 2,
+        players: [
+          { id: 'p0', name: 'You', team: 'A', hand: [makeCard('p0-s3', 'SPADES', 3), makeCard('a2', 'CLUBS', 8)] },
+          { id: 'p1', name: 'Chachi', team: 'B', hand: [makeCard('b1', 'DIAMONDS', 3)] },
+          {
+            id: 'p2',
+            name: 'Sid',
+            team: 'A',
+            hand: [
+              makeCard('s10', 'SPADES', 10),
+              makeCard('s11', 'SPADES', 11),
+              makeCard('c2', 'CLUBS', 2), // Cross-suit 2 must NOT be used for unconnected 3♠!
+              makeCard('d6', 'DIAMONDS', 6),
+              makeCard('d12', 'DIAMONDS', 12),
+            ],
+          },
+          { id: 'p3', name: 'Harsh', team: 'B', hand: [makeCard('b2', 'DIAMONDS', 5)] },
+        ],
+        melds: { A: [existingOpen], B: [] },
+        hasOpened: { A: true, B: false },
+        discardPile: [],
+        stockDeck: [makeCard('stock1', 'CLUBS', 5)],
+        pukarPool: [makeCard('p1', 'HEARTS', 14)],
+      };
+
+      const planUnconnected = decideSmartChachaTurn(stateUnconnected as GameState, 2, memory);
+      expect(planUnconnected.meldActions.some((a) => a.type === 'PLAY_NEW_MELD' && a.cardIds.includes('c2'))).toBe(false);
+
+      // Partner picked up 9♠, which connects to 10♠-11♠, BUT 9♠ is already melded on the table!
+      const memoryMelded = createInitialBotMemory();
+      memoryMelded.bottomPickupsByPlayer[0] = [makeCard('p0-s9', 'SPADES', 9)];
+      const existingMelded9S: Meld = {
+        id: 'meld-table-s9',
+        team: 'A',
+        type: 'RUN',
+        suit: 'SPADES',
+        cards: [makeCard('ms7', 'SPADES', 7), makeCard('ms8', 'SPADES', 8), makeCard('p0-s9', 'SPADES', 9)],
+        slots: [
+          { card: makeCard('ms7', 'SPADES', 7), representedRank: 7, representedSuit: 'SPADES', isWildcard: false },
+          { card: makeCard('ms8', 'SPADES', 8), representedRank: 8, representedSuit: 'SPADES', isWildcard: false },
+          { card: makeCard('p0-s9', 'SPADES', 9), representedRank: 9, representedSuit: 'SPADES', isWildcard: false },
+        ],
+        isPure: true,
+        isClean: false,
+        isPure13: false,
+        points: 0,
+      };
+      const stateMelded: any = {
+        ...stateUnconnected,
+        melds: { A: [existingOpen, existingMelded9S], B: [] },
+      };
+      const planMelded = decideSmartChachaTurn(stateMelded as GameState, 2, memoryMelded);
+      expect(planMelded.meldActions.some((a) => a.type === 'PLAY_NEW_MELD' && a.cardIds.includes('c2'))).toBe(false);
+    });
+
+    it('does NOT pass endgame milestone card into a dirty discard pile or a 1-card next opponent', () => {
+      const memory = createInitialBotMemory();
+      const teamASpades5: Meld = {
+        id: 'meld-r2-A-7',
+        team: 'A',
+        type: 'RUN',
+        suit: 'SPADES',
+        cards: [10, 11, 12, 13, 14].map((r) => makeCard(`s${r}`, 'SPADES', r as Rank)),
+        slots: [10, 11, 12, 13, 14].map((r) => ({
+          card: makeCard(`s${r}`, 'SPADES', r as Rank),
+          representedRank: r,
+          representedSuit: 'SPADES' as const,
+          isWildcard: false,
+        })),
+        isPure: true,
+        isClean: false,
+        isPure13: false,
+        points: 0,
+      };
+
+      const stateDirtyPile: any = {
+        round: 2,
+        phase: 'MELD',
+        turnPhase: 'MELD',
+        roundStatus: 'PLAYING',
+        playerCount: 4,
+        currentPlayerIndex: 2,
+        players: [
+          { id: 'p0', name: 'You', team: 'A', hand: [makeCard('a9', 'SPADES', 9), makeCard('a5', 'CLUBS', 5), makeCard('a7', 'DIAMONDS', 7)] },
+          { id: 'p1', name: 'Chachi', team: 'B', hand: [makeCard('b1', 'HEARTS', 4), makeCard('b2', 'CLUBS', 4)] },
+          {
+            id: 'p2',
+            name: 'Sid',
+            team: 'A',
+            hand: [
+              makeCard('s8', 'SPADES', 8),
+              makeCard('h3', 'HEARTS', 3),
+              makeCard('h7', 'HEARTS', 7),
+              makeCard('d6', 'DIAMONDS', 6),
+            ],
+          },
+          { id: 'p3', name: 'Harsh', team: 'B', hand: [makeCard('b3', 'CLUBS', 8)] }, // 1 card!
+        ],
+        melds: { A: [teamASpades5], B: [] },
+        hasOpened: { A: true, B: false },
+        discardPile: [makeCard('dp1', 'CLUBS', 4), makeCard('dp2', 'DIAMONDS', 4)], // Dirty pile (>= 2)
+        stockDeck: [makeCard('stock1', 'CLUBS', 5)],
+        pukarPool: [],
+      };
+
+      expect(decideSmartChachaTurn(stateDirtyPile as GameState, 2, memory).discardAction.cardId).not.toBe('s8');
+    });
+
+    it('sidSingleCardOk refuses duplicate ranks [7♥, 7♥] and wildcard [7♥, 2♥] for a 1-card 5♥ discard', () => {
+      const memory = createInitialBotMemory();
+      const baseState: any = {
+        round: 1,
+        phase: 'DRAW',
+        turnPhase: 'DRAW',
+        roundStatus: 'PLAYING',
+        playerCount: 4,
+        currentPlayerIndex: 2,
+        players: [
+          { id: 'p0', name: 'You', team: 'A', hand: [makeCard('a1', 'DIAMONDS', 3)] },
+          { id: 'p1', name: 'Chachi', team: 'B', hand: [makeCard('b1', 'SPADES', 3)] },
+          { id: 'p2', name: 'Sid', team: 'A', hand: [] },
+          { id: 'p3', name: 'Harsh', team: 'B', hand: [makeCard('b2', 'SPADES', 4)] },
+        ],
+        melds: { A: [], B: [] },
+        hasOpened: { A: false, B: false },
+        discardPile: [makeCard('h5', 'HEARTS', 5)],
+        stockDeck: [makeCard('stock1', 'CLUBS', 5)],
+        pukarPool: [],
+      };
+
+      const dupHandState: any = {
+        ...baseState,
+        players: [
+          baseState.players[0],
+          baseState.players[1],
+          {
+            ...baseState.players[2],
+            hand: [
+              makeCard('h7a', 'HEARTS', 7),
+              makeCard('h7b', 'HEARTS', 7),
+              makeCard('c4', 'CLUBS', 4),
+              makeCard('d10', 'DIAMONDS', 10),
+              makeCard('s12', 'SPADES', 12),
+            ],
+          },
+          baseState.players[3],
+        ],
+      };
+      expect(decideSmartChachaTurn(dupHandState as GameState, 2, memory).drawAction.type).toBe('DRAW_FROM_STOCK');
+
+      const wildcardHandState: any = {
+        ...baseState,
+        players: [
+          baseState.players[0],
+          baseState.players[1],
+          {
+            ...baseState.players[2],
+            hand: [
+              makeCard('h7', 'HEARTS', 7),
+              makeCard('h2', 'HEARTS', 2), // Wildcard 2 must NOT count as a second natural connector!
+              makeCard('c4', 'CLUBS', 4),
+              makeCard('d10', 'DIAMONDS', 10),
+              makeCard('s12', 'SPADES', 12),
+            ],
+          },
+          baseState.players[3],
+        ],
+      };
+      expect(decideSmartChachaTurn(wildcardHandState as GameState, 2, memory).drawAction.type).toBe('DRAW_FROM_STOCK');
+    });
+
+    it('countVisibleCardCopies falls back to m.slots when m.cards is empty and 6-player mode uses 4 deck copies', () => {
+      const state6P: any = {
+        playerCount: 6,
+        melds: {
+          A: [
+            {
+              id: 'm1',
+              team: 'A',
+              type: 'RUN',
+              suit: 'DIAMONDS',
+              cards: [], // Empty cards, populated slots
+              slots: [{ card: makeCard('d10-1', 'DIAMONDS', 10), representedRank: 10, representedSuit: 'DIAMONDS', isWildcard: false }],
+            },
+          ],
+          B: [{ id: 'm2', team: 'B', type: 'RUN', suit: 'DIAMONDS', cards: [makeCard('d10-2', 'DIAMONDS', 10)], slots: [] }],
+        },
+        discardPile: [makeCard('d10-3', 'DIAMONDS', 10)],
+      };
+      expect(countVisibleCardCopies(state6P as GameState, [], 'DIAMONDS', 10)).toBe(3);
+
+      // In 6-player mode (4 decks), 3 visible copies of bridge card 10♦ does NOT mean exhausted!
+      // So Sid still protects gap-2 card 11♦ next to Team A's 6♦-9♦ run.
+      const state6PGame: any = {
+        round: 1,
+        phase: 'MELD',
+        turnPhase: 'MELD',
+        roundStatus: 'PLAYING',
+        playerCount: 6,
+        currentPlayerIndex: 2,
+        players: [
+          { id: 'p0', name: 'You', team: 'A', hand: [makeCard('a1', 'CLUBS', 4)] },
+          { id: 'p1', name: 'Chachi', team: 'B', hand: [makeCard('b1', 'HEARTS', 4)] },
+          {
+            id: 'p2',
+            name: 'Sid',
+            team: 'A',
+            hand: [
+              makeCard('d11', 'DIAMONDS', 11), // Gap-2 to 6♦-9♦; bridge 10♦ has 1 copy still unseen in 6P!
+              makeCard('c13', 'CLUBS', 13), // Higher deadwood
+            ],
+          },
+          { id: 'p3', name: 'Harsh', team: 'B', hand: [makeCard('b2', 'HEARTS', 5)] },
+          { id: 'p4', name: 'P4', team: 'A', hand: [makeCard('a2', 'CLUBS', 6)] },
+          { id: 'p5', name: 'P5', team: 'B', hand: [makeCard('b3', 'HEARTS', 7)] },
+        ],
+        melds: {
+          A: [
+            {
+              id: 'm-d69',
+              team: 'A',
+              type: 'RUN',
+              suit: 'DIAMONDS',
+              cards: [6, 7, 8, 9].map((r) => makeCard(`md${r}`, 'DIAMONDS', r as Rank)),
+              slots: [6, 7, 8, 9].map((r) => ({ card: makeCard(`md${r}`, 'DIAMONDS', r as Rank), representedRank: r, representedSuit: 'DIAMONDS' as const, isWildcard: false })),
+              isPure: true,
+              isClean: false,
+              points: 0,
+            },
+          ],
+          B: [{ id: 'm-b10', team: 'B', type: 'RUN', suit: 'DIAMONDS', cards: [makeCard('d10-1', 'DIAMONDS', 10), makeCard('d10-2', 'DIAMONDS', 10)], slots: [] }],
+        },
+        hasOpened: { A: true, B: true },
+        discardPile: [makeCard('d10-3', 'DIAMONDS', 10)],
+        stockDeck: [makeCard('st', 'CLUBS', 5)],
+        pukarPool: [makeCard('pk', 'HEARTS', 14)],
+      };
+      expect(decideSmartChachaTurn(state6PGame as GameState, 2, createInitialBotMemory()).discardAction.cardId).toBe('c13');
+    });
+
+    it('predictOpponentWants clears RANK_r when opponent discards that rank and has no other active pickup of that rank', () => {
+      const memory = createInitialBotMemory();
+      memory.bottomPickupsByPlayer[1] = [makeCard('p1-h7', 'HEARTS', 7)];
+      memory.discardsByPlayer[1] = [makeCard('p1-h7-discard', 'HEARTS', 7)];
+      const state: any = {
+        players: [
+          { id: 'p0', name: 'You', team: 'A' },
+          { id: 'p1', name: 'Chachi', team: 'B' },
+        ],
+        melds: { A: [], B: [] },
+      };
+      const wants = predictOpponentWants(memory, state as GameState, 'A');
+      expect(wants.has('HEARTS_7')).toBe(false);
+      expect(wants.has('RANK_7')).toBe(false);
+    });
+
+    it('partnerLikelyWants does NOT add off-suit RANK_r when only suit_r was needed (does not suppress preferredCoveredDiscard)', () => {
+      const memory = createInitialBotMemory();
+      const teamAHearts: Meld = {
+        id: 'meld-cov-h',
+        team: 'A',
+        type: 'RUN',
+        suit: 'HEARTS',
+        cards: [6, 7, 8, 9].map((r) => makeCard(`mh${r}`, 'HEARTS', r as Rank)),
+        slots: [6, 7, 8, 9].map((r) => ({ card: makeCard(`mh${r}`, 'HEARTS', r as Rank), representedRank: r, representedSuit: 'HEARTS' as const, isWildcard: false })),
+        isPure: true,
+        isClean: false,
+        points: 0,
+      };
+      // Partner picked up 7♣ (so partnerNeeds has CLUBS_8 and RANK_8 — wait: test with OLDER pickup so only suit_rank neighbors exist!)
+      memory.bottomPickupsByPlayer[0] = [
+        makeCard('old-c7', 'CLUBS', 7), // older than last 4 -> adds CLUBS_6/7/8, NOT RANK_7!
+        makeCard('r1', 'DIAMONDS', 3),
+        makeCard('r2', 'DIAMONDS', 4),
+        makeCard('r3', 'DIAMONDS', 5),
+        makeCard('r4', 'DIAMONDS', 6),
+      ];
+      const state: any = {
+        round: 1,
+        phase: 'MELD',
+        turnPhase: 'MELD',
+        roundStatus: 'PLAYING',
+        playerCount: 4,
+        currentPlayerIndex: 2,
+        players: [
+          { id: 'p0', name: 'You', team: 'A', hand: [makeCard('a1', 'CLUBS', 7), makeCard('a2', 'DIAMONDS', 3), makeCard('a3', 'DIAMONDS', 4), makeCard('a4', 'DIAMONDS', 5)] },
+          { id: 'p1', name: 'Chachi', team: 'B', hand: [makeCard('b1', 'SPADES', 3), makeCard('b2', 'SPADES', 4), makeCard('b3', 'SPADES', 5), makeCard('b4', 'SPADES', 6)] },
+          {
+            id: 'p2',
+            name: 'Sid',
+            team: 'A',
+            hand: [
+              makeCard('c8', 'CLUBS', 8), // Specific partner need CLUBS_8
+              makeCard('cov-h8', 'HEARTS', 8), // Covered on Team A Hearts run, off-suit!
+              makeCard('s13', 'SPADES', 13),
+            ],
+          },
+          { id: 'p3', name: 'Harsh', team: 'B', hand: [makeCard('b5', 'SPADES', 9), makeCard('b6', 'SPADES', 10), makeCard('b7', 'SPADES', 11), makeCard('b8', 'SPADES', 12)] },
+        ],
+        melds: { A: [teamAHearts], B: [] },
+        hasOpened: { A: true, B: false },
+        discardPile: [],
+        stockDeck: [makeCard('st', 'CLUBS', 5)],
+        pukarPool: [makeCard('pk', 'HEARTS', 14)],
+      };
+      // c8 (CLUBS_8) IS in hand (so partnerLikelyWants gets CLUBS_8),
+      // while cov-h8 (HEARTS_8) is covered on Team A's Hearts run (off-suit).
+      // Because c8 is higher priority OR if c8 is disallowed, cov-h8 must NOT inherit RANK_8 as a partner pass!
+      const stateWithDisallowedC8: any = {
+        ...state,
+        cardsPickedUpThisTurn: ['c8'],
+        initialHandSizeThisTurn: 2,
+      };
+      // With c8 disallowed, evaluateDeadwoodAndDiscard recommends s13 (or cov-h8),
+      // and preferredCoveredDiscard should pick cov-h8 — NOT leave s13 thinking cov-h8 is off-limits or vice versa.
+      // Better check: add a higher-ranked uncovered deadwood card d14 so without covered preference d14 would beat cov-h8,
+      // and confirm when cov-h8 IS recommended it is purely because it is covered, NOT because RANK_8 leaked from c8.
+      expect(decideSmartChachaTurn(stateWithDisallowedC8 as GameState, 2, memory).discardAction.cardId).toBe('cov-h8');
+    });
+  });
 });

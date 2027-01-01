@@ -22,6 +22,24 @@ import {
   evaluateDiscardPilePickup,
 } from '../hand-analyzer';
 
+function collectTableCardIds(state: GameState): Set<string> {
+  const tableCardIds = new Set<string>();
+  if (state.melds) {
+    Object.values(state.melds).forEach((meldList) => {
+      (meldList as Meld[]).forEach((m) => {
+        m.cards?.forEach((c) => tableCardIds.add(c.id));
+        m.slots?.forEach((s) => s.card && tableCardIds.add(s.card.id));
+      });
+    });
+  }
+  return tableCardIds;
+}
+
+function getPlayerCardCount(player: GameState['players'][number] | undefined): number {
+  if (!player) return 0;
+  return (player as { cardCount?: number }).cardCount ?? player.hand?.length ?? 0;
+}
+
 /**
  * Counts how many copies of a specific natural card (suit, rank) are already visible
  * across table melds, discard pile, and the bot's own hand.
@@ -42,7 +60,11 @@ export function countVisibleCardCopies(
   };
   for (const meldList of Object.values(state.melds || {})) {
     for (const m of meldList as Meld[]) {
-      for (const c of m.cards || []) checkCard(c);
+      const meldCards =
+        m.cards && m.cards.length > 0
+          ? m.cards
+          : (m.slots || []).map((s) => s.card);
+      for (const c of meldCards) checkCard(c);
     }
   }
   for (const c of state.discardPile || []) checkCard(c);
@@ -57,26 +79,28 @@ export function predictOpponentWants(
 ): Set<string> {
   const wants = new Set<string>();
   const opponentTeam: Team = botTeam === 'A' ? 'B' : 'A';
-
-  // Collect card IDs currently on the table in melds
-  const tableCardIds = new Set<string>();
-  if (state.melds) {
-    Object.values(state.melds).forEach((meldList) => {
-      (meldList as Meld[]).forEach((m) => {
-        m.cards?.forEach((c) => tableCardIds.add(c.id));
-        m.slots?.forEach((s) => s.card && tableCardIds.add(s.card.id));
-      });
-    });
-  }
+  const tableCardIds = collectTableCardIds(state);
+  const activePickupRanksByPlayer = new Map<number, Set<number>>();
 
   // 1. Analyze cards opponents picked up from the bottom pile (recency-weighted: last 8 unmelded)
   state.players.forEach((player, pIdx) => {
     if (player.team === opponentTeam) {
+      const discardedIds = new Set((memory.discardsByPlayer[pIdx] || []).map((c) => c.id));
+      const discardedSuitRanks = new Set(
+        (memory.discardsByPlayer[pIdx] || [])
+          .filter((c) => c.suit !== null)
+          .map((c) => `${c.suit}_${c.rank}`)
+      );
       const activePickups = (memory.bottomPickupsByPlayer[pIdx] || [])
-        .filter((c) => !tableCardIds.has(c.id))
+        .filter((c) => !tableCardIds.has(c.id) && !discardedIds.has(c.id))
         .slice(-8);
+      const activeRanks = new Set<number>();
       activePickups.forEach((card, idx) => {
         const isRecent = idx >= activePickups.length - 4;
+        const cardKey = card.suit ? `${card.suit}_${card.rank}` : null;
+        if (cardKey && discardedSuitRanks.has(cardKey)) {
+          return;
+        }
         if (card.suit) {
           // Opponent is building around this card's rank and suit
           wants.add(`${card.suit}_${card.rank}`);
@@ -88,13 +112,16 @@ export function predictOpponentWants(
         // Only infer broad cross-suit set connectors from recent pickups
         if (isRecent) {
           wants.add(`RANK_${card.rank}`);
+          activeRanks.add(card.rank);
         }
       });
+      activePickupRanksByPlayer.set(pIdx, activeRanks);
     }
   });
 
   // 2. Analyze opponents' table sequences and sets
   const oppMelds = state.melds[opponentTeam] || [];
+  const oppSetRanks = new Set<number>();
   for (const meld of oppMelds) {
     if (meld.type === 'RUN' && meld.suit) {
       const ranks = meld.slots.map((s) => s.representedRank).sort((a, b) => a - b);
@@ -115,9 +142,15 @@ export function predictOpponentWants(
         }
         // Note: Do NOT add generic RANK_${r} for table runs across other suits!
       }
-    } else if (meld.type === 'SET' && meld.slots.length > 0) {
-      const setRank = meld.slots[0].representedRank;
-      wants.add(`RANK_${setRank}`);
+    } else if (meld.type === 'SET') {
+      const setRank =
+        meld.rank ??
+        meld.slots?.find((s) => !s.isWildcard)?.representedRank ??
+        meld.cards?.find((c) => !isWildcard(c))?.rank;
+      if (setRank !== undefined) {
+        wants.add(`RANK_${setRank}`);
+        oppSetRanks.add(setRank);
+      }
     }
   }
 
@@ -130,6 +163,13 @@ export function predictOpponentWants(
           wants.delete(`${card.suit}_${card.rank}`);
         }
         wants.delete(card.id);
+        const stillNeededBySet = oppSetRanks.has(card.rank);
+        const stillActiveForAnyOpp = Array.from(activePickupRanksByPlayer.values()).some((s) =>
+          s.has(card.rank)
+        );
+        if (!stillNeededBySet && !stillActiveForAnyOpp) {
+          wants.delete(`RANK_${card.rank}`);
+        }
       }
     }
   });
@@ -153,16 +193,7 @@ export function predictPartnerNeeds(
     }
   });
 
-  // Collect table card IDs
-  const tableCardIds = new Set<string>();
-  if (state.melds) {
-    Object.values(state.melds).forEach((meldList) => {
-      (meldList as Meld[]).forEach((m) => {
-        m.cards?.forEach((c) => tableCardIds.add(c.id));
-        m.slots?.forEach((s) => s.card && tableCardIds.add(s.card.id));
-      });
-    });
-  }
+  const tableCardIds = collectTableCardIds(state);
 
   for (const partnerIdx of partnerIndices) {
     // 1. Cards partner discarded (deadwood partner does NOT want)
@@ -227,7 +258,7 @@ export function decideSmartChachaTurn(
   const nextPlayer = state.players[nextPlayerIndex];
   const isNextPlayerOpponent = nextPlayer && nextPlayer.team === opponentTeam;
   const nextOpponentCardCount = isNextPlayerOpponent
-    ? ((nextPlayer as any).cardCount ?? nextPlayer.hand?.length ?? 0)
+    ? getPlayerCardCount(nextPlayer)
     : undefined;
   const lastPlayerIndex = (botIndex + state.playerCount - 1) % state.playerCount;
   const lastPlayer = state.players[lastPlayerIndex];
@@ -288,13 +319,15 @@ export function decideSmartChachaTurn(
     (p, idx) => idx !== botIndex && p.team === team
   );
   const partner = partnerIndex >= 0 ? state.players[partnerIndex] : undefined;
-  const partnerCardCount = partner
-    ? ((partner as any).cardCount ?? partner.hand?.length ?? 0)
-    : undefined;
+  const partnerCardCount = partner ? getPlayerCardCount(partner) : undefined;
+  const tableCardIds = collectTableCardIds(state);
   const partnerPickups = partnerIndex >= 0 ? (memory.bottomPickupsByPlayer[partnerIndex] || []) : [];
   const partnerDiscards = partnerIndex >= 0 ? (memory.discardsByPlayer[partnerIndex] || []) : [];
   const partnerDiscardIds = new Set(partnerDiscards.map((c) => c.id));
-  const partnerKnownCards = partnerPickups.filter((c) => !partnerDiscardIds.has(c.id));
+  const partnerKnownCards = partnerPickups.filter(
+    (c) => !partnerDiscardIds.has(c.id) && !tableCardIds.has(c.id)
+  );
+  const activePartnerKnownCards = partnerKnownCards.filter((c) => !isWildcard(c));
 
   const isDiscardPhase = state.phase === 'DISCARD' || state.turnPhase === 'DISCARD';
   const isCloseToPukar = hand.length <= 3;
@@ -314,17 +347,6 @@ export function decideSmartChachaTurn(
       });
   const meldActions: GameAction[] = [];
   const usedCardIdsAfterFilter = new Set<string>(meldPlan.usedCardIds);
-
-  // Build lookup of active partner-known cards (exclude cards already on the table)
-  const tableCardIdsForJoker = new Set<string>();
-  for (const mList of Object.values(state.melds || {})) {
-    for (const m of mList as Meld[]) {
-      m.cards?.forEach((c) => tableCardIdsForJoker.add(c.id));
-    }
-  }
-  const activePartnerKnownCards = partnerKnownCards.filter(
-    (c) => !tableCardIdsForJoker.has(c.id) && !isWildcard(c)
-  );
 
   for (const newMeld of meldPlan.meldsToPlay) {
     let jokerRepresentedRank: number | undefined;
@@ -346,8 +368,17 @@ export function decideSmartChachaTurn(
     });
   }
 
+  // Clone team melds into virtualMelds so chained same-turn additions evaluate against
+  // updated slots/cards (and exclude any replaced Natural Joker from scoreAfter).
+  const virtualMelds: Meld[] = myTeamMelds.map((m) => ({
+    ...m,
+    cards: [...m.cards],
+    slots: [...m.slots],
+  }));
+
   for (const addition of meldPlan.additionsToPlay) {
-    const targetMeld = myTeamMelds.find((m) => m.id === addition.meldId);
+    const targetMeldIndex = virtualMelds.findIndex((m) => m.id === addition.meldId);
+    const targetMeld = targetMeldIndex >= 0 ? virtualMelds[targetMeldIndex] : undefined;
     let jokerRepresentedRank: number | undefined;
 
     if (targetMeld && targetMeld.type === 'RUN') {
@@ -364,12 +395,17 @@ export function decideSmartChachaTurn(
         }
       }
 
-      // Ace-on-2 hold rule: Sid avoids locking a natural suited 2 by playing Ace-low on it
-      // unless it achieves a guaranteed 100/200/500 pt score, close to Pukar, or final turn.
-      const addsAce = addCards.some((c) => c.rank === 14 && !isWildcard(c));
-      if (addsAce && !isFinalTurn && !isCloseToPukar) {
-        const validation = canAddCardsToMeld(targetMeld, addCards, jokerRepresentedRank);
-        if (validation.valid && validation.updatedSlots) {
+      const validation = canAddCardsToMeld(targetMeld, addCards, jokerRepresentedRank);
+      if (validation.valid && validation.updatedSlots) {
+        const meldCardsWithoutPickedUp = validation.pickedUpCard
+          ? targetMeld.cards.filter((c) => c.id !== validation.pickedUpCard!.id)
+          : targetMeld.cards;
+        const nextCards = [...meldCardsWithoutPickedUp, ...addCards];
+
+        // Ace-on-2 hold rule: Sid avoids locking a natural suited 2 by playing Ace-low on it
+        // unless it achieves a guaranteed 100/200/500 pt score, close to Pukar, or final turn.
+        const addsAce = addCards.some((c) => c.rank === 14 && !isWildcard(c));
+        if (addsAce && !isFinalTurn && !isCloseToPukar) {
           const hasNaturalTwo = targetMeld.slots.some(
             (s) => s.card.rank === 2 && s.representedRank === 2 && !s.isWildcard
           );
@@ -379,7 +415,7 @@ export function decideSmartChachaTurn(
           if (hasNaturalTwo && placesAceLow) {
             const scoreAfter = evaluateMeldScore({
               ...targetMeld,
-              cards: [...targetMeld.cards, ...addCards],
+              cards: nextCards,
               slots: validation.updatedSlots,
             }).points;
             if (scoreAfter < 100) {
@@ -389,6 +425,12 @@ export function decideSmartChachaTurn(
             }
           }
         }
+
+        virtualMelds[targetMeldIndex] = {
+          ...targetMeld,
+          cards: nextCards,
+          slots: validation.updatedSlots,
+        };
       }
     }
 
@@ -408,7 +450,7 @@ export function decideSmartChachaTurn(
   const anyOpponentNearOut = state.players.some(
     (p) =>
       p.team === opponentTeam &&
-      (((p as any).cardCount ?? p.hand?.length ?? 0) <= (actualPukarPoolCount === 0 ? 3 : 2))
+      getPlayerCardCount(p) <= (actualPukarPoolCount === 0 ? 3 : 2)
   );
   const opponentNeedsLockdown =
     (nextOpponentCardCount !== undefined &&
@@ -423,12 +465,13 @@ export function decideSmartChachaTurn(
   const partnerHandCount = partnerCardCount ?? 0;
   const isPartnerOnLessThan3Cards = partnerHandCount > 0 && partnerHandCount < 3;
   const isNextOpponentDangerousForPass =
-    actualPukarPoolCount === 0 &&
     isNextPlayerOpponent &&
     nextOpponentCardCount !== undefined &&
-    nextOpponentCardCount > 0 &&
-    nextOpponentCardCount <= 3 &&
-    !isPartnerOnLessThan3Cards;
+    (nextOpponentCardCount === 1 ||
+      (actualPukarPoolCount === 0 &&
+        nextOpponentCardCount > 0 &&
+        nextOpponentCardCount <= 3 &&
+        !isPartnerOnLessThan3Cards));
 
   const { partnerNeeds } = predictPartnerNeeds(memory, state, team, botIndex);
 
@@ -518,8 +561,7 @@ export function decideSmartChachaTurn(
             } else if (
               card.rank === minR - 2 ||
               card.rank === maxR + 2 ||
-              (card.rank === 14 && minR === 3) ||
-              (card.rank === 3 && minR === 2)
+              (card.rank === 14 && minR === 3)
             ) {
               // Check if the bridge rank between the table run and this card is completely exhausted
               const bridgeRank =
@@ -527,8 +569,6 @@ export function decideSmartChachaTurn(
                   ? minR - 1
                   : card.rank === maxR + 2
                   ? maxR + 1
-                  : card.rank === 14 && minR === 3
-                  ? 2
                   : 2;
               const bridgeCopiesVisible = countVisibleCardCopies(state, hand, card.suit, bridgeRank);
               if (bridgeCopiesVisible >= totalDeckCopies) {
@@ -553,12 +593,14 @@ export function decideSmartChachaTurn(
       isTeamMeldGapNeighbor;
 
     // Endgame milestone pass (e.g. 8♠ for 5-card pure 10♠-11♠-12♠-13♠-14♠ when stock <= 4 & pukar === 0):
-    // If partner could reach a 100/200-pt 7-card sequence and Sid can't play it himself, allow passing it!
+    // Only pass when the discard pile is clean and the next opponent is not dangerous.
     if (
       isEndgameMilestonePassCandidate &&
       !isTeamMeldAdd &&
       !opponentCanIntercept &&
       !potentialMeldCardIds.has(card.id) &&
+      isDiscardPileCleanForPartner &&
+      !isNextOpponentDangerousForPass &&
       partner
     ) {
       partnerLikelyWants.add(cardKey);
@@ -597,7 +639,9 @@ export function decideSmartChachaTurn(
         } else if (partner) {
           partnerLikelyWants.add(cardKey);
           partnerLikelyWants.add(card.id);
-          partnerLikelyWants.add(rankKey);
+          if (partnerNeeds.has(rankKey)) {
+            partnerLikelyWants.add(rankKey);
+          }
         }
       }
     } else {

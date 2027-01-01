@@ -164,12 +164,25 @@ export function findCandidateRunsInSuit(
         const naturalJokers = wildcards.filter((c) => isNaturalJoker(c));
         const crossSuit2s = wildcards.filter((c) => c.rank === 2 && c.suit !== suit);
 
+        const actualWindowRanks = windowRanks.map((r) => (r === 1 ? 14 : r));
+        const minW = windowRanks[0];
+        const maxW = windowRanks[windowRanks.length - 1];
         const partnerHasSuitConnector =
           options?.partnerCardCount !== undefined &&
           options.partnerCardCount <= 8 &&
-          (options.partnerKnownCards || []).some(
-            (pc) => pc.suit === suit && !isWildcard(pc)
-          );
+          (options.partnerKnownCards || []).some((pc) => {
+            if (pc.suit !== suit || isWildcard(pc) || isNaturalJoker(pc)) {
+              return false;
+            }
+            if (actualWindowRanks.includes(pc.rank)) {
+              return false;
+            }
+            return (
+              pc.rank === minW - 1 ||
+              pc.rank === maxW + 1 ||
+              (pc.rank === 14 && minW === 2)
+            );
+          });
 
         const allowCrossSuit2 =
           (Boolean(options?.isCloseToPukar) ||
@@ -2656,7 +2669,14 @@ export function evaluateDiscardPilePickup(
       options.myRecentDiscards.length > 0
     ) {
       const matchesOwnRecentDiscard = options.myRecentDiscards.some(
-        (d) => d.id === topCard.id || (d.suit === topCard.suit && d.rank === topCard.rank)
+        (d, idx) =>
+          d.id === topCard.id ||
+          (idx >= options.myRecentDiscards!.length - 2 &&
+            !isWildcard(topCard) &&
+            !isNaturalJoker(topCard) &&
+            d.suit !== null &&
+            d.suit === topCard.suit &&
+            d.rank === topCard.rank)
       );
       if (matchesOwnRecentDiscard) {
         const isDirectAdd = teamMelds.some((m) => canAddCardsToMeld(m, [topCard]).valid);
@@ -2750,7 +2770,27 @@ export function evaluateDiscardPilePickup(
           ));
 
     // Smart Chacha (Sid) stays selective on 1-card discards: avoid taking a single card
-    // that only connects loosely to 1 card in hand (no immediate meld, add, or 2+ suited connections).
+    // that only connects loosely to 1 card in hand (no immediate meld, add, or 2+ distinct natural suited connections).
+    const distinctSuitedConnectorRanks = new Set(
+      hand
+        .filter((h) => {
+          if (
+            !h.suit ||
+            h.suit !== topCard.suit ||
+            isWildcard(h) ||
+            isNaturalJoker(h) ||
+            h.rank === 2
+          ) {
+            return false;
+          }
+          const isWithinTwo = Math.abs(h.rank - topCard.rank) <= 2;
+          const isAceLowWrap =
+            (h.rank === 14 && topCard.rank === 3) ||
+            (h.rank === 3 && topCard.rank === 14);
+          return isWithinTwo || isAceLowWrap;
+        })
+        .map((h) => h.rank)
+    );
     const sidSingleCardOk =
       options.personality !== 'SMART_CHACHA' ||
       pileLength > 1 ||
@@ -2759,11 +2799,7 @@ export function evaluateDiscardPilePickup(
       findPotentialNewMelds([...hand, topCard], { requirePure }).some((m) =>
         m.cards.some((c) => c.id === topCard.id)
       ) ||
-      hand.filter(
-        (h) =>
-          h.suit === topCard.suit &&
-          Math.abs(h.rank - topCard.rank) <= 2
-      ).length >= 2;
+      distinctSuitedConnectorRanks.size >= 2;
 
     if (helpsSequence && jadugarOk && sidSingleCardOk) {
       const combined = [...hand, ...discardPile];
