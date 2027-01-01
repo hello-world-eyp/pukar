@@ -850,5 +850,65 @@ describe('Discard Pickup Optimization & Incidents (Game 1 & Game 2 Scenarios)', 
       // Should protect c8 instead of passing it into Harsh's dangerous seat
       expect(plan.discardAction.cardId).toBe('s13');
     });
+
+    it('skips a 1-card loose connector (e.g. 11♥ with only 10♥ in hand) and draws from stock instead (snap 56 & 98 regression)', () => {
+      const memory = createInitialBotMemory();
+      const stateSnap56: any = {
+        round: 6,
+        phase: 'DRAW',
+        turnPhase: 'DRAW',
+        roundStatus: 'PLAYING',
+        playerCount: 4,
+        currentPlayerIndex: 2,
+        players: [
+          { id: 'p0', name: 'You', team: 'A', hand: [makeCard('a1', 'DIAMONDS', 3)] },
+          { id: 'p1', name: 'Chachi', team: 'B', hand: [makeCard('b1', 'SPADES', 3)] },
+          {
+            id: 'p2',
+            name: 'Sid',
+            team: 'A',
+            hand: [
+              makeCard('d3', 'DIAMONDS', 3),
+              makeCard('h10', 'HEARTS', 10),
+              makeCard('c7', 'CLUBS', 7),
+              makeCard('c6', 'CLUBS', 6),
+              makeCard('c10', 'CLUBS', 10),
+              makeCard('c12', 'CLUBS', 12),
+            ],
+          },
+          { id: 'p3', name: 'Harsh', team: 'B', hand: [makeCard('b2', 'SPADES', 4)] },
+        ],
+        melds: { A: [], B: [] },
+        hasOpened: { A: false, B: false },
+        discardPile: [makeCard('h11', 'HEARTS', 11)], // Only connects loosely to h10
+        stockDeck: [makeCard('stock1', 'CLUBS', 5)],
+        pukarPool: [],
+      };
+
+      expect(decideSmartChachaTurn(stateSnap56 as GameState, 2, memory).drawAction.type).toBe('DRAW_FROM_STOCK');
+
+      // With 2 suited connectors (h10 + h12), Sid still takes the 1-card h11 because it forms a meld!
+      const stateWithMeld: any = {
+        ...stateSnap56,
+        players: [
+          ...stateSnap56.players.slice(0, 2),
+          {
+            id: 'p2',
+            name: 'Sid',
+            team: 'A',
+            hand: [
+              makeCard('h10', 'HEARTS', 10),
+              makeCard('h12', 'HEARTS', 12),
+              makeCard('c7', 'CLUBS', 7),
+              makeCard('c6', 'CLUBS', 6),
+              makeCard('d3', 'DIAMONDS', 3),
+            ],
+          },
+          stateSnap56.players[3],
+        ],
+      };
+
+      expect(decideSmartChachaTurn(stateWithMeld as GameState, 2, memory).drawAction.type).toBe('TAKE_DISCARD');
+    });
   });
 });

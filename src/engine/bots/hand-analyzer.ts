@@ -2749,7 +2749,23 @@ export function evaluateDiscardPilePickup(
               (h.suit === topCard.suit && Math.abs(h.rank - topCard.rank) <= 1)
           ));
 
-    if (helpsSequence && jadugarOk) {
+    // Smart Chacha (Sid) stays selective on 1-card discards: avoid taking a single card
+    // that only connects loosely to 1 card in hand (no immediate meld, add, or 2+ suited connections).
+    const sidSingleCardOk =
+      options.personality !== 'SMART_CHACHA' ||
+      pileLength > 1 ||
+      isMilestoneCard ||
+      teamMelds.some((m) => canAddCardsToMeld(m, [topCard]).valid) ||
+      findPotentialNewMelds([...hand, topCard], { requirePure }).some((m) =>
+        m.cards.some((c) => c.id === topCard.id)
+      ) ||
+      hand.filter(
+        (h) =>
+          h.suit === topCard.suit &&
+          Math.abs(h.rank - topCard.rank) <= 2
+      ).length >= 2;
+
+    if (helpsSequence && jadugarOk && sidSingleCardOk) {
       const combined = [...hand, ...discardPile];
       const disallowedId = pileLength === 1 ? topCard.id : undefined;
       const safeDiscardExists = hasSafeDiscard(
