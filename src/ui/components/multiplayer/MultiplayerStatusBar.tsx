@@ -34,7 +34,7 @@ export const MultiplayerStatusBar: React.FC<MultiplayerStatusBarProps> = ({
       data-testid="multiplayer-status-bar"
       role="region"
       aria-label="Multiplayer Game Status"
-      className="w-full bg-slate-900/95 border-b border-slate-700/80 px-4 py-2 flex items-center justify-between text-xs text-slate-300 backdrop-blur-md z-40 transition-all shadow-md"
+      className="w-full bg-slate-900/95 border-b border-slate-700/80 px-4 py-2 flex items-center justify-between text-xs text-slate-300 backdrop-blur-md z-40 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-md"
     >
       <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
         {/* Connection Status Icon & Label */}
@@ -47,7 +47,7 @@ export const MultiplayerStatusBar: React.FC<MultiplayerStatusBarProps> = ({
             <>
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
               <Wifi className="w-3.5 h-3.5 text-emerald-400" data-testid="status-icon-connected" />
-              <span className="text-emerald-400 font-extrabold uppercase text-[11px] tracking-wide">
+              <span className="text-emerald-400 font-extrabold uppercase text-xs tracking-wide">
                 Connected
               </span>
             </>
@@ -55,7 +55,7 @@ export const MultiplayerStatusBar: React.FC<MultiplayerStatusBarProps> = ({
             <>
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping" aria-hidden="true" />
               <Radio className="w-3.5 h-3.5 text-amber-400 animate-pulse" data-testid="status-icon-reconnecting" />
-              <span className="text-amber-400 font-extrabold uppercase text-[11px] tracking-wide">
+              <span className="text-amber-400 font-extrabold uppercase text-xs tracking-wide">
                 Reconnecting...
               </span>
             </>
@@ -63,7 +63,7 @@ export const MultiplayerStatusBar: React.FC<MultiplayerStatusBarProps> = ({
             <>
               <span className="w-2.5 h-2.5 rounded-full bg-red-400" aria-hidden="true" />
               <WifiOff className="w-3.5 h-3.5 text-red-400" data-testid="status-icon-disconnected" />
-              <span className="text-red-400 font-extrabold uppercase text-[11px] tracking-wide">
+              <span className="text-red-400 font-extrabold uppercase text-xs tracking-wide">
                 Disconnected
               </span>
             </>
@@ -72,7 +72,7 @@ export const MultiplayerStatusBar: React.FC<MultiplayerStatusBarProps> = ({
 
         {/* 4-Letter Room Code */}
         <div className="flex items-center gap-1.5" data-testid="status-room-container">
-          <span className="text-slate-400 font-semibold uppercase text-[10px] tracking-wider">Room:</span>
+          <span className="text-slate-400 font-semibold uppercase text-xs tracking-wider">Room:</span>
           <span
             data-testid="status-room-code"
             className="font-mono font-black text-amber-300 tracking-wider text-sm px-2 py-0.5 rounded bg-slate-800/80 border border-slate-700/60"

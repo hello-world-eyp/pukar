@@ -113,7 +113,7 @@ export const TableMeldBoard: React.FC<TableMeldBoardProps> = ({
         <button
           type="button"
           onClick={() => setMobileActiveTeam('A')}
-          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-black transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-1.5 cursor-pointer ${
             mobileActiveTeam === 'A'
               ? 'bg-blue-600 text-white shadow-md'
               : 'text-stone-700 hover:text-stone-950'
@@ -121,12 +121,12 @@ export const TableMeldBoard: React.FC<TableMeldBoardProps> = ({
         >
           <span className="w-2 h-2 rounded-full bg-blue-300" />
           <span>Team A ({listA.length})</span>
-          <span className="text-[10px] opacity-80">{scoreA} pts</span>
+          <span className="text-xs opacity-80">{scoreA} pts</span>
         </button>
         <button
           type="button"
           onClick={() => setMobileActiveTeam('B')}
-          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-black transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-1.5 cursor-pointer ${
             mobileActiveTeam === 'B'
               ? 'bg-amber-600 text-white shadow-md'
               : 'text-stone-700 hover:text-stone-950'
@@ -134,7 +134,7 @@ export const TableMeldBoard: React.FC<TableMeldBoardProps> = ({
         >
           <span className="w-2 h-2 rounded-full bg-amber-300" />
           <span>Team B ({listB.length})</span>
-          <span className="text-[10px] opacity-80">{scoreB} pts</span>
+          <span className="text-xs opacity-80">{scoreB} pts</span>
         </button>
       </div>
 
@@ -309,7 +309,7 @@ const TeamMeldColumn: React.FC<TeamMeldColumnProps> = ({
       data-team={team}
       className={`rounded-2xl sm:rounded-3xl border-2 ${
         isBlue ? 'border-sky-300/80 bg-white/60' : 'border-amber-300/80 bg-white/60'
-      } p-2 sm:p-2.5 flex flex-col gap-1.5 sm:gap-2 shadow-sm transition-all ${
+      } p-2 sm:p-2.5 flex flex-col gap-1.5 sm:gap-2 shadow-sm transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
         isActive ? activeRing : ''
       }`}
     >
@@ -323,7 +323,7 @@ const TeamMeldColumn: React.FC<TeamMeldColumnProps> = ({
             {teamName}
           </h3>
           {isActive && (
-            <span className="text-[11px] sm:text-xs font-black px-1.5 py-0.5 rounded uppercase tracking-wider bg-sky-500 text-white shadow-sm">
+            <span className="text-xs font-black px-1.5 py-0.5 rounded uppercase tracking-wider bg-sky-500 text-white shadow-sm">
               Active Turn
             </span>
           )}
@@ -871,9 +871,9 @@ export const MeldCardItem: React.FC<MeldCardItemProps> = ({
   const containerClasses = isCompleteSequence
     ? 'bg-gradient-to-br from-amber-50 via-yellow-50 to-amber-100/80 border-2 border-amber-400 text-amber-950 ring-2 ring-amber-300/60 shadow-md cursor-not-allowed'
     : isDragOverTarget
-    ? 'border-2 border-emerald-400 ring-4 ring-emerald-400/80 shadow-2xl shadow-emerald-500/30 bg-emerald-50/95 scale-[1.02] cursor-copy transition-all'
+    ? 'border-2 border-emerald-400 ring-4 ring-emerald-400/80 shadow-2xl shadow-emerald-500/30 bg-emerald-50/95 scale-[1.02] cursor-copy transition-[color,background-color,border-color,box-shadow,transform,opacity]'
     : isEligibleToAutoAdd
-    ? 'border-2 border-yellow-400 ring-4 ring-yellow-400/70 shadow-2xl shadow-yellow-500/30 bg-yellow-50/90 cursor-pointer hover:scale-[1.015] hover:border-yellow-300 hover:ring-yellow-300 transition-all'
+    ? 'border-2 border-yellow-400 ring-4 ring-yellow-400/70 shadow-2xl shadow-yellow-500/30 bg-yellow-50/90 cursor-pointer hover:scale-[1.015] hover:border-yellow-300 hover:ring-yellow-300 transition-[color,background-color,border-color,box-shadow,transform,opacity]'
     : isSelected
     ? 'bg-amber-100/80 border-2 border-amber-500 ring-2 ring-amber-400/50 shadow-md'
     : 'bg-white/90 border-2 border-stone-300/80 hover:border-stone-400 hover:bg-white shadow-sm';
@@ -898,7 +898,7 @@ export const MeldCardItem: React.FC<MeldCardItemProps> = ({
           ? 'Complete Sequence (500 pts) • Full 13-card sequence; no cards can be added'
           : undefined
       }
-      className={`relative group rounded-xl p-1.5 sm:p-2 transition-all w-full min-w-0 max-w-full [overflow-x:clip] overflow-y-visible ${
+      className={`relative group rounded-xl p-1.5 sm:p-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] w-full min-w-0 max-w-full [overflow-x:clip] overflow-y-visible ${
         isCompleteSequence
           ? 'cursor-not-allowed'
           : isDragOverTarget
@@ -935,11 +935,11 @@ export const MeldCardItem: React.FC<MeldCardItemProps> = ({
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
             {autoAddValidation?.pickedUpCard && (
-              <span className="text-[10px] font-black bg-stone-900 text-yellow-300 border border-yellow-400/40 px-1.5 py-0.5 rounded">
+              <span className="text-xs font-black bg-stone-900 text-yellow-300 border border-yellow-400/40 px-1.5 py-0.5 rounded">
                 🃏 Picks up Joker!
               </span>
             )}
-            <span className="text-[10px] uppercase px-1.5 py-0.5 rounded bg-yellow-400 text-stone-950 shadow-sm shrink-0 border border-yellow-600">
+            <span className="text-xs uppercase px-1.5 py-0.5 rounded bg-yellow-400 text-stone-950 shadow-sm shrink-0 border border-yellow-600">
               Click to Auto-Add
             </span>
           </div>
@@ -995,7 +995,7 @@ export const MeldCardItem: React.FC<MeldCardItemProps> = ({
                   }
                 }}
                 title="Zoom into sequence to inspect cards in detail"
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition-all cursor-pointer hover:scale-105 shrink-0 whitespace-nowrap shadow-sm filter-none opacity-100"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer hover:scale-105 shrink-0 whitespace-nowrap shadow-sm filter-none opacity-100"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
                 <span>Zoom</span>

@@ -105,7 +105,7 @@ export const JokerPromptModal: React.FC<JokerPromptModalProps> = ({
                 type="button"
                 data-testid={`joker-option-${option.rank}`}
                 onClick={() => onSelect(option.rank)}
-                className="w-full flex items-center justify-between p-3.5 sm:p-4.5 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border-2 border-slate-700/80 hover:border-amber-400/80 transition-all duration-150 group cursor-pointer text-left shadow-lg hover:shadow-amber-500/10"
+                className="w-full flex items-center justify-between p-3.5 sm:p-4.5 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border-2 border-slate-700/80 hover:border-amber-400/80 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 group cursor-pointer text-left shadow-lg hover:shadow-amber-500/10"
               >
                 <div className="flex items-center gap-3.5 sm:gap-5 min-w-0 flex-1">
                   {/* Full Authentic Playing Card */}
@@ -143,7 +143,7 @@ export const JokerPromptModal: React.FC<JokerPromptModalProps> = ({
                 </div>
 
                 {/* Action CTA Button */}
-                <div className="ml-3 sm:ml-4 shrink-0 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-amber-500/20 border-2 border-amber-500/50 text-amber-300 text-xs font-black group-hover:bg-amber-400 group-hover:text-slate-950 transition-all shadow-md group-hover:scale-105">
+                <div className="ml-3 sm:ml-4 shrink-0 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-amber-500/20 border-2 border-amber-500/50 text-amber-300 text-xs font-black group-hover:bg-amber-400 group-hover:text-slate-950 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-md group-hover:scale-105">
                   Select
                 </div>
               </button>

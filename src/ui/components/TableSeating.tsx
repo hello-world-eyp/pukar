@@ -168,7 +168,7 @@ export const PlayerSeat: React.FC<PlayerSeatProps> = ({
         onClick={() => onSelectPlayer?.(playerIndex)}
         role={onSelectPlayer ? 'button' : undefined}
         tabIndex={onSelectPlayer ? 0 : undefined}
-        className={`relative rounded-2xl border-2 px-3 py-1.5 shadow-md backdrop-blur-md transition-all bg-white/95 ${
+        className={`relative rounded-2xl border-2 px-3 py-1.5 shadow-md backdrop-blur-md transition-[color,background-color,border-color,box-shadow,transform,opacity] bg-white/95 ${
           isTeamA ? 'border-sky-300' : 'border-amber-300'
         } ${rippleClass} ${
           isTurn
@@ -243,7 +243,7 @@ export const PlayerSeat: React.FC<PlayerSeatProps> = ({
             {!connected && (
               <span
                 data-testid={`avatar-disconnect-dot-${playerIndex}`}
-                className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-red-600 border-2 border-white rounded-full flex items-center justify-center text-[8px] font-black text-white shadow-sm"
+                className="absolute -bottom-1 -right-1 w-4 h-4 bg-red-600 border-2 border-white rounded-full flex items-center justify-center text-xs leading-none font-black text-white shadow-sm"
                 title="Disconnected"
               >
                 !
@@ -255,7 +255,7 @@ export const PlayerSeat: React.FC<PlayerSeatProps> = ({
             <div className="text-sm font-black text-stone-900 truncate flex items-center gap-1">
               <span className="truncate">{player.name || `Player ${playerIndex + 1}`}</span>
               {isViewed && (
-                <span className="text-[11px] font-black text-amber-900 px-1 bg-amber-100 border border-amber-300 rounded">
+                <span className="text-xs font-black text-amber-900 px-1 bg-amber-100 border border-amber-300 rounded">
                   (You)
                 </span>
               )}
@@ -279,7 +279,7 @@ export const PlayerSeat: React.FC<PlayerSeatProps> = ({
       onClick={() => onSelectPlayer?.(playerIndex)}
       role={onSelectPlayer ? 'button' : undefined}
       tabIndex={onSelectPlayer ? 0 : undefined}
-      className={`relative rounded-2xl border-2 p-2 sm:p-2.5 shadow-md backdrop-blur-md transition-all bg-white/95 ${
+      className={`relative rounded-2xl border-2 p-2 sm:p-2.5 shadow-md backdrop-blur-md transition-[color,background-color,border-color,box-shadow,transform,opacity] bg-white/95 ${
         isTeamA ? 'border-sky-300' : 'border-amber-300'
       } ${rippleClass} ${
         isTurn
@@ -355,7 +355,7 @@ export const PlayerSeat: React.FC<PlayerSeatProps> = ({
           {!connected && (
             <span
               data-testid={`avatar-disconnect-dot-${playerIndex}`}
-              className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-red-600 border-2 border-white rounded-full flex items-center justify-center text-[8px] font-black text-white shadow-sm"
+              className="absolute -bottom-1 -right-1 w-4 h-4 bg-red-600 border-2 border-white rounded-full flex items-center justify-center text-xs leading-none font-black text-white shadow-sm"
               title="Disconnected"
             >
               !
@@ -368,7 +368,7 @@ export const PlayerSeat: React.FC<PlayerSeatProps> = ({
           <div className="text-sm sm:text-base font-black text-stone-900 truncate flex items-center gap-1">
             <span className="truncate">{player.name || `Player ${playerIndex + 1}`}</span>
             {isViewed && (
-              <span className="text-[11px] font-black text-amber-900 px-1 bg-amber-100 border border-amber-300 rounded">
+              <span className="text-xs font-black text-amber-900 px-1 bg-amber-100 border border-amber-300 rounded">
                 (You)
               </span>
             )}

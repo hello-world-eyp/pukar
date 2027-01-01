@@ -3,7 +3,7 @@ import { Meld, Team, MatchStats, Player, SanitizedPlayer } from '../../engine/ty
 import { evaluateMeldScore } from '../../engine/meld-validator';
 import { MatchAnalyticsView } from './MatchAnalyticsView';
 import { PlayingCard } from './PlayingCard';
-import { Trophy, Crown, ArrowRight, Shield, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Trophy, Crown, ArrowRight, Shield, Sparkles, CheckCircle2, ClipboardList, Layers } from 'lucide-react';
 
 export interface RoundSummaryModalProps {
   isOpen?: boolean;
@@ -142,37 +142,40 @@ export const RoundSummaryModal: React.FC<RoundSummaryModalProps> = ({
             type="button"
             data-testid="tab-round-breakdown"
             onClick={() => setActiveTab('ROUND')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
               activeTab === 'ROUND'
                 ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-950/50'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800'
             }`}
           >
-            📋 Round Breakdown
+            <ClipboardList className="w-3.5 h-3.5 shrink-0" />
+            <span>Round Breakdown</span>
           </button>
           <button
             type="button"
             data-testid="tab-match-awards"
             onClick={() => setActiveTab('AWARDS')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
               activeTab === 'AWARDS'
                 ? 'bg-amber-600 text-white shadow-lg shadow-amber-950/50'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800'
             }`}
           >
-            🏆 Match Awards & Analytics
+            <Trophy className="w-3.5 h-3.5 shrink-0" />
+            <span>Match Awards &amp; Analytics</span>
           </button>
           <button
             type="button"
             data-testid="tab-remaining-hands"
             onClick={() => setActiveTab('HANDS')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
               activeTab === 'HANDS'
-                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-950/50'
+                ? 'bg-slate-700 text-white border border-slate-500 shadow-lg'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800'
             }`}
           >
-            🃏 Remaining Hands
+            <Layers className="w-3.5 h-3.5 shrink-0" />
+            <span>Remaining Hands</span>
           </button>
         </div>
 

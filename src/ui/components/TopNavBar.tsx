@@ -225,7 +225,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
           {players.length > 0 && (
             <div className="flex items-center gap-1.5 px-2 py-1 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300">
               <div
-                className={`h-5 w-5 rounded-full flex items-center justify-center font-black text-[10px] shrink-0 ${
+                className={`h-5 w-5 rounded-full flex items-center justify-center font-black text-xs shrink-0 ${
                   (players[activeIndex]?.team ?? 'A') === 'A'
                     ? TEAM_AVATAR_PALETTE.A.bg
                     : TEAM_AVATAR_PALETTE.B.bg
@@ -289,7 +289,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
             type="button"
             data-testid="tab-table"
             onClick={() => onTabChange('table')}
-            className={`h-10 sm:h-11 px-4 sm:px-5 rounded-xl text-sm font-bold transition-all flex items-center justify-center cursor-pointer ${
+            className={`h-10 sm:h-11 px-4 sm:px-5 rounded-xl text-sm font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center cursor-pointer ${
               activeTab === 'table'
                 ? 'bg-slate-100 text-slate-950 shadow-md scale-[1.02]'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
@@ -303,7 +303,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
             type="button"
             data-testid="tab-sequences"
             onClick={() => onTabChange('sequences')}
-            className={`h-10 sm:h-11 px-4 sm:px-5 rounded-xl text-sm font-bold transition-all flex items-center justify-center cursor-pointer ${
+            className={`h-10 sm:h-11 px-4 sm:px-5 rounded-xl text-sm font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center cursor-pointer ${
               activeTab === 'sequences'
                 ? 'bg-slate-100 text-slate-950 shadow-md scale-[1.02]'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
@@ -317,7 +317,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
             type="button"
             data-testid="tab-scoreboard"
             onClick={() => onTabChange('scoreboard')}
-            className={`h-10 sm:h-11 px-4 sm:px-5 rounded-xl text-sm font-bold transition-all flex items-center justify-center cursor-pointer ${
+            className={`h-10 sm:h-11 px-4 sm:px-5 rounded-xl text-sm font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center cursor-pointer ${
               activeTab === 'scoreboard'
                 ? 'bg-slate-100 text-slate-950 shadow-md scale-[1.02]'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
@@ -332,7 +332,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
             data-testid="tab-how-to-play"
             id="btn-rules-modal"
             onClick={onOpenRules}
-            className="h-10 sm:h-11 px-4 sm:px-5 rounded-xl text-sm font-bold text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all flex items-center justify-center cursor-pointer"
+            className="h-10 sm:h-11 px-4 sm:px-5 rounded-xl text-sm font-bold text-slate-400 hover:text-white hover:bg-slate-800/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center cursor-pointer"
           >
             How to play
           </button>
@@ -360,7 +360,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
               <div
                 key={player.id || `nav-p-${originalIndex}`}
                 data-testid={`nav-player-${originalIndex}`}
-                className={`h-10 sm:h-11 flex items-center gap-2 px-2.5 sm:px-3 rounded-xl transition-all ${
+                className={`h-10 sm:h-11 flex items-center gap-2 px-2.5 sm:px-3 rounded-xl transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                   isTurn
                     ? 'bg-amber-400/15 border border-amber-400/60 shadow-md shadow-amber-400/10 ring-1 ring-amber-400/40 text-white'
                     : 'text-slate-300'
@@ -483,7 +483,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
                 }
                 className={`h-10 sm:h-11 px-3 ${
                   voiceChat.isAdmin && voiceChat.onAdminMutePlayer ? 'rounded-l-xl' : 'rounded-xl'
-                } border transition-all flex items-center gap-1.5 cursor-pointer shrink-0 font-bold text-xs sm:text-sm shadow-sm ${
+                } border transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center gap-1.5 cursor-pointer shrink-0 font-bold text-xs sm:text-sm shadow-sm ${
                   !voiceChat.isVoiceActive || voiceChat.isMuted
                     ? 'bg-slate-900 border-slate-700 text-stone-300 hover:text-white hover:bg-slate-800'
                     : 'bg-emerald-950 border-emerald-500 text-emerald-300 ring-2 ring-emerald-400/40 shadow-emerald-500/20'
@@ -560,7 +560,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
                             <span className="text-xs font-bold text-white truncate max-w-[110px]">
                               {p.name}
                             </span>
-                            <span className="text-[10px] text-slate-400">Team {p.team}</span>
+                            <span className="text-xs text-slate-400">Team {p.team}</span>
                           </div>
 
                           <div className="flex items-center gap-1.5 shrink-0">
@@ -571,7 +571,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
                                 voiceChat.onAdminMutePlayer?.(p.id, 'TEMP');
                               }}
                               title="Temporarily mute this player (player can unmute)"
-                              className="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors cursor-pointer"
+                              className="px-2 py-1 rounded-lg text-xs font-bold bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors cursor-pointer"
                             >
                               Mute Temp
                             </button>
@@ -584,7 +584,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
                                   voiceChat.onAdminMutePlayer?.(p.id, 'UNMUTE');
                                 }}
                                 title="Unlock player's microphone"
-                                className="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors flex items-center gap-1 cursor-pointer"
+                                className="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors flex items-center gap-1 cursor-pointer"
                               >
                                 <Unlock className="w-2.5 h-2.5" />
                                 <span>Unlock</span>
@@ -597,7 +597,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
                                   voiceChat.onAdminMutePlayer?.(p.id, 'HARD');
                                 }}
                                 title="Permanently lock player's mic until you unlock it"
-                                className="px-2 py-1 rounded-lg text-[10px] font-bold bg-red-600 hover:bg-red-500 text-white transition-colors flex items-center gap-1 cursor-pointer"
+                                className="px-2 py-1 rounded-lg text-xs font-bold bg-red-600 hover:bg-red-500 text-white transition-colors flex items-center gap-1 cursor-pointer"
                               >
                                 <Lock className="w-2.5 h-2.5" />
                                 <span>Lock</span>
@@ -651,7 +651,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
             type="button"
             data-testid="btn-exit-to-menu"
             onClick={onExitToMenu}
-            className="h-10 sm:h-11 px-3.5 sm:px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm shrink-0"
+            className="h-10 sm:h-11 px-3.5 sm:px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-sm font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center gap-1.5 cursor-pointer shadow-sm shrink-0"
             title="Return to Main Menu"
           >
             <Home className="w-4 h-4 text-amber-400" />
@@ -665,7 +665,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
             type="button"
             data-testid="btn-restart-game"
             onClick={onNewGame}
-            className="h-10 sm:h-11 px-4 sm:px-4.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm shrink-0"
+            className="h-10 sm:h-11 px-4 sm:px-4.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-sm font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center gap-1.5 cursor-pointer shadow-sm shrink-0"
             title="Start New Game / Change Configuration"
           >
             <RotateCcw className="w-4 h-4" />
@@ -715,7 +715,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
                     onTabChange('table');
                     setIsMobileMenuOpen(false);
                   }}
-                  className={`h-11 px-3 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`h-11 px-3 rounded-xl text-sm font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-2 cursor-pointer ${
                     activeTab === 'table'
                       ? 'bg-slate-100 text-slate-950 shadow-md font-black'
                       : 'bg-slate-900 border border-slate-800 text-slate-300'
@@ -729,7 +729,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
                     onTabChange('sequences');
                     setIsMobileMenuOpen(false);
                   }}
-                  className={`h-11 px-3 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`h-11 px-3 rounded-xl text-sm font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-2 cursor-pointer ${
                     activeTab === 'sequences'
                       ? 'bg-slate-100 text-slate-950 shadow-md font-black'
                       : 'bg-slate-900 border border-slate-800 text-slate-300'
@@ -743,7 +743,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
                     onTabChange('scoreboard');
                     setIsMobileMenuOpen(false);
                   }}
-                  className={`h-11 px-3 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`h-11 px-3 rounded-xl text-sm font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-2 cursor-pointer ${
                     activeTab === 'scoreboard'
                       ? 'bg-slate-100 text-slate-950 shadow-md font-black'
                       : 'bg-slate-900 border border-slate-800 text-slate-300'

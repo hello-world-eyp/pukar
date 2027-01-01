@@ -142,7 +142,7 @@ export const GameSetupModal: React.FC<GameSetupModalProps> = ({
                 type="button"
                 data-testid="btn-select-4p"
                 onClick={() => handlePlayerCountChange(4)}
-                className={`py-4 sm:py-5 px-5 sm:px-6 rounded-2xl sm:rounded-3xl font-bold border flex items-center justify-center gap-3.5 transition-all cursor-pointer ${
+                className={`py-4 sm:py-5 px-5 sm:px-6 rounded-2xl sm:rounded-3xl font-bold border flex items-center justify-center gap-3.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                   playerCount === 4
                     ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 border-amber-300 shadow-xl shadow-amber-500/25 ring-4 ring-amber-400/40 scale-[1.01]'
                     : 'bg-slate-900/80 hover:bg-slate-800 text-slate-300 border-slate-700/80 hover:border-slate-600'
@@ -161,7 +161,7 @@ export const GameSetupModal: React.FC<GameSetupModalProps> = ({
                 type="button"
                 data-testid="btn-select-6p"
                 onClick={() => handlePlayerCountChange(6)}
-                className={`py-4 sm:py-5 px-5 sm:px-6 rounded-2xl sm:rounded-3xl font-bold border flex items-center justify-center gap-3.5 transition-all cursor-pointer ${
+                className={`py-4 sm:py-5 px-5 sm:px-6 rounded-2xl sm:rounded-3xl font-bold border flex items-center justify-center gap-3.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                   playerCount === 6
                     ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 border-amber-300 shadow-xl shadow-amber-500/25 ring-4 ring-amber-400/40 scale-[1.01]'
                     : 'bg-slate-900/80 hover:bg-slate-800 text-slate-300 border-slate-700/80 hover:border-slate-600'
@@ -230,7 +230,7 @@ export const GameSetupModal: React.FC<GameSetupModalProps> = ({
                         value={names[playerIndex] || ''}
                         onChange={(e) => handleNameChange(playerIndex, e.target.value)}
                         placeholder={`Player ${playerIndex + 1}`}
-                        className="w-full h-11 sm:h-12 bg-slate-900/90 border-2 border-slate-700 focus:border-blue-400 rounded-xl px-4 py-2 text-xs font-bold text-white placeholder-slate-500 focus:outline-none focus:ring-4 focus:ring-blue-400/25 transition-all shadow-inner"
+                        className="w-full h-11 sm:h-12 bg-slate-900/90 border-2 border-slate-700 focus:border-blue-400 rounded-xl px-4 py-2 text-xs font-bold text-white placeholder-slate-500 focus:outline-none focus:ring-4 focus:ring-blue-400/25 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-inner"
                       />
                     </div>
                   ))}
@@ -266,7 +266,7 @@ export const GameSetupModal: React.FC<GameSetupModalProps> = ({
                         value={names[playerIndex] || ''}
                         onChange={(e) => handleNameChange(playerIndex, e.target.value)}
                         placeholder={`Player ${playerIndex + 1}`}
-                        className="w-full h-11 sm:h-12 bg-slate-900/90 border-2 border-slate-700 focus:border-amber-400 rounded-xl px-4 py-2 text-xs font-bold text-white placeholder-slate-500 focus:outline-none focus:ring-4 focus:ring-amber-400/25 transition-all shadow-inner"
+                        className="w-full h-11 sm:h-12 bg-slate-900/90 border-2 border-slate-700 focus:border-amber-400 rounded-xl px-4 py-2 text-xs font-bold text-white placeholder-slate-500 focus:outline-none focus:ring-4 focus:ring-amber-400/25 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-inner"
                       />
                     </div>
                   ))}
@@ -296,7 +296,7 @@ export const GameSetupModal: React.FC<GameSetupModalProps> = ({
             <button
               type="submit"
               data-testid="btn-start-game"
-              className="flex-1 sm:flex-none h-11 sm:h-12 px-8 sm:px-10 rounded-xl sm:rounded-2xl btn-game-amber font-black text-xs flex items-center justify-center gap-2.5 cursor-pointer shadow-xl shadow-amber-950/60 hover:scale-[1.01] active:scale-[0.99] transition-all"
+              className="flex-1 sm:flex-none h-11 sm:h-12 px-8 sm:px-10 rounded-xl sm:rounded-2xl btn-game-amber font-black text-xs flex items-center justify-center gap-2.5 cursor-pointer shadow-xl shadow-amber-950/60 hover:scale-[1.01] active:scale-[0.99] transition-[color,background-color,border-color,box-shadow,transform,opacity]"
             >
               <Play className="w-4 h-4 fill-slate-950" />
               <span>{isGameInProgress ? 'Restart & Deal' : 'Start Game'}</span>

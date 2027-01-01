@@ -639,18 +639,40 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
       {/* HAND TOOLBAR & STATUS (STRICT ONE LINE) */}
       <div className="relative flex flex-nowrap items-center justify-between gap-1 sm:gap-2 border-b border-[#a47b4e]/40 pb-1.5 w-full overflow-x-hidden overflow-y-hidden">
         {/* PLAYER IDENTITY & CARD COUNTS */}
-        {/* Mobile Compact Identity (<768px): Avatar + Name + Selected Count */}
-        <div className="flex md:hidden items-center gap-1 shrink-0 min-w-0">
-          <div className="w-7 h-7 rounded-full bg-stone-900 text-stone-100 border-2 border-white flex items-center justify-center font-black text-xs shrink-0 shadow-sm">
+        {/* Mobile Compact Identity (<768px): Team-ring Avatar + Name + Card Count + Selected Count */}
+        <div className="flex md:hidden items-center gap-1.5 shrink-0 min-w-0">
+          <div
+            className={`relative w-7 h-7 rounded-full bg-stone-900 text-stone-100 border-2 border-white flex items-center justify-center font-black text-xs shrink-0 shadow-sm ${
+              playerTeam === 'A'
+                ? 'ring-2 ring-blue-500'
+                : playerTeam === 'B'
+                ? 'ring-2 ring-amber-500'
+                : ''
+            }`}
+            title={playerTeam ? `Team ${playerTeam}` : undefined}
+          >
             {playerName ? playerName.charAt(0).toUpperCase() : 'P'}
+            {isCurrentPlayer && (
+              <span
+                className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border border-stone-900"
+                aria-label="Active turn"
+              />
+            )}
           </div>
-          <span className="font-black text-stone-950 text-xs tracking-tight truncate max-w-[50px]">
-            {playerName}
-          </span>
+          <div className="flex items-center gap-1 min-w-0">
+            <span className="font-black text-stone-950 text-xs tracking-tight truncate max-w-[88px]">
+              {playerName}
+            </span>
+            {!isChoosingPukar && (
+              <span className="text-stone-700 font-bold text-xs shrink-0 pukar-num">
+                {`(${cards.length})`}
+              </span>
+            )}
+          </div>
           {!isChoosingPukar && selectedCardIds.length > 0 && (
             <span
               data-testid="selected-count"
-              className="text-amber-950 font-black bg-amber-200 border border-amber-400 px-1 py-0.5 rounded-md text-[10px] shrink-0 leading-none"
+              className="text-amber-950 font-black bg-amber-200 border border-amber-400 px-1 py-0.5 rounded-md text-xs shrink-0 leading-none pukar-num"
             >
               {selectedCardIds.length}
             </span>
@@ -667,7 +689,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
               <span className="font-black text-stone-950 text-sm sm:text-base tracking-tight">{playerName}</span>
               {playerTeam && (
                 <span
-                  className={`text-[10px] sm:text-xs font-black px-1.5 sm:px-2 py-0.5 rounded-md uppercase tracking-wider shadow-sm ${
+                  className={`text-xs font-black px-1.5 sm:px-2 py-0.5 rounded-md uppercase tracking-wider shadow-sm ${
                     playerTeam === 'A'
                       ? 'bg-blue-600 text-white'
                       : 'bg-amber-600 text-white'
@@ -677,14 +699,14 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
                 </span>
               )}
               {isCurrentPlayer && (
-                <span className="text-[10px] sm:text-xs font-black text-emerald-950 bg-emerald-300 border border-emerald-500 px-1.5 sm:px-2 py-0.5 rounded-md shadow-sm">
+                <span className="text-xs font-black text-emerald-950 bg-emerald-300 border border-emerald-500 px-1.5 sm:px-2 py-0.5 rounded-md shadow-sm">
                   Active Turn
                 </span>
               )}
               {isHovering && (
                 <span
                   data-testid="badge-hovering-dock"
-                  className="text-[10px] sm:text-xs font-black text-amber-950 bg-amber-300 border border-amber-500 px-1.5 sm:px-2 py-0.5 rounded-md shadow-sm flex items-center gap-1"
+                  className="text-xs font-black text-amber-950 bg-amber-300 border border-amber-500 px-1.5 sm:px-2 py-0.5 rounded-md shadow-sm flex items-center gap-1"
                   title="Hand is hovering docked at the bottom because sequences have expanded to a second row. Scroll the board up/down to see all sequences."
                 >
                   <Pin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-900" />
@@ -759,7 +781,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
                   ? `Frustration is on cooldown (${frustrationRemainingSecs}s remaining)`
                   : 'Express your frustration!'
               }
-              className={`h-7 sm:h-8.5 px-1.5 sm:px-2.5 text-xs sm:text-sm font-black rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-all shadow-sm shrink-0 ${
+              className={`h-7 sm:h-8.5 px-1.5 sm:px-2.5 text-xs sm:text-sm font-black rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm shrink-0 ${
                 isFrustratedOnCooldown || isChoosingPukar
                   ? 'bg-stone-300/80 text-stone-500 border border-stone-400 cursor-not-allowed opacity-75'
                   : 'bg-gradient-to-r from-orange-500 to-rose-600 hover:from-orange-600 hover:to-rose-700 text-white border border-rose-700 active:scale-95 shadow-orange-500/20 cursor-pointer'
@@ -782,7 +804,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
                 ? 'Show your hand cards'
                 : 'Hide your hand cards to view the table'
             }
-            className={`h-7 sm:h-8.5 px-1.5 sm:px-3 text-xs sm:text-sm font-black rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-all cursor-pointer shadow-md shrink-0 ${
+            className={`h-7 sm:h-8.5 px-1.5 sm:px-3 text-xs sm:text-sm font-black rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer shadow-md shrink-0 ${
               isCollapsed
                 ? 'bg-amber-400 hover:bg-amber-300 text-stone-950 border-2 border-amber-300 font-black shadow-amber-500/30 ring-2 ring-amber-400/60'
                 : 'bg-stone-900 hover:bg-stone-800 text-amber-300 hover:text-amber-200 border-2 border-amber-400/80 shadow-stone-950/40'
@@ -836,7 +858,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
           data-testid="collapsed-hand-bar"
           aria-label={`Hand Hidden • Click to show ${cards.length} cards`}
           onClick={handleToggleCollapse}
-          className="w-full py-2 px-3 sm:px-4 rounded-xl wood-hand-slot border border-amber-500/40 hover:border-amber-400/80 bg-amber-950/40 hover:bg-amber-950/60 flex items-center justify-between text-stone-200 transition-all cursor-pointer shadow-inner group"
+          className="w-full py-2 px-3 sm:px-4 rounded-xl wood-hand-slot border border-amber-500/40 hover:border-amber-400/80 bg-amber-950/40 hover:bg-amber-950/60 flex items-center justify-between text-stone-200 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer shadow-inner group"
         >
           <div className="flex items-center gap-2 font-bold text-xs sm:text-sm text-amber-200">
             <Eye className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
@@ -935,7 +957,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
                   onTouchEnd={handleTouchEnd}
                   onTouchCancel={handleTouchEnd}
                   style={animStyle}
-                  className={`relative transition-all duration-150 transform ${animationClasses} ${
+                  className={`relative transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 transform ${animationClasses} ${
                     isBeingDragged
                       ? 'opacity-60 scale-95 ring-2 ring-amber-400 cursor-grabbing z-30'
                       : isDropTarget

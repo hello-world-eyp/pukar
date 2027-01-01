@@ -100,7 +100,7 @@ export const ScoreBoard: React.FC<ScoreBoardProps> = ({
   return (
     <header
       data-testid="scoreboard"
-      className={`relative w-full bg-slate-900/95 backdrop-blur-xl border-b border-slate-700/80 text-slate-100 px-3 sm:px-6 py-2.5 sm:py-3 shadow-2xl shadow-black/80 z-30 transition-all ${className}`}
+      className={`relative w-full bg-slate-900/95 backdrop-blur-xl border-b border-slate-700/80 text-slate-100 px-3 sm:px-6 py-2.5 sm:py-3 shadow-2xl shadow-black/80 z-30 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${className}`}
     >
       <div className="w-full max-w-[2400px] 2xl:max-w-[2800px] mx-auto px-1 sm:px-2 flex flex-wrap items-center justify-between gap-3">
         {/* ===================================================================
@@ -149,7 +149,7 @@ export const ScoreBoard: React.FC<ScoreBoardProps> = ({
         <div className="flex items-center justify-center gap-2 sm:gap-4 flex-1 max-w-xl mx-auto order-3 md:order-2 w-full md:w-auto">
           {/* TEAM A CARD */}
           <div
-            className={`flex-1 flex items-center justify-between gap-3 px-4 py-2 rounded-xl border transition-all ${
+            className={`flex-1 flex items-center justify-between gap-3 px-4 py-2 rounded-xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
               resolvedActiveTeam === 'A'
                 ? 'bg-blue-950/90 border-blue-400 shadow-lg shadow-blue-900/50 ring-2 ring-blue-400/60'
                 : 'bg-slate-900/80 border-slate-700/80 hover:border-slate-600'
@@ -194,7 +194,7 @@ export const ScoreBoard: React.FC<ScoreBoardProps> = ({
 
           {/* TEAM B CARD */}
           <div
-            className={`flex-1 flex items-center justify-between gap-3 px-4 py-2 rounded-xl border transition-all ${
+            className={`flex-1 flex items-center justify-between gap-3 px-4 py-2 rounded-xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
               resolvedActiveTeam === 'B'
                 ? 'bg-amber-950/90 border-amber-400 shadow-lg shadow-amber-900/50 ring-2 ring-amber-400/60'
                 : 'bg-slate-900/80 border-slate-700/80 hover:border-slate-600'

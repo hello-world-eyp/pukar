@@ -291,7 +291,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
           type="button"
           data-testid="tab-scoreboard-overview"
           onClick={() => setActiveTab('SCORES')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
             activeTab === 'SCORES'
               ? 'bg-blue-600 text-white shadow-lg shadow-blue-950/50'
               : 'text-slate-400 hover:text-white hover:bg-slate-800'
@@ -304,7 +304,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
           type="button"
           data-testid="tab-scoreboard-awards"
           onClick={() => setActiveTab('AWARDS')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
             activeTab === 'AWARDS'
               ? 'bg-amber-600 text-white shadow-lg shadow-amber-950/50'
               : 'text-slate-400 hover:text-white hover:bg-slate-800'
@@ -332,7 +332,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
         {/* TEAM A HERO CARD */}
         <div
           data-testid="scoreboard-card-team-a"
-          className={`rounded-2xl p-5 sm:p-6 border flex flex-col gap-4 shadow-xl transition-all ${
+          className={`rounded-2xl p-5 sm:p-6 border flex flex-col gap-4 shadow-xl transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
             teamALeading
               ? 'bg-gradient-to-br from-blue-950/70 via-slate-900/90 to-blue-950/40 border-blue-400/60 ring-2 ring-blue-500/30'
               : 'bg-slate-900/85 border-blue-500/30'
@@ -399,7 +399,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
         {/* TEAM B HERO CARD */}
         <div
           data-testid="scoreboard-card-team-b"
-          className={`rounded-2xl p-5 sm:p-6 border flex flex-col gap-4 shadow-xl transition-all ${
+          className={`rounded-2xl p-5 sm:p-6 border flex flex-col gap-4 shadow-xl transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
             teamBLeading
               ? 'bg-gradient-to-br from-amber-950/70 via-slate-900/90 to-amber-950/40 border-amber-400/60 ring-2 ring-amber-500/30'
               : 'bg-slate-900/85 border-amber-500/30'

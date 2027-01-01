@@ -92,7 +92,7 @@ export const DiscardPileModal: React.FC<DiscardPileModalProps> = ({
                 type="button"
                 onClick={() => setCardScale('lg')}
                 data-testid="btn-card-size-lg"
-                className={`flex items-center gap-1 px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1 px-3 py-1 rounded-lg font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                   cardScale === 'lg'
                     ? 'bg-amber-400 text-slate-950 shadow-sm'
                     : 'text-slate-300 hover:text-white hover:bg-slate-700/50'
@@ -105,7 +105,7 @@ export const DiscardPileModal: React.FC<DiscardPileModalProps> = ({
                 type="button"
                 onClick={() => setCardScale('xl')}
                 data-testid="btn-card-size-xl"
-                className={`flex items-center gap-1 px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1 px-3 py-1 rounded-lg font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                   cardScale === 'xl'
                     ? 'bg-amber-400 text-slate-950 shadow-sm'
                     : 'text-slate-300 hover:text-white hover:bg-slate-700/50'
@@ -152,7 +152,7 @@ export const DiscardPileModal: React.FC<DiscardPileModalProps> = ({
                 return (
                   <div
                     key={`${card.id}-${index}`}
-                    className={`flex flex-col items-center p-3 rounded-2xl transition-all shadow-md hover:scale-105 hover:shadow-xl ${
+                    className={`flex flex-col items-center p-3 rounded-2xl transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-md hover:scale-105 hover:shadow-xl ${
                       isTop
                         ? 'bg-amber-500/15 border-2 border-amber-400 shadow-amber-500/20'
                         : isBottom

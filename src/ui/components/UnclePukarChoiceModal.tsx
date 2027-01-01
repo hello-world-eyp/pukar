@@ -116,7 +116,7 @@ export const UnclePukarChoiceModal: React.FC<UnclePukarChoiceModalProps> = ({
                 className="relative z-10 w-auto h-auto max-h-[110px] sm:max-h-[220px] md:max-h-[300px] object-contain drop-shadow-[0_10px_20px_rgba(245,158,11,0.25)] transition-transform duration-300 hover:scale-105"
               />
             </div>
-            <p className="mt-1.5 sm:mt-3 text-[11px] sm:text-xs text-amber-300/90 font-medium italic text-center">
+            <p className="mt-1.5 sm:mt-3 text-xs text-amber-300/90 font-medium italic text-center">
               &ldquo;Wait, let me see what time it is before taking the Pukar...&rdquo;
             </p>
           </div>
@@ -142,7 +142,7 @@ export const UnclePukarChoiceModal: React.FC<UnclePukarChoiceModalProps> = ({
                     type="button"
                     data-testid={`btn-select-pukar-deck-${deckIdx}`}
                     onClick={() => handleChoose(deckIdx)}
-                    className={`relative p-4 rounded-2xl border-2 transition-all duration-200 flex flex-col items-center text-center group cursor-pointer ${
+                    className={`relative p-4 rounded-2xl border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 flex flex-col items-center text-center group cursor-pointer ${
                       isSelected
                         ? 'bg-amber-500/20 border-amber-400 shadow-lg shadow-amber-500/30 scale-102 ring-2 ring-amber-400/50'
                         : 'bg-slate-800/60 hover:bg-slate-800/90 border-slate-700/80 hover:border-amber-400/60 shadow-md hover:scale-[1.02]'
@@ -154,7 +154,7 @@ export const UnclePukarChoiceModal: React.FC<UnclePukarChoiceModalProps> = ({
                       <div className="absolute inset-0 bg-slate-900 border border-slate-600 rounded-lg shadow-md -rotate-3 translate-x-0.5" />
                       <div className="relative w-full h-full bg-gradient-to-br from-amber-600 to-amber-800 border-2 border-amber-300 rounded-lg shadow-xl flex flex-col items-center justify-center p-1">
                         <span className="text-xl">🂠</span>
-                        <span className="text-[10px] font-bold text-amber-100">13 Cards</span>
+                        <span className="text-xs font-bold text-amber-100">13 Cards</span>
                       </div>
                     </div>
 
@@ -187,7 +187,7 @@ export const UnclePukarChoiceModal: React.FC<UnclePukarChoiceModalProps> = ({
 
             <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3 flex items-start gap-2.5 mt-1">
               <span className="text-amber-400 text-sm">💡</span>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
+              <p className="text-xs text-slate-400 leading-relaxed">
                 Whichever deck you pick will be placed into your hand to continue your turn, while the remaining deck stays on the table for future Pukar claims.
               </p>
             </div>

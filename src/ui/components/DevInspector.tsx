@@ -67,7 +67,7 @@ export const DevInspector: React.FC<DevInspectorProps> = ({
             <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
               Dev Inspector
             </span>
-            <span className="text-[10px] text-slate-500 block">
+            <span className="text-xs text-slate-500 block">
               Perspective Switcher & Debug Tools
             </span>
           </div>
@@ -96,7 +96,7 @@ export const DevInspector: React.FC<DevInspectorProps> = ({
                       console.error('Error in onSwitchPlayer:', err);
                     }
                   }}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border shrink-0 ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center gap-1.5 border shrink-0 ${
                     isActive
                       ? isTeamA
                         ? 'bg-blue-600 text-white border-blue-400 shadow-lg shadow-blue-900/50 ring-2 ring-blue-400/50 scale-105'
@@ -106,7 +106,7 @@ export const DevInspector: React.FC<DevInspectorProps> = ({
                 >
                   <span>{player.name || `P${index + 1}`}</span>
                   <span
-                    className={`text-[10px] px-1 py-0.5 rounded uppercase ${
+                    className={`text-xs px-1 py-0.5 rounded uppercase ${
                       isActive
                         ? isTeamA
                           ? 'bg-blue-800 text-blue-100'
@@ -119,11 +119,11 @@ export const DevInspector: React.FC<DevInspectorProps> = ({
                     {`T${player.team}`}
                   </span>
                   {isTurn && (
-                    <span className="text-[9px] px-1 py-0.2 rounded bg-emerald-500/30 text-emerald-300 font-extrabold uppercase">
+                    <span className="text-xs px-1 py-0.2 rounded bg-emerald-500/30 text-emerald-300 font-extrabold uppercase">
                       Turn
                     </span>
                   )}
-                  <span className="text-[10px] opacity-75 font-normal">
+                  <span className="text-xs opacity-75 font-normal">
                     {`(${cardCount}c)`}
                   </span>
                 </button>
@@ -149,7 +149,7 @@ export const DevInspector: React.FC<DevInspectorProps> = ({
                   ? `Already ${players[currentPlayerIndex]?.name || `Player ${currentPlayerIndex + 1}`}'s active turn`
                   : `Force game turn to ${players[currentPlayerIndex]?.name || `Player ${currentPlayerIndex + 1}`}`
               }
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border shrink-0 ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center gap-1.5 border shrink-0 ${
                 activeTurnIndex !== undefined && currentPlayerIndex === activeTurnIndex
                   ? 'bg-slate-900/50 border-slate-800 text-slate-500 cursor-not-allowed opacity-50'
                   : 'bg-amber-500 hover:bg-amber-400 text-slate-950 border-amber-400 shadow-md shadow-amber-900/40 ring-1 ring-amber-400'
@@ -181,7 +181,7 @@ export const DevInspector: React.FC<DevInspectorProps> = ({
             data-testid="btn-toggle-godmode"
             onClick={handleToggleGodMode}
             aria-expanded={isGodModeOpen}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 border shrink-0 ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center gap-2 border shrink-0 ${
               isGodModeOpen
                 ? 'bg-purple-600/90 text-white border-purple-400 shadow-md shadow-purple-900/40 ring-1 ring-purple-400'
                 : 'bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 border-slate-700'
@@ -231,7 +231,7 @@ export const DevInspector: React.FC<DevInspectorProps> = ({
                 <div
                   key={`godmode-p-${player.id || pIdx}`}
                   data-testid={`godmode-player-${pIdx + 1}`}
-                  className={`bg-slate-900/90 rounded-xl p-3 border transition-all ${
+                  className={`bg-slate-900/90 rounded-xl p-3 border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                     isActive
                       ? isTeamA
                         ? 'border-blue-500/80 shadow-md shadow-blue-950/50'
@@ -245,14 +245,14 @@ export const DevInspector: React.FC<DevInspectorProps> = ({
                         {player.name || `Player ${pIdx + 1}`}
                       </span>
                       <span
-                        className={`text-[9px] font-bold px-1 py-0.5 rounded uppercase ${
+                        className={`text-xs font-bold px-1 py-0.5 rounded uppercase ${
                           isTeamA ? 'bg-blue-600 text-white' : 'bg-amber-500 text-slate-950'
                         }`}
                       >
                         {`Team ${player.team}`}
                       </span>
                       {isActive && (
-                        <span className="text-[9px] font-semibold text-emerald-400 bg-emerald-950/80 border border-emerald-600/40 px-1 rounded">
+                        <span className="text-xs font-semibold text-emerald-400 bg-emerald-950/80 border border-emerald-600/40 px-1 rounded">
                           Current Turn
                         </span>
                       )}
@@ -261,13 +261,13 @@ export const DevInspector: React.FC<DevInspectorProps> = ({
                           type="button"
                           data-testid={`btn-force-turn-p${pIdx + 1}`}
                           onClick={() => onForceTurn(pIdx)}
-                          className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-500/40 transition-colors"
+                          className="text-xs font-bold px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-500/40 transition-colors"
                         >
                           Force Turn
                         </button>
                       )}
                     </div>
-                    <span className="text-[11px] text-slate-400 font-medium">
+                    <span className="text-xs text-slate-400 font-medium">
                       {`${handCards.length} cards`}
                     </span>
                   </div>
@@ -275,7 +275,7 @@ export const DevInspector: React.FC<DevInspectorProps> = ({
                   {/* CARDS LIST IN SMALL FORMAT */}
                   <div className="overflow-x-auto pb-1.5 pt-1 scrollbar-thin scrollbar-thumb-slate-700">
                     {handCards.length === 0 ? (
-                      <div className="text-[11px] text-slate-500 italic py-2">
+                      <div className="text-xs text-slate-500 italic py-2">
                         No cards in hand
                       </div>
                     ) : (

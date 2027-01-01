@@ -117,7 +117,7 @@ export const PureSequenceCelebrationModal: React.FC<PureSequenceCelebrationModal
             <span className="text-xs sm:text-sm font-black tracking-wider uppercase text-amber-300">
               500-PT PURE SEQUENCE CELEBRATION
             </span>
-            <span className="text-[11px] sm:text-xs text-slate-400 font-semibold hidden sm:inline">
+            <span className="text-xs text-slate-400 font-semibold hidden sm:inline">
               • {playerName} (Team {team}){suit ? ` [${suit}]` : ''}
             </span>
           </div>
@@ -212,7 +212,7 @@ export const PureSequenceCelebrationModal: React.FC<PureSequenceCelebrationModal
 
           <div className="relative flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
             <div
-              className="h-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 transition-all duration-75 rounded-full"
+              className="h-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-75 rounded-full"
               style={{ width: `${progressPercent}%` }}
             />
             <input
@@ -237,7 +237,7 @@ export const PureSequenceCelebrationModal: React.FC<PureSequenceCelebrationModal
           <button
             type="button"
             onClick={handleReplay}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white transition-all cursor-pointer shadow-md active:scale-95"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer shadow-md active:scale-95"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Replay (10s)
@@ -246,7 +246,7 @@ export const PureSequenceCelebrationModal: React.FC<PureSequenceCelebrationModal
           <a
             href={CELEBRATION_VIDEO_SRC}
             download="pukar-500-points-celebration.mp4"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-yellow-400 text-slate-950 shadow-lg shadow-amber-500/20 transition-all cursor-pointer active:scale-95 no-underline"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-yellow-400 text-slate-950 shadow-lg shadow-amber-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer active:scale-95 no-underline"
           >
             <Download className="w-4 h-4 text-slate-950" />
             Download 10s Video
@@ -255,7 +255,7 @@ export const PureSequenceCelebrationModal: React.FC<PureSequenceCelebrationModal
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white transition-all cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer active:scale-95"
           >
             Continue Game
           </button>

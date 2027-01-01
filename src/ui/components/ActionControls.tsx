@@ -205,7 +205,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
           <div className="flex md:hidden h-8 items-center justify-center gap-1 flex-nowrap shrink-0 max-w-full">
             <div
               title="Your turn to draw! Click the Stock Deck or Discard Pile to draw a card."
-              className="h-7 flex items-center gap-1 px-1.5 rounded-lg bg-amber-100 border border-amber-400 text-amber-950 text-[11px] font-black shadow-sm animate-pulse shrink-0"
+              className="h-7 flex items-center gap-1 px-1.5 rounded-lg bg-amber-100 border border-amber-400 text-amber-950 text-xs font-black shadow-sm animate-pulse shrink-0"
             >
               <MousePointerClick className="w-3 h-3 text-amber-700 shrink-0" />
               <span className="truncate">Draw First</span>
@@ -216,7 +216,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
               data-testid="btn-play-meld"
               disabled={true}
               title="Please draw a card from the Stock deck or Discard pile first!"
-              className="h-7 px-1.5 rounded-lg font-black text-xs flex items-center justify-center gap-1 transition-all shadow-sm shrink-0 bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60"
+              className="h-7 px-1.5 rounded-lg font-black text-xs flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm shrink-0 bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60"
             >
               <Sparkles className="w-3 h-3 text-emerald-200 shrink-0" />
               <span className="truncate">
@@ -229,7 +229,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
               data-testid="btn-discard"
               disabled={true}
               title="Please draw a card first before discarding!"
-              className="h-7 px-1.5 rounded-lg font-black text-xs flex items-center justify-center gap-1 transition-all shadow-sm shrink-0 min-w-fit bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60"
+              className="h-7 px-1.5 rounded-lg font-black text-xs flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm shrink-0 min-w-fit bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60"
             >
               <Trash2 className="w-3 h-3 shrink-0" />
               <span className="truncate">Discard</span>
@@ -251,7 +251,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
                   ? meldValidation.error
                   : undefined
               }
-              className={`h-7 md:h-10 px-1.5 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-all shadow-sm md:shadow-md shrink-0 ${
+              className={`h-7 md:h-10 px-1.5 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm md:shadow-md shrink-0 ${
                 canPlayNewMeld
                   ? 'btn-game-primary cursor-pointer'
                   : 'bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60'
@@ -274,7 +274,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
             <div data-testid="meld-validation-badge" className="h-7 md:h-10 flex items-center text-xs md:text-sm shrink-0">
               {isMeldPhase && (
                 canPlayNewMeld ? (
-                  <span className="inline-flex items-center gap-1 text-emerald-950 font-bold bg-emerald-100 border border-emerald-400 px-1.5 py-0.5 sm:px-2 sm:py-0.5 md:px-2.5 md:py-1 rounded-lg shadow-sm text-[11px] sm:text-xs md:text-sm">
+                  <span className="inline-flex items-center gap-1 text-emerald-950 font-bold bg-emerald-100 border border-emerald-400 px-1.5 py-0.5 sm:px-2 sm:py-0.5 md:px-2.5 md:py-1 rounded-lg shadow-sm text-xs md:text-sm">
                     <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-700 shrink-0" />
                     <span className="hidden lg:inline">{`Valid ${meldValidation.type} (+pts)`}</span>
                     <span className="lg:hidden">{`+pts`}</span>
@@ -321,7 +321,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
               disabled={!canDiscard}
               onClick={handleDiscardClick}
               title={discardTooltip}
-              className={`h-7 md:h-10 px-1.5 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-all shadow-sm md:shadow-md shrink-0 min-w-fit ${
+              className={`h-7 md:h-10 px-1.5 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm md:shadow-md shrink-0 min-w-fit ${
                 canDiscard
                   ? 'btn-game-danger cursor-pointer'
                   : 'bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60'
@@ -412,7 +412,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
               data-testid="btn-draw-stock"
               disabled={!actualCanDrawStock}
               onClick={onDrawStock}
-              className={`w-full h-12 px-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md ${
+              className={`w-full h-12 px-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-md ${
                 actualCanDrawStock
                   ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-700/30 active:scale-95'
                   : 'bg-slate-800/60 text-slate-500 border border-slate-800 cursor-not-allowed opacity-60'
@@ -426,7 +426,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
                 </span>
               )}
             </button>
-            <div className="text-[11px] text-slate-400 text-center truncate">
+            <div className="text-xs text-slate-400 text-center truncate">
               {isDrawPhase ? 'Draw 1 card from Stock' : 'Only in DRAW phase'}
             </div>
           </div>
@@ -440,7 +440,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
               data-testid="btn-take-discard"
               disabled={!actualCanTakeDiscard}
               onClick={onTakeDiscard}
-              className={`w-full h-12 px-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md ${
+              className={`w-full h-12 px-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-md ${
                 actualCanTakeDiscard
                   ? 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-indigo-700/30 active:scale-95'
                   : 'bg-slate-800/60 text-slate-500 border border-slate-800 cursor-not-allowed opacity-60'
@@ -454,7 +454,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
                 </span>
               )}
             </button>
-            <div className="text-[11px] text-slate-400 text-center truncate">
+            <div className="text-xs text-slate-400 text-center truncate">
               {isDrawPhase
                 ? discardCount === 0
                   ? 'Discard pile empty'
@@ -471,7 +471,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
             data-testid="btn-play-meld"
             disabled={!canPlayNewMeld}
             onClick={handlePlayMeldClick}
-            className={`w-full h-12 px-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md ${
+            className={`w-full h-12 px-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-md ${
               canPlayNewMeld
                 ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-700/30 ring-2 ring-emerald-400/40 active:scale-95'
                 : 'bg-slate-800/60 text-slate-500 border border-slate-800 cursor-not-allowed opacity-60'
@@ -482,7 +482,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
           </button>
 
           {/* Validation Preview Badge */}
-          <div data-testid="meld-validation-badge" className="text-[11px] text-center min-h-[18px]">
+          <div data-testid="meld-validation-badge" className="text-xs text-center min-h-[18px]">
             {isMeldPhase ? (
               meldValidation.valid ? (
                 <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold bg-emerald-950/60 border border-emerald-700/40 px-2 py-0.5 rounded">
@@ -525,7 +525,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
           disabled={!canDiscard}
           onClick={handleDiscardClick}
           title={discardTooltip}
-          className={`w-full sm:w-auto min-w-[200px] h-11 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md ${
+          className={`w-full sm:w-auto min-w-[200px] h-11 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-md ${
             canDiscard
               ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-rose-700/30 active:scale-95'
               : 'bg-slate-800/60 text-slate-500 border border-slate-800 cursor-not-allowed opacity-60'

@@ -1,7 +1,7 @@
 # Graph Report - Pukar game  (2027-01-01)
 
 ## Corpus Check
-- 175 files · ~240,253 words
+- 175 files · ~240,334 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 4, .css 1, .command 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `50863208`
+- Built from commit: `841b4413`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,7 +20,7 @@
 - engine/types.ts
 - RoomManager
 - TableMeldBoard.tsx
-- SanitizedGameState
+- server.ts
 - useLocalGame.ts
 - Bot AI & Turn Decision Strategies
 - server/types.ts
@@ -37,10 +37,10 @@
 - Game Launcher Shell Script
 - Game Rules & Mechanics
 - Design Specification: Pukar Multiplayer (LAN & Online)
-- server.ts
+- room-manager.ts
 - vitest
 - 3. Game Rules & Formal Specification
-- room-manager.ts
+- game-coordinator.ts
 - useMultiplayerGame.test.ts
 - MockResizeObserver
 - App.tsx
@@ -98,6 +98,10 @@ Nodes (4): 5.3 React Hook (`src/network/useMultiplayerGame.ts`), RoomManager, sa
 Cohesion: 0.10
 Nodes (26): Task 5: Sequence Zoom Modal & Enlarged Card Sizing, CANONICAL_RANKS, CANONICAL_SUITS, CARD_BACK_KEY, failedWebpKeys, getAllCanonicalCardKeys(), getRankLabel(), getSuitSymbol() (+18 more)
 
+### Community 4 - "server.ts"
+Cohesion: 0.18
+Nodes (15): ws, broadcastGameState(), broadcastLobby(), broadcastToRoom(), __dirname, distDir, ExtWebSocket, __filename (+7 more)
+
 ### Community 5 - "useLocalGame.ts"
 Cohesion: 0.08
 Nodes (41): clearDebugLog(), DebugPlayerSnapshot, DebugSnapshot, exportDebugLogFile(), GameDebugLogger, getDebugLogData(), getDebugSnapshotCount(), globalDebugLogger (+33 more)
@@ -154,9 +158,9 @@ Nodes (23): Deck Setup & Dealing, Game Modes, Game Rules & Mechanics, Getting St
 Cohesion: 0.10
 Nodes (19): 1. Executive Summary & Objective, 2. High-Level Architecture & System Topology, 3.1 Client → Server Messages, 3.2 Server → Client Messages, 3. Network Protocol Specification, 4.1 Diagnostic Logger (`server/logger.ts`), 4.2 Room Manager (`server/room-manager.ts`), 4.3 Game Coordinator (`server/game-coordinator.ts`) (+11 more)
 
-### Community 23 - "server.ts"
+### Community 23 - "room-manager.ts"
 Cohesion: 0.18
-Nodes (15): ws, broadcastGameState(), broadcastLobby(), broadcastToRoom(), __dirname, distDir, ExtWebSocket, __filename (+7 more)
+Nodes (12): formatLog, formatLogMessage(), LogContext, logger, LogLevel, safeString(), safeStringify(), serverLogger (+4 more)
 
 ### Community 24 - "vitest"
 Cohesion: 0.18
@@ -165,10 +169,6 @@ Nodes (9): react-dom, vitest, ScoreboardPage(), SequencesPage(), PlayerInfo, TEA
 ### Community 25 - "3. Game Rules & Formal Specification"
 Cohesion: 0.12
 Nodes (15): 1. Executive Summary & Objective, 2.1 Engine Principles, 2. Architecture & Multiplayer Readiness, 3.1 Players, Decks & Dealing, 3.2 Card Model & Jokers, 3.3 Melds & Sequences, 3.4 Turn Lifecycle State Machine, 3.5 Stock Deck Exhaustion & Round Termination (+7 more)
-
-### Community 26 - "room-manager.ts"
-Cohesion: 0.18
-Nodes (12): formatLog, formatLogMessage(), LogContext, logger, LogLevel, safeString(), safeStringify(), serverLogger (+4 more)
 
 ### Community 27 - "useMultiplayerGame.test.ts"
 Cohesion: 0.06
@@ -206,7 +206,7 @@ Nodes (35): Global Constraints, Pukar Table UI Redesign & Sequence Renaming Plan
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `react`, `engine/types.ts`, `PlayerHand.tsx`, `PukarSlamOverlay.tsx`, `SanitizedGameState`, `useLocalGame.ts`, `Bot AI & Turn Decision Strategies`, `server/types.ts`, `TableMeldBoard.tsx`, `Team`, `Package Manifest & Metadata`, `Card`, `server.ts`, `room-manager.ts`, `useMultiplayerGame.test.ts`, `App.tsx`?**
+- **Why does `vitest` connect `vitest` to `react`, `engine/types.ts`, `PlayerHand.tsx`, `PukarSlamOverlay.tsx`, `server.ts`, `useLocalGame.ts`, `Bot AI & Turn Decision Strategies`, `server/types.ts`, `TableMeldBoard.tsx`, `Team`, `Package Manifest & Metadata`, `Card`, `room-manager.ts`, `game-coordinator.ts`, `useMultiplayerGame.test.ts`, `App.tsx`?**
   _High betweenness centrality (0.139) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Card` (e.g. with `Task 2: Core Data Types & Deck Management` and `Task 5: Visual Card & Meld Board UI Components`) actually correct?**
   _`Card` has 3 INFERRED edges - model-reasoned connections that need verification._
@@ -214,7 +214,7 @@ _Questions this graph is uniquely positioned to answer:_
   _12 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `engine/types.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.05728924080111784 - nodes in this community are weakly interconnected._
-- **Why does `Card` connect `Card` to `engine/types.ts`, `PlayerHand.tsx`, `TableMeldBoard.tsx`, `SanitizedGameState`, `useLocalGame.ts`, `Bot AI & Turn Decision Strategies`, `PukarSlamOverlay.tsx`, `Team`, `vitest`, `App.tsx`?**
+- **Why does `Card` connect `Card` to `engine/types.ts`, `PlayerHand.tsx`, `TableMeldBoard.tsx`, `PukarSlamOverlay.tsx`, `useLocalGame.ts`, `Bot AI & Turn Decision Strategies`, `Team`, `vitest`, `game-coordinator.ts`, `App.tsx`?**
   _High betweenness centrality (0.063) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Meld` (e.g. with `Task 2: Core Data Types & Deck Management` and `Task 5: Visual Card & Meld Board UI Components`) actually correct?**
   _`Meld` has 3 INFERRED edges - model-reasoned connections that need verification._

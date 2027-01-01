@@ -30,7 +30,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
   return (
     <div
       data-testid="main-menu"
-      className="min-h-screen w-full bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-slate-100 flex flex-col justify-between selection:bg-amber-500/30 selection:text-white"
+      className="min-h-[100dvh] w-full bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-slate-100 flex flex-col justify-between selection:bg-amber-500/30 selection:text-white"
     >
       {/* Top Header Bar */}
       <header className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex items-center justify-between">
@@ -58,7 +58,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
               type="button"
               data-testid="btn-menu-sound"
               onClick={onToggleMute}
-              className={`p-2 sm:p-2.5 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
+              className={`p-2 sm:p-2.5 rounded-xl border text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                 isMuted
                   ? 'bg-red-950/60 text-red-300 border-red-800/80 hover:bg-red-900/60'
                   : 'bg-slate-900/90 border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 shadow-sm'
@@ -74,7 +74,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
             type="button"
             data-testid="btn-menu-rules-top"
             onClick={onOpenRules}
-            className="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 text-xs sm:text-sm font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center gap-1.5 shadow-sm cursor-pointer"
             title="Game Rules & Guide"
           >
             <HelpCircle className="w-4 h-4 text-amber-400" />
@@ -110,14 +110,14 @@ export const MainMenu: React.FC<MainMenuProps> = ({
           {/* OPTION 1: PLAY ONLINE PUKAR */}
           <div
             data-testid="card-mode-online"
-            className="group relative bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 border-2 border-emerald-500/40 hover:border-emerald-400/90 rounded-3xl p-6 sm:p-7 shadow-2xl hover:shadow-emerald-950/50 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+            className="group relative bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 border-2 border-emerald-500/40 hover:border-emerald-400/90 rounded-3xl p-6 sm:p-7 shadow-2xl hover:shadow-emerald-950/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 flex flex-col justify-between overflow-hidden"
           >
             {/* Subtle radial glow */}
-            <div className="absolute -top-16 -right-16 w-44 h-44 bg-emerald-500/15 rounded-full blur-3xl group-hover:bg-emerald-500/25 transition-all pointer-events-none" />
+            <div className="absolute -top-16 -right-16 w-44 h-44 bg-emerald-500/15 rounded-full blur-3xl group-hover:bg-emerald-500/25 transition-[color,background-color,border-color,box-shadow,transform,opacity] pointer-events-none" />
 
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                <span className="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                   Online Multiplayer
                 </span>
                 <span className="text-xs font-bold text-slate-400">4 or 6 Players</span>
@@ -155,7 +155,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
               type="button"
               data-testid="btn-menu-online"
               onClick={onPlayOnline}
-              className="w-full h-12 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/60 hover:shadow-emerald-900/80 transition-all cursor-pointer group-hover:translate-y-[-1px]"
+              className="w-full h-12 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/60 hover:shadow-emerald-900/80 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer group-hover:translate-y-[-1px]"
             >
               <span>Play Online Pukar</span>
               <ArrowRight className="w-4 h-4" />
@@ -165,14 +165,14 @@ export const MainMenu: React.FC<MainMenuProps> = ({
           {/* OPTION 2: PLAY WITH BOTS (AI ARENA) */}
           <div
             data-testid="card-mode-bots"
-            className="group relative bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 border-2 border-indigo-500/40 hover:border-indigo-400/90 rounded-3xl p-6 sm:p-7 shadow-2xl hover:shadow-indigo-950/50 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+            className="group relative bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 border-2 border-indigo-500/40 hover:border-indigo-400/90 rounded-3xl p-6 sm:p-7 shadow-2xl hover:shadow-indigo-950/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 flex flex-col justify-between overflow-hidden"
           >
             {/* Subtle radial glow */}
-            <div className="absolute -top-16 -right-16 w-44 h-44 bg-indigo-500/15 rounded-full blur-3xl group-hover:bg-indigo-500/25 transition-all pointer-events-none" />
+            <div className="absolute -top-16 -right-16 w-44 h-44 bg-indigo-500/15 rounded-full blur-3xl group-hover:bg-indigo-500/25 transition-[color,background-color,border-color,box-shadow,transform,opacity] pointer-events-none" />
 
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
+                <span className="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
                   AI Arena Mode
                 </span>
                 <span className="text-xs font-bold text-slate-400">Single Player</span>
@@ -210,7 +210,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
               type="button"
               data-testid="btn-menu-bots"
               onClick={onPlayBots || onPlayLocal}
-              className="w-full h-12 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-500 hover:from-indigo-500 hover:to-violet-400 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-950/60 hover:shadow-indigo-900/80 transition-all cursor-pointer group-hover:translate-y-[-1px]"
+              className="w-full h-12 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-500 hover:from-indigo-500 hover:to-violet-400 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-950/60 hover:shadow-indigo-900/80 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer group-hover:translate-y-[-1px]"
             >
               <span>Play With Bots</span>
               <ArrowRight className="w-4 h-4" />
@@ -220,14 +220,14 @@ export const MainMenu: React.FC<MainMenuProps> = ({
           {/* OPTION 3: PLAY LOCAL GAME (PASS & PLAY) */}
           <div
             data-testid="card-mode-local"
-            className="group relative bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 border-2 border-amber-500/40 hover:border-amber-400/90 rounded-3xl p-6 sm:p-7 shadow-2xl hover:shadow-amber-950/50 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+            className="group relative bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 border-2 border-amber-500/40 hover:border-amber-400/90 rounded-3xl p-6 sm:p-7 shadow-2xl hover:shadow-amber-950/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 flex flex-col justify-between overflow-hidden"
           >
             {/* Subtle radial glow */}
-            <div className="absolute -top-16 -right-16 w-44 h-44 bg-amber-500/15 rounded-full blur-3xl group-hover:bg-amber-500/25 transition-all pointer-events-none" />
+            <div className="absolute -top-16 -right-16 w-44 h-44 bg-amber-500/15 rounded-full blur-3xl group-hover:bg-amber-500/25 transition-[color,background-color,border-color,box-shadow,transform,opacity] pointer-events-none" />
 
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                <span className="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
                   Local Pass &amp; Play
                 </span>
                 <span className="text-xs font-bold text-slate-400">Single Device</span>
@@ -265,7 +265,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
               type="button"
               data-testid="btn-menu-local"
               onClick={onPlayLocal}
-              className="w-full h-12 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 hover:shadow-amber-900/80 transition-all cursor-pointer group-hover:translate-y-[-1px]"
+              className="w-full h-12 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 hover:shadow-amber-900/80 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer group-hover:translate-y-[-1px]"
             >
               <span>Play Local Game</span>
               <ArrowRight className="w-4 h-4" />
@@ -277,19 +277,19 @@ export const MainMenu: React.FC<MainMenuProps> = ({
         <div className="w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
           <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-3 flex flex-col items-center">
             <span className="text-amber-400 font-extrabold text-sm mb-0.5">200 / 100 Pts</span>
-            <span className="text-[11px] text-slate-400">Pure &amp; Impure 7s</span>
+            <span className="text-xs text-slate-400">Pure &amp; Impure 7s</span>
           </div>
           <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-3 flex flex-col items-center">
             <span className="text-amber-400 font-extrabold text-sm mb-0.5">Movable 2s</span>
-            <span className="text-[11px] text-slate-400">Sliding Wildcards</span>
+            <span className="text-xs text-slate-400">Sliding Wildcards</span>
           </div>
           <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-3 flex flex-col items-center">
             <span className="text-amber-400 font-extrabold text-sm mb-0.5">+50 Pts</span>
-            <span className="text-[11px] text-slate-400">Royal Pukar Reserve</span>
+            <span className="text-xs text-slate-400">Royal Pukar Reserve</span>
           </div>
           <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-3 flex flex-col items-center">
             <span className="text-amber-400 font-extrabold text-sm mb-0.5">500 Pts</span>
-            <span className="text-[11px] text-slate-400">Complete Sequence</span>
+            <span className="text-xs text-slate-400">Complete Sequence</span>
           </div>
         </div>
       </main>

@@ -78,7 +78,7 @@ export const ModeSelectorModal: React.FC<ModeSelectorModalProps> = ({
                 onSelectBots();
                 onClose();
               }}
-              className="group flex items-start gap-4 p-4 rounded-2xl bg-indigo-950/40 hover:bg-indigo-950/70 border border-indigo-800/50 hover:border-indigo-500/60 transition-all text-left cursor-pointer"
+              className="group flex items-start gap-4 p-4 rounded-2xl bg-indigo-950/40 hover:bg-indigo-950/70 border border-indigo-800/50 hover:border-indigo-500/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left cursor-pointer"
             >
               <div className="p-3 rounded-xl bg-indigo-500/20 text-indigo-400 group-hover:scale-110 transition-transform">
                 <Bot className="w-6 h-6" />
@@ -101,7 +101,7 @@ export const ModeSelectorModal: React.FC<ModeSelectorModalProps> = ({
               onSelectLocal();
               onClose();
             }}
-            className="group flex items-start gap-4 p-4 rounded-2xl bg-stone-800/80 hover:bg-stone-800 border border-stone-700/60 hover:border-amber-500/50 transition-all text-left cursor-pointer"
+            className="group flex items-start gap-4 p-4 rounded-2xl bg-stone-800/80 hover:bg-stone-800 border border-stone-700/60 hover:border-amber-500/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left cursor-pointer"
           >
             <div className="p-3 rounded-xl bg-amber-500/20 text-amber-400 group-hover:scale-110 transition-transform">
               <MonitorPlay className="w-6 h-6" />
@@ -123,7 +123,7 @@ export const ModeSelectorModal: React.FC<ModeSelectorModalProps> = ({
               onSelectMultiplayer();
               onClose();
             }}
-            className="group flex items-start gap-4 p-4 rounded-2xl bg-emerald-950/40 hover:bg-emerald-950/70 border border-emerald-800/50 hover:border-emerald-500/60 transition-all text-left cursor-pointer"
+            className="group flex items-start gap-4 p-4 rounded-2xl bg-emerald-950/40 hover:bg-emerald-950/70 border border-emerald-800/50 hover:border-emerald-500/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] text-left cursor-pointer"
           >
             <div className="p-3 rounded-xl bg-emerald-500/20 text-emerald-400 group-hover:scale-110 transition-transform">
               <Wifi className="w-6 h-6" />

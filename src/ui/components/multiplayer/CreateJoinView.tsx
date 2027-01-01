@@ -91,7 +91,7 @@ export const CreateJoinView: React.FC<CreateJoinViewProps> = ({
           role="tab"
           aria-selected={tab === 'CREATE'}
           onClick={() => setTab('CREATE')}
-          className={`flex-1 py-2.5 text-xs font-black rounded-lg transition-all cursor-pointer ${
+          className={`flex-1 py-2.5 text-xs font-black rounded-lg transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
             tab === 'CREATE'
               ? 'bg-amber-500 text-stone-950 shadow-md'
               : 'text-stone-400 hover:text-white'
@@ -104,7 +104,7 @@ export const CreateJoinView: React.FC<CreateJoinViewProps> = ({
           role="tab"
           aria-selected={tab === 'JOIN'}
           onClick={() => setTab('JOIN')}
-          className={`flex-1 py-2.5 text-xs font-black rounded-lg transition-all cursor-pointer ${
+          className={`flex-1 py-2.5 text-xs font-black rounded-lg transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
             tab === 'JOIN'
               ? 'bg-amber-500 text-stone-950 shadow-md'
               : 'text-stone-400 hover:text-white'
@@ -159,7 +159,7 @@ export const CreateJoinView: React.FC<CreateJoinViewProps> = ({
                   type="button"
                   data-testid="btn-player-count-4"
                   onClick={() => setPlayerCount(4)}
-                  className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                  className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                     playerCount === 4
                       ? 'border-amber-500 bg-amber-500/10 text-amber-300 ring-1 ring-amber-500/30'
                       : 'border-stone-700 bg-stone-800/60 text-stone-400 hover:text-stone-200'
@@ -171,7 +171,7 @@ export const CreateJoinView: React.FC<CreateJoinViewProps> = ({
                   type="button"
                   data-testid="btn-player-count-6"
                   onClick={() => setPlayerCount(6)}
-                  className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                  className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                     playerCount === 6
                       ? 'border-amber-500 bg-amber-500/10 text-amber-300 ring-1 ring-amber-500/30'
                       : 'border-stone-700 bg-stone-800/60 text-stone-400 hover:text-stone-200'
@@ -187,7 +187,7 @@ export const CreateJoinView: React.FC<CreateJoinViewProps> = ({
               data-testid="btn-create-room"
               disabled={isCreateDisabled}
               onClick={handleCreate}
-              className="mt-2 w-full py-3.5 rounded-xl font-black text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 shadow-lg shadow-amber-500/20 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
+              className="mt-2 w-full py-3.5 rounded-xl font-black text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 shadow-lg shadow-amber-500/20 active:scale-98 transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
             >
               <PlusCircle className="w-4 h-4" /> Create Room
             </button>
@@ -223,7 +223,7 @@ export const CreateJoinView: React.FC<CreateJoinViewProps> = ({
               data-testid="btn-join-room"
               disabled={isJoinDisabled}
               onClick={handleJoin}
-              className="mt-2 w-full py-3.5 rounded-xl font-black text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-lg shadow-emerald-500/20 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
+              className="mt-2 w-full py-3.5 rounded-xl font-black text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-lg shadow-emerald-500/20 active:scale-98 transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
             >
               <LogIn className="w-4 h-4" /> Join Room
             </button>

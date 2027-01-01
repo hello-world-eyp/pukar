@@ -156,7 +156,7 @@ export const SequenceZoomModal: React.FC<SequenceZoomModalProps> = ({
               return (
                 <div
                   key={`zoom-slot-${card.id}-${slot.representedRank}-${index}`}
-                  className="flex flex-col items-center gap-1.5 p-2 rounded-2xl bg-slate-900/60 border border-slate-800/80 shadow-lg hover:border-slate-600 transition-all hover:scale-105"
+                  className="flex flex-col items-center gap-1.5 p-2 rounded-2xl bg-slate-900/60 border border-slate-800/80 shadow-lg hover:border-slate-600 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:scale-105"
                 >
                   <span className="text-xs font-bold text-slate-400">
                     {`#${index + 1}`}

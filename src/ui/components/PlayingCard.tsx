@@ -251,7 +251,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
       cornerRank: 'text-sm font-black tracking-tight',
       cornerSuit: 'text-sm font-bold leading-none',
       centerSuit: 'text-2xl font-bold',
-      badge: 'text-[9px] font-black px-1.5 py-px tracking-normal',
+      badge: 'text-xs font-black px-1.5 py-px tracking-normal',
       paddings: 'p-1',
     },
     md: {
@@ -259,7 +259,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
       cornerRank: 'text-base sm:text-lg font-black tracking-tight',
       cornerSuit: 'text-sm sm:text-base font-bold leading-none',
       centerSuit: 'text-4xl font-bold',
-      badge: 'text-[10px] sm:text-[11px] font-black px-1.5 sm:px-2 py-0.5 tracking-tight',
+      badge: 'text-xs sm:text-xs font-black px-1.5 sm:px-2 py-0.5 tracking-tight',
       paddings: 'p-1.5',
     },
     lg: {
@@ -403,7 +403,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
       aria-label={ariaLabel}
       data-new-card={isCardNew ? 'true' : undefined}
       data-is-new={isCardNew ? 'true' : undefined}
-      className={`relative select-none flex-shrink-0 bg-gradient-to-b from-white via-[#FCFAF5] to-[#F7F4EB] transition-all duration-150 flex flex-col justify-between ${
+      className={`relative select-none flex-shrink-0 bg-gradient-to-b from-white via-[#FCFAF5] to-[#F7F4EB] transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 flex flex-col justify-between ${
         sizeStyles.card
       } ${sizeStyles.paddings} ${
         isClickable ? 'cursor-pointer hover:-translate-y-1.5 hover:shadow-xl' : ''
@@ -474,7 +474,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
             <div className="flex flex-col items-center justify-center">
               <span className={sizeStyles.centerSuit}>★</span>
               {size !== 'sm' && (
-                <span className="text-[11px] sm:text-xs tracking-wider font-black uppercase text-amber-700">
+                <span className="text-xs tracking-wider font-black uppercase text-amber-700">
                   Joker
                 </span>
               )}

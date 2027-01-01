@@ -142,7 +142,7 @@ export const BotSetupModal: React.FC<BotSetupModalProps> = ({
                 type="button"
                 data-testid="btn-bot-format-4p"
                 onClick={() => setPlayerCount(4)}
-                className={`py-3 px-4 rounded-2xl border font-bold text-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer ${
+                className={`py-3 px-4 rounded-2xl border font-bold text-sm flex items-center justify-center gap-2.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                   playerCount === 4
                     ? 'bg-indigo-600/30 border-indigo-400 text-white shadow-lg shadow-indigo-950/50 ring-1 ring-indigo-400/60'
                     : 'bg-slate-800/60 border-slate-700/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800'
@@ -156,7 +156,7 @@ export const BotSetupModal: React.FC<BotSetupModalProps> = ({
                 type="button"
                 data-testid="btn-bot-format-6p"
                 onClick={() => setPlayerCount(6)}
-                className={`py-3 px-4 rounded-2xl border font-bold text-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer ${
+                className={`py-3 px-4 rounded-2xl border font-bold text-sm flex items-center justify-center gap-2.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                   playerCount === 6
                     ? 'bg-indigo-600/30 border-indigo-400 text-white shadow-lg shadow-indigo-950/50 ring-1 ring-indigo-400/60'
                     : 'bg-slate-800/60 border-slate-700/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800'
@@ -255,7 +255,7 @@ export const BotSetupModal: React.FC<BotSetupModalProps> = ({
 
               {/* Seat 1 (Opponent 1) */}
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="select-bot-opponent-1" className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <label htmlFor="select-bot-opponent-1" className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                   Opponent 1
                 </label>
                 <div className="relative">
@@ -278,7 +278,7 @@ export const BotSetupModal: React.FC<BotSetupModalProps> = ({
 
               {/* Seat 3 (Opponent 2) */}
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="select-bot-opponent-2" className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <label htmlFor="select-bot-opponent-2" className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                   Opponent 2
                 </label>
                 <div className="relative">
@@ -302,7 +302,7 @@ export const BotSetupModal: React.FC<BotSetupModalProps> = ({
               {/* Seat 5 (Opponent 3 if 6p) */}
               {playerCount === 6 && (
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="select-bot-opponent-3" className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                  <label htmlFor="select-bot-opponent-3" className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                     Opponent 3
                   </label>
                   <div className="relative">
@@ -331,14 +331,14 @@ export const BotSetupModal: React.FC<BotSetupModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 text-sm font-bold transition-all"
+              className="px-4 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 text-sm font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity]"
             >
               Cancel
             </button>
             <button
               type="submit"
               data-testid="btn-start-bot-game"
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-500 hover:from-indigo-500 hover:to-violet-400 text-white font-black text-sm flex items-center gap-2 shadow-lg shadow-indigo-950/60 transition-all cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-500 hover:from-indigo-500 hover:to-violet-400 text-white font-black text-sm flex items-center gap-2 shadow-lg shadow-indigo-950/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
             >
               <Play className="w-4 h-4 fill-white" />
               <span>Start Game vs Bots</span>

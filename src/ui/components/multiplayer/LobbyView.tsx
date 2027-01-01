@@ -225,7 +225,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
               <div
                 key={seat.seatIndex}
                 data-testid={`seat-card-${seat.seatIndex}`}
-                className={`p-3.5 rounded-2xl border flex items-center justify-between transition-all ${
+                className={`p-3.5 rounded-2xl border flex items-center justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                   isMe
                     ? 'border-amber-500/80 bg-amber-500/10 shadow-sm shadow-amber-500/10'
                     : seat.playerId
@@ -268,7 +268,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                           {isMe && (
                             <span
                               data-testid="badge-you"
-                              className="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 font-black border border-amber-500/40"
+                              className="px-1.5 py-0.5 rounded text-xs bg-amber-500/20 text-amber-300 font-black border border-amber-500/40"
                             >
                               YOU
                             </span>
@@ -276,7 +276,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                           {seat.isHost && (
                             <span
                               data-testid="badge-host"
-                              className="px-1.5 py-0.5 rounded text-[10px] bg-stone-700 text-stone-300 font-bold"
+                              className="px-1.5 py-0.5 rounded text-xs bg-stone-700 text-stone-300 font-bold"
                             >
                               HOST
                             </span>
@@ -286,7 +286,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                         <span className="text-stone-500 italic">Empty Seat</span>
                       )}
                     </div>
-                    <div className="text-[10px] text-stone-400 mt-0.5">
+                    <div className="text-xs text-stone-400 mt-0.5">
                       {`Team ${seat.team} • Seat ${seat.seatIndex + 1}`}
                     </div>
                   </div>
@@ -339,7 +339,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
             data-testid="btn-start-game"
             disabled={!isFull}
             onClick={onStartGame}
-            className="px-6 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-lg shadow-emerald-500/20 active:scale-98 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
+            className="px-6 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-lg shadow-emerald-500/20 active:scale-98 transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
           >
             <Play className="w-4 h-4 fill-white" /> Start Game
           </button>

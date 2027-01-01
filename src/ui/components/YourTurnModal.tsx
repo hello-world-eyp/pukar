@@ -75,7 +75,7 @@ export const YourTurnModal: React.FC<YourTurnModalProps> = ({
             <h2 className="text-2xl sm:text-3xl font-black tracking-wide text-amber-300 font-sans drop-shadow-md">
               Your Turn!
             </h2>
-            <span className="text-[10px] sm:text-xs font-black uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-sm">
+            <span className="text-xs font-black uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-sm">
               Action Required
             </span>
           </div>
@@ -86,7 +86,7 @@ export const YourTurnModal: React.FC<YourTurnModalProps> = ({
               {playerName}
             </span>
             <span
-              className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full border ${
+              className={`text-xs font-black uppercase px-2 py-0.5 rounded-full border ${
                 isTeamA
                   ? 'bg-sky-950/80 text-sky-300 border-sky-400/50'
                   : 'bg-amber-950/80 text-amber-300 border-amber-400/50'
@@ -105,7 +105,7 @@ export const YourTurnModal: React.FC<YourTurnModalProps> = ({
         <button
           type="button"
           onClick={onDismiss}
-          className="w-full mt-1 py-3 px-6 rounded-2xl font-black text-sm sm:text-base bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 shadow-lg shadow-amber-500/25 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+          className="w-full mt-1 py-3 px-6 rounded-2xl font-black text-sm sm:text-base bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 shadow-lg shadow-amber-500/25 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
         >
           <Sparkles className="w-4 h-4 text-slate-950" />
           <span>Draw Card / Start Turn</span>
@@ -120,7 +120,7 @@ export const YourTurnModal: React.FC<YourTurnModalProps> = ({
               style={{ animationDuration: `${autoDismissMs}ms` }}
             />
           </div>
-          <span className="text-[10px] text-slate-400 font-medium">
+          <span className="text-xs text-slate-400 font-medium">
             Auto-closing in 3s (or click anywhere)
           </span>
         </div>

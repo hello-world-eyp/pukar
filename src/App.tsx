@@ -533,7 +533,7 @@ export function App({
   return (
     <div
       data-testid="pukar-app"
-      className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500/30 selection:text-white overflow-x-clip"
+      className="min-h-[100dvh] bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500/30 selection:text-white overflow-x-clip"
     >
       {currentScreen === 'MENU' ? (
         <MainMenu
@@ -784,7 +784,7 @@ export function App({
               </span>
             </div>
             <span
-              className={`text-[10px] font-black uppercase px-2 py-0.5 rounded ${
+              className={`text-xs font-black uppercase px-2 py-0.5 rounded ${
                 botStatus.personality === 'cheetah'
                   ? 'bg-amber-500/25 text-amber-300 border border-amber-500/50'
                   : 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40'
@@ -1013,7 +1013,7 @@ export function App({
             aria-label="Player Hand and Actions"
             data-has-second-row={hasSecondRow ? 'true' : undefined}
             data-is-hovering={hasSecondRow ? 'true' : undefined}
-            className={`w-full shrink-0 transition-all duration-300 ${
+            className={`w-full shrink-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 ${
               isHandDocked
                 ? 'fixed bottom-0 inset-x-0 z-40 bg-gradient-to-t from-slate-950 via-slate-950/95 to-slate-950/80 backdrop-blur-md pt-2 sm:pt-2.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:pb-3 border-t border-amber-500/30 drop-shadow-[0_-12px_28px_rgba(0,0,0,0.85)]'
                 : ''
@@ -1479,7 +1479,7 @@ export function App({
                         className="min-w-[26px] h-8 px-1 rounded-md bg-stone-50 border border-stone-300 text-stone-900 font-black text-xs flex flex-col items-center justify-center leading-none shadow-sm pukar-num"
                       >
                         <span>{r}</span>
-                        <span className="text-[10px] text-stone-700 leading-none">♠</span>
+                        <span className="text-xs text-stone-700 leading-none">♠</span>
                       </span>
                     ))}
                   </div>
@@ -1492,7 +1492,7 @@ export function App({
               <button
                 type="button"
                 onClick={() => setIsRulesModalOpen(false)}
-                className="h-11 sm:h-12 px-8 sm:px-10 rounded-2xl text-sm sm:text-base font-black btn-game-amber cursor-pointer shadow-lg hover:scale-105 active:scale-95 transition-all"
+                className="h-11 sm:h-12 px-8 sm:px-10 rounded-2xl text-sm sm:text-base font-black btn-game-amber cursor-pointer shadow-lg hover:scale-105 active:scale-95 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
               >
                 Got It, Let&apos;s Play!
               </button>
