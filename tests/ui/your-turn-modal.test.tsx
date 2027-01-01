@@ -67,4 +67,46 @@ describe('YourTurnModal (3-Second Unmissable Modal Overlay)', () => {
     // Top banner stack should not contain your-turn-banner inside the normal document flow
     expect(html).toContain('role="dialog"');
   });
+
+  it('does not render YourTurnModal on the MENU home screen', () => {
+    const state = dealInitialState(4);
+    const html = renderToString(
+      <App
+        initialState={state}
+        initialScreen="MENU"
+        initialYourTurnBanner={true}
+      />
+    );
+
+    expect(html).not.toContain('data-testid="your-turn-modal"');
+    expect(html).not.toContain('data-testid="your-turn-banner"');
+  });
+
+  it('does not render YourTurnModal on the MULTIPLAYER_HUB screen', () => {
+    const state = dealInitialState(4);
+    const html = renderToString(
+      <App
+        initialState={state}
+        initialMode="MULTIPLAYER"
+        initialScreen="MULTIPLAYER_HUB"
+        initialYourTurnBanner={true}
+      />
+    );
+
+    expect(html).not.toContain('data-testid="your-turn-modal"');
+    expect(html).not.toContain('data-testid="your-turn-banner"');
+  });
+
+  it('does not render YourTurnModal in MULTIPLAYER mode before game state is active', () => {
+    const html = renderToString(
+      <App
+        initialMode="MULTIPLAYER"
+        initialScreen="GAME"
+        initialYourTurnBanner={true}
+      />
+    );
+
+    expect(html).not.toContain('data-testid="your-turn-modal"');
+    expect(html).not.toContain('data-testid="your-turn-banner"');
+  });
 });

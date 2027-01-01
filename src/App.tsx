@@ -333,8 +333,16 @@ export function App({
   const [isHandCollapsed, setIsHandCollapsed] = useState(false);
 
   // Track when a person's turn arrives to pop up a 3-second "Your turn" banner
+  const isInActiveGame =
+    currentScreen === 'GAME' && (appMode !== 'MULTIPLAYER' || isMultiplayerActive);
   const prevActiveTurnRef = useRef<number | null>(null);
   useEffect(() => {
+    if (!isInActiveGame) {
+      prevActiveTurnRef.current = null;
+      setYourTurnBanner(false);
+      return;
+    }
+
     if (activeGameState.roundStatus === 'ROUND_OVER' || activeGameState.roundStatus === 'GAME_OVER') {
       prevActiveTurnRef.current = activeTurnIndex;
       return;
@@ -346,7 +354,14 @@ export function App({
       setIsHandCollapsed(false); // Restore hand cards visibility on your turn
     }
     prevActiveTurnRef.current = activeTurnIndex;
-  }, [activeTurnIndex, isViewingActivePlayer, activeGameState.roundStatus, triggerYourTurnNotification]);
+  }, [
+    isInActiveGame,
+    activeTurnIndex,
+    isViewingActivePlayer,
+    activeGameState.roundStatus,
+    triggerYourTurnNotification,
+    setYourTurnBanner,
+  ]);
 
   // 5. Global table shortcuts (keystroke optimization and debug logger)
   useTableShortcuts({
@@ -1499,7 +1514,7 @@ export function App({
       )}
 
       {/* 3-Second Unmissable Your Turn Modal Overlay */}
-      {yourTurnBanner && (
+      {isInActiveGame && yourTurnBanner && (
         <YourTurnModal
           isOpen={yourTurnBanner}
           playerName={viewingPlayer?.name ?? 'Player'}
