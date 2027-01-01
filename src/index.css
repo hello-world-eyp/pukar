@@ -378,6 +378,63 @@
   animation: joker-float 1.2s ease-in-out infinite alternate;
 }
 
+/* 10. Enter & Ambient Utility Animations (replaces missing tailwindcss-animate plugin) */
+@keyframes pukar-enter {
+  from {
+    opacity: var(--pukar-enter-opacity, 1);
+    transform: translate3d(0, var(--pukar-enter-translate-y, 0), 0) scale(var(--pukar-enter-scale, 1));
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-in {
+  animation-name: pukar-enter;
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+.animate-fade-in {
+  --pukar-enter-opacity: 0;
+  animation: pukar-enter 180ms ease-out both;
+}
+
+.fade-in {
+  --pukar-enter-opacity: 0;
+}
+
+.zoom-in-95 {
+  --pukar-enter-scale: 0.95;
+}
+
+.slide-in-from-top {
+  --pukar-enter-translate-y: -0.75rem;
+}
+
+.animate-in.duration-100 {
+  animation-duration: 100ms;
+}
+
+.animate-in.duration-150 {
+  animation-duration: 150ms;
+}
+
+.animate-in.duration-200 {
+  animation-duration: 200ms;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   .animate-pukar-slam,
@@ -386,11 +443,20 @@
   .animate-card-ripple,
   .animate-discard-landing,
   .animate-card-deal-in,
+  .animate-card-draw,
   .animate-sequence-pop-in,
   .animate-sequence-absorb,
   .animate-particle-burst,
   .animate-joker-float,
-  .animate-frustration-pop {
+  .animate-frustration-pop,
+  .animate-in,
+  .animate-fade-in,
+  .animate-spin-slow,
+  .animate-turn-timer,
+  .animate-bounce,
+  .animate-pulse,
+  .animate-ping,
+  .animate-spin {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
