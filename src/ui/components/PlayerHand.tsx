@@ -754,14 +754,14 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
         )}
 
         {/* RIGHT ACTIONS: CLEAR SELECTION + FRUSTRATION BUTTON + HIDE HAND */}
-        <div className="order-2 md:order-3 shrink-0 flex items-center justify-end gap-1.5 sm:gap-2 h-8 sm:h-9 z-10">
+        <div className="order-2 md:order-3 shrink-0 flex items-center justify-end gap-1.5 sm:gap-2 min-h-[40px] sm:h-9 z-10">
           {!isChoosingPukar && selectedCardIds.length > 0 && (
             <button
               type="button"
               aria-label="Clear Selection"
               data-testid="btn-clear-selection"
               onClick={onClearSelection}
-              className="h-7 sm:h-8.5 px-1.5 sm:px-2.5 text-xs font-bold text-stone-800 hover:text-stone-950 bg-stone-200 hover:bg-stone-300 border border-stone-400 rounded-lg sm:rounded-xl flex items-center gap-1 transition-colors cursor-pointer shadow-sm animate-in fade-in duration-100 shrink-0"
+              className="h-10 sm:h-8.5 min-w-[40px] sm:min-w-0 px-2 sm:px-2.5 text-xs font-bold text-stone-800 hover:text-stone-950 bg-stone-200 hover:bg-stone-300 border border-stone-400 rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-sm animate-in fade-in duration-100 shrink-0"
               title="Clear selection"
             >
               <X className="w-3.5 h-3.5 shrink-0" />

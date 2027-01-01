@@ -379,18 +379,28 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
                 +{roundScores.A}
               </div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+            <div className="p-2 sm:p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
               <div className="text-xs text-slate-400 font-semibold">Pukars Claimed</div>
-              <div className="text-base sm:text-lg font-black text-amber-300 flex items-center justify-center gap-1 tabular-nums">
-                <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                {pukarsClaimed.A} ({pukarPointsA} pts)
+              <div className="text-sm sm:text-lg font-black text-amber-300 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 tabular-nums leading-tight">
+                <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                  <Trophy className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  {pukarsClaimed.A}
+                </span>
+                <span className="text-xs sm:text-base text-amber-300/80 whitespace-nowrap">
+                  ({pukarPointsA} pts)
+                </span>
               </div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+            <div className="p-2 sm:p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
               <div className="text-xs text-slate-400 font-semibold">Sequences</div>
-              <div className="text-base sm:text-lg font-black text-slate-100 flex items-center justify-center gap-1 tabular-nums">
-                <Layers className="w-3.5 h-3.5 text-blue-400" />
-                {listA.length} ({meldPointsA} pts)
+              <div className="text-sm sm:text-lg font-black text-slate-100 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 tabular-nums leading-tight">
+                <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                  <Layers className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                  {listA.length}
+                </span>
+                <span className="text-xs sm:text-base text-slate-300 whitespace-nowrap">
+                  ({meldPointsA} pts)
+                </span>
               </div>
             </div>
           </div>
@@ -446,18 +456,28 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
                 +{roundScores.B}
               </div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+            <div className="p-2 sm:p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
               <div className="text-xs text-slate-400 font-semibold">Pukars Claimed</div>
-              <div className="text-base sm:text-lg font-black text-amber-300 flex items-center justify-center gap-1 tabular-nums">
-                <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                {pukarsClaimed.B} ({pukarPointsB} pts)
+              <div className="text-sm sm:text-lg font-black text-amber-300 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 tabular-nums leading-tight">
+                <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                  <Trophy className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  {pukarsClaimed.B}
+                </span>
+                <span className="text-xs sm:text-base text-amber-300/80 whitespace-nowrap">
+                  ({pukarPointsB} pts)
+                </span>
               </div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+            <div className="p-2 sm:p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
               <div className="text-xs text-slate-400 font-semibold">Sequences</div>
-              <div className="text-base sm:text-lg font-black text-slate-100 flex items-center justify-center gap-1 tabular-nums">
-                <Layers className="w-3.5 h-3.5 text-amber-400" />
-                {listB.length} ({meldPointsB} pts)
+              <div className="text-sm sm:text-lg font-black text-slate-100 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 tabular-nums leading-tight">
+                <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                  <Layers className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  {listB.length}
+                </span>
+                <span className="text-xs sm:text-base text-slate-300 whitespace-nowrap">
+                  ({meldPointsB} pts)
+                </span>
               </div>
             </div>
           </div>

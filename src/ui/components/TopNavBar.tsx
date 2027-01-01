@@ -190,7 +190,9 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
       ref={headerRef}
       data-testid="top-nav-bar"
       data-consolidated={isConsolidated ? 'true' : 'false'}
-      className={`w-full min-h-[56px] md:min-h-[64px] sm:min-h-[72px] bg-[#0e121d] border-b border-slate-800/80 px-3 sm:px-8 py-2 md:py-3 text-slate-100 flex items-center justify-between gap-3 md:gap-4 shadow-xl z-30 selection:bg-amber-500/30 overflow-y-hidden ${
+      className={`w-full min-h-[56px] md:min-h-[64px] sm:min-h-[72px] bg-[#0e121d] border-b border-slate-800/80 px-3 sm:px-8 py-2 md:py-3 text-slate-100 flex items-center justify-between gap-3 md:gap-4 shadow-xl ${
+        isMobileMenuOpen ? 'z-[60]' : 'z-30'
+      } selection:bg-amber-500/30 overflow-y-hidden ${
         isConsolidated ? 'overflow-x-hidden' : 'overflow-x-auto'
       }`}
     >
@@ -641,7 +643,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
             title="Download Debug Log (Shortcut: qq)"
             aria-label="Download Debug Log"
           >
-            <Download className="w-4 h-4 sm:w-5 sm:h-5 text-lime-400" />
+            <Download className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" />
           </button>
         )}
 
@@ -690,7 +692,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
             {/* Drawer Header */}
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-lg bg-lime-400 flex items-center justify-center text-slate-950 font-black text-base shadow-sm">
+                <div className="h-8 w-8 rounded-lg bg-amber-400 flex items-center justify-center text-slate-950 font-black text-base shadow-sm">
                   ♠
                 </div>
                 <span className="font-black text-lg text-white">Menu & Navigation</span>
@@ -846,7 +848,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
                     className="h-11 px-4 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-sm font-bold flex items-center justify-between cursor-pointer"
                   >
                     <div className="flex items-center gap-2">
-                      <Download className="w-4 h-4 text-lime-400" />
+                      <Download className="w-4 h-4 text-amber-400" />
                       <span>Download Debug Log</span>
                     </div>
                     <span className="text-xs text-slate-500 font-mono">qq</span>

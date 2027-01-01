@@ -315,24 +315,26 @@ const TeamMeldColumn: React.FC<TeamMeldColumnProps> = ({
     >
       {/* Column Header */}
       <div
-        className={`flex items-center justify-between px-2.5 py-1 rounded-xl ${headerBg} border ${headerBorder}`}
+        className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2.5 py-1.5 rounded-xl ${headerBg} border ${headerBorder}`}
       >
-        <div className="flex items-center gap-2">
-          <Shield className={`w-4 h-4 ${headerTextColor}`} />
-          <h3 className={`font-black text-xs sm:text-sm tracking-wide ${headerTextColor}`}>
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <Shield className={`w-4 h-4 shrink-0 ${headerTextColor}`} />
+          <h3 className={`font-black text-xs sm:text-sm tracking-wide whitespace-nowrap ${headerTextColor}`}>
             {teamName}
           </h3>
           {isActive && (
-            <span className="text-xs font-black px-1.5 py-0.5 rounded uppercase tracking-wider bg-sky-500 text-white shadow-sm">
-              Active Turn
+            <span className="text-xs font-black px-1.5 py-0.5 rounded uppercase tracking-wider bg-sky-500 text-white shadow-sm whitespace-nowrap shrink-0">
+              <span className="sm:hidden">Turn</span>
+              <span className="hidden sm:inline">Active Turn</span>
             </span>
           )}
         </div>
-        <div className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
-          <span className="text-stone-600 font-bold">
-            {`${melds.length} ${melds.length === 1 ? 'sequence' : 'sequences'}`}
+        <div className="flex items-center gap-1.5 sm:gap-3 text-xs sm:text-sm shrink-0">
+          <span className="text-stone-600 font-bold whitespace-nowrap pukar-num">
+            <span className="sm:hidden">{`${melds.length} seq`}</span>
+            <span className="hidden sm:inline">{`${melds.length} ${melds.length === 1 ? 'sequence' : 'sequences'}`}</span>
           </span>
-          <span className="font-black px-2 py-0.5 rounded-lg bg-stone-800 text-stone-100 shadow-sm">
+          <span className="font-black px-2 py-0.5 rounded-lg bg-stone-800 text-stone-100 shadow-sm whitespace-nowrap pukar-num">
             {`${score} pts`}
           </span>
         </div>

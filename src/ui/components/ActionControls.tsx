@@ -271,8 +271,17 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
               </span>
             </button>
 
-            {/* Validation Preview / Tip Badge */}
-            <div data-testid="meld-validation-badge" className="h-7 md:h-10 flex items-center text-xs md:text-sm shrink-0">
+            {/* Validation Preview / Tip Badge (hide duplicate Invalid pill on <640px where PlayerHand shows full error row) */}
+            <div
+              data-testid="meld-validation-badge"
+              className={`h-7 md:h-10 items-center text-xs md:text-sm shrink-0 ${
+                isMeldPhase && !canPlayNewMeld && selectedCardCount >= 3
+                  ? 'hidden sm:flex'
+                  : isMeldPhase && canPlayNewMeld
+                  ? 'flex'
+                  : 'hidden md:flex'
+              }`}
+            >
               {isMeldPhase && (
                 canPlayNewMeld ? (
                   <span className="inline-flex items-center gap-1 text-emerald-950 font-bold bg-emerald-100 border border-emerald-400 px-1.5 py-0.5 sm:px-2 sm:py-0.5 md:px-2.5 md:py-1 rounded-lg shadow-sm text-xs md:text-sm">
