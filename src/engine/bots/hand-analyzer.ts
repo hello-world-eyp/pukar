@@ -1433,6 +1433,9 @@ export function evaluateDeadwoodAndDiscard(
     let completesOpponent7 = false;
     let feedsOpponentJokerHeist = false;
     let restoresOpponentPureLen5Plus = false;
+    let pushesOpponentPure12 = false;
+    let pushesOpponentPure6 = false;
+    let pushesOpponentDirty6 = false;
 
     if (options?.opponentMelds) {
       for (const oppMeld of options.opponentMelds) {
@@ -1480,6 +1483,16 @@ export function evaluateDeadwoodAndDiscard(
             completesOpponentClean7 = true;
           } else if (nextScore.isComplete7 && !currentScore.isComplete7) {
             completesOpponent7 = true;
+          } else if (!validation.pickedUpCard && oppMeld.type === 'RUN') {
+            const nextIsPure = isPureRun(nextOppCards, validation.updatedSlots);
+            const nextLen = validation.updatedSlots.length;
+            if (nextIsPure && nextLen === 12) {
+              pushesOpponentPure12 = true;
+            } else if (nextIsPure && nextLen === 6) {
+              pushesOpponentPure6 = true;
+            } else if (!nextIsPure && nextLen === 6) {
+              pushesOpponentDirty6 = true;
+            }
           }
         }
         const replacedJokerInPlace = validation.valid && Boolean(validation.pickedUpCard);
@@ -1496,14 +1509,23 @@ export function evaluateDeadwoodAndDiscard(
             ) {
               feedsOpponentMeld = true;
               if (!replacedJokerInPlace) {
-                if (ranks.length === 12 && (oppMeld.isClean || !oppSlots.some((s) => s.isWildcard))) {
+                const isOppClean = oppMeld.isClean || !oppSlots.some((s) => s.isWildcard);
+                if (ranks.length === 12 && isOppClean) {
                   completesOpponentPure13 = true;
                   break;
                 } else if (ranks.length === 6) {
-                  if (oppMeld.isClean || !oppSlots.some((s) => s.isWildcard)) {
+                  if (isOppClean) {
                     completesOpponentClean7 = true;
                   } else {
                     completesOpponent7 = true;
+                  }
+                } else if (ranks.length === 11 && isOppClean) {
+                  pushesOpponentPure12 = true;
+                } else if (ranks.length === 5) {
+                  if (isOppClean) {
+                    pushesOpponentPure6 = true;
+                  } else {
+                    pushesOpponentDirty6 = true;
                   }
                 }
               }
@@ -1533,7 +1555,10 @@ export function evaluateDeadwoodAndDiscard(
       completesOpponentPure13 ||
       completesOpponentClean7 ||
       feedsOpponentJokerHeist ||
-      completesOpponent7;
+      completesOpponent7 ||
+      pushesOpponentPure12 ||
+      pushesOpponentPure6 ||
+      pushesOpponentDirty6;
 
     if (completesOpponentPure13) {
       score += 50000;
@@ -1568,11 +1593,22 @@ export function evaluateDeadwoodAndDiscard(
         : 'Milestone denial: completes opponent 7-card sequence/set';
     } else if (feedsOpponentMeld) {
       if (isLockdown) {
-        score += 500;
-        reason = 'Strict lockdown: feeds or connects to opponent table melds';
+        score += pushesOpponentPure12 ? 900 : pushesOpponentPure6 ? 650 : 500;
+        reason = pushesOpponentPure12
+          ? 'Strict lockdown: pushes opponent pure run to 12 cards (1 away from 500)'
+          : 'Strict lockdown: feeds or connects to opponent table melds';
       } else if (options?.personality === 'CHEETAH' && isCloseToPukar) {
-        score += 20;
+        score += pushesOpponentPure12 ? 40 : 20;
         reason = 'Cheetah aggressive rush: feeds opponent sequence';
+      } else if (pushesOpponentPure12) {
+        score += 900;
+        reason = 'Milestone denial: pushes opponent pure run to 12 cards (1 away from 500)';
+      } else if (pushesOpponentPure6) {
+        score += options?.personality === 'SMART_CHACHA' ? 650 : 450;
+        reason = 'Milestone denial: pushes opponent pure run to 6 cards (1 away from 200)';
+      } else if (pushesOpponentDirty6) {
+        score += options?.personality === 'SMART_CHACHA' ? 500 : 280;
+        reason = 'Milestone denial: pushes opponent run to 6 cards (1 away from 100)';
       } else if (options?.personality === 'SMART_CHACHA') {
         score += 450;
         reason = 'Smart Chacha denial: feeds opponent table meld';

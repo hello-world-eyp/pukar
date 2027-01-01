@@ -652,4 +652,130 @@ describe('Other Bots Audit Fixes (#1, #2, #6)', () => {
       expect(totalVoluntaryJokerHeistsFed).toBe(0);
     });
   });
+
+  describe('Fix #5: Intermediate denial bump for feeding opponent runs approaching milestones (5->6, 11->12)', () => {
+    it('penalizes growing a pure 5-card opponent run to 6 cards (9♥ on 10♥-14♥) strictly more than extending a 7-card pure run (9♣ on 2♣-8♣)', () => {
+      const oppHeartsPure5 = makeRunMeld('meld-h5', 'A', 'HEARTS', [
+        { card: makeCard('mh10', 'HEARTS', 10), repRank: 10 },
+        { card: makeCard('mh11', 'HEARTS', 11), repRank: 11 },
+        { card: makeCard('mh12', 'HEARTS', 12), repRank: 12 },
+        { card: makeCard('mh13', 'HEARTS', 13), repRank: 13 },
+        { card: makeCard('mh14', 'HEARTS', 14), repRank: 14 },
+      ]);
+      const oppClubsPure7 = makeRunMeld('meld-c7', 'A', 'CLUBS', [
+        { card: makeCard('mc2', 'CLUBS', 2), repRank: 2 },
+        { card: makeCard('mc3', 'CLUBS', 3), repRank: 3 },
+        { card: makeCard('mc4', 'CLUBS', 4), repRank: 4 },
+        { card: makeCard('mc5', 'CLUBS', 5), repRank: 5 },
+        { card: makeCard('mc6', 'CLUBS', 6), repRank: 6 },
+        { card: makeCard('mc7', 'CLUBS', 7), repRank: 7 },
+        { card: makeCard('mc8', 'CLUBS', 8), repRank: 8 },
+      ]);
+
+      const evalRes = evaluateDeadwoodAndDiscard(
+        [makeCard('h9', 'HEARTS', 9), makeCard('c9', 'CLUBS', 9)],
+        new Set(),
+        { opponentMelds: [oppHeartsPure5, oppClubsPure7], teamMelds: [] }
+      );
+      const h9Score = evalRes.discardScores.find((s) => s.card.id === 'h9')!;
+      const c9Score = evalRes.discardScores.find((s) => s.card.id === 'c9')!;
+      expect(h9Score.score).toBeGreaterThan(c9Score.score);
+      expect(h9Score.score).toBeGreaterThanOrEqual(450);
+      expect(evalRes.recommendedDiscard?.id).toBe('c9');
+    });
+
+    it('ranks pure 11->12 > pure 5->6 > dirty 5->6 > normal run feed', () => {
+      const oppPure11 = makeRunMeld(
+        'meld-s11',
+        'A',
+        'SPADES',
+        [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((r) => ({
+          card: makeCard(`ms${r}`, 'SPADES', r as Rank),
+          repRank: r,
+        }))
+      );
+      const oppPure5 = makeRunMeld(
+        'meld-h5',
+        'A',
+        'HEARTS',
+        [5, 6, 7, 8, 9].map((r) => ({
+          card: makeCard(`mh${r}`, 'HEARTS', r as Rank),
+          repRank: r,
+        }))
+      );
+      const oppDirty5 = makeRunMeld('meld-d5', 'A', 'DIAMONDS', [
+        { card: makeCard('md3', 'DIAMONDS', 3), repRank: 3 },
+        { card: makeCard('md4', 'DIAMONDS', 4), repRank: 4 },
+        { card: makeCard('jk-d5', null, 0, true), repRank: 5, isWild: true },
+        { card: makeCard('md6', 'DIAMONDS', 6), repRank: 6 },
+        { card: makeCard('md7', 'DIAMONDS', 7), repRank: 7 },
+      ]);
+      const oppPure7 = makeRunMeld(
+        'meld-c7',
+        'A',
+        'CLUBS',
+        [7, 8, 9, 10, 11, 12, 13].map((r) => ({
+          card: makeCard(`mc${r}`, 'CLUBS', r as Rank),
+          repRank: r,
+        }))
+      );
+
+      // Use distinct ranks and suits so hand-set bonuses do not confound run-feed penalties.
+      const testHand = () => [
+        makeCard('s13', 'SPADES', 13), // pure 11->12
+        makeCard('h10', 'HEARTS', 10), // pure 5->6
+        makeCard('d8', 'DIAMONDS', 8), // dirty 5->6
+        makeCard('c6', 'CLUBS', 6), // pure 7->8 (already scored)
+      ];
+
+      // Default (non-Sid)
+      const evalRes = evaluateDeadwoodAndDiscard(
+        testHand(),
+        new Set(),
+        { opponentMelds: [oppPure11, oppPure5, oppDirty5, oppPure7], teamMelds: [] }
+      );
+      const scoreOf = (id: string) => evalRes.discardScores.find((s) => s.card.id === id)!.score;
+      expect(scoreOf('s13')).toBeGreaterThan(scoreOf('h10'));
+      expect(scoreOf('h10')).toBeGreaterThan(scoreOf('d8'));
+      expect(scoreOf('d8')).toBeGreaterThan(scoreOf('c6'));
+
+      // SMART_CHACHA (Sid) preserves the same ordering above his +450 baseline feed penalty
+      const sidEval = evaluateDeadwoodAndDiscard(
+        testHand(),
+        new Set(),
+        {
+          personality: 'SMART_CHACHA',
+          opponentMelds: [oppPure11, oppPure5, oppDirty5, oppPure7],
+          teamMelds: [],
+        }
+      );
+      const sidScoreOf = (id: string) => sidEval.discardScores.find((s) => s.card.id === id)!.score;
+      expect(sidScoreOf('s13')).toBeGreaterThan(sidScoreOf('h10'));
+      expect(sidScoreOf('h10')).toBeGreaterThan(sidScoreOf('d8'));
+      expect(sidScoreOf('d8')).toBeGreaterThan(sidScoreOf('c6'));
+    });
+
+    it('keeps Cheetah rush-tolerant when close to Pukar (<= 4 cards) on 5->6 and 11->12 feeds', () => {
+      const oppPure11 = makeRunMeld(
+        'meld-s11',
+        'A',
+        'SPADES',
+        [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((r) => ({
+          card: makeCard(`ms${r}`, 'SPADES', r as Rank),
+          repRank: r,
+        }))
+      );
+      const evalRes = evaluateDeadwoodAndDiscard(
+        [makeCard('s13', 'SPADES', 13), makeCard('d3', 'DIAMONDS', 3)],
+        new Set(),
+        {
+          personality: 'CHEETAH',
+          isCloseToPukar: true,
+          opponentMelds: [oppPure11],
+          teamMelds: [],
+        }
+      );
+      expect(evalRes.discardScores.find((s) => s.card.id === 's13')!.score).toBeLessThan(200);
+    });
+  });
 });
