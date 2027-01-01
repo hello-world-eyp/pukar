@@ -17,3 +17,4 @@ Rules:
 - **TDD & comprehensive testing:** Prefer test-driven development (write failing tests first, implement, then refactor) and maintain comprehensive tests covering unit, integration, edge-case, and regression scenarios.
 - **Dependency security:** Whenever adding, updating, or using libraries/dependencies, check for known security issues (e.g., `npm audit`) and patch vulnerabilities.
 - **Pre-push verification:** Before pushing to `main`, verify that the implementation matches the initial requirements and that tests and the production build pass (`npx vitest run` / relevant suite and `npm run build`).
+- **Pair-programming review on major upgrades:** Whenever doing a major upgrade or significant change, spawn a dedicated subagent to perform a code quality review and suggest improvements. The primary agent then applies the agreed improvements, re-runs verification (tests + build), and only then pushes to `main`.
