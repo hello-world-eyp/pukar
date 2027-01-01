@@ -4,6 +4,7 @@ import { evaluateMeldScore } from '../../engine/meld-validator';
 import { MatchAnalyticsView } from './MatchAnalyticsView';
 import { PlayingCard } from './PlayingCard';
 import { Trophy, Crown, ArrowRight, Shield, Sparkles, CheckCircle2, ClipboardList, Layers } from 'lucide-react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 export interface RoundSummaryModalProps {
   isOpen?: boolean;
@@ -54,6 +55,7 @@ export const RoundSummaryModal: React.FC<RoundSummaryModalProps> = ({
 
   // Modal open condition
   const shouldShow = isOpen !== undefined ? isOpen : Boolean(isRoundOver);
+  const dialogRef = useDialogFocus({ isOpen: shouldShow, onClose });
   if (!shouldShow) return null;
 
   // Determine round winner if not explicitly passed
@@ -100,6 +102,7 @@ export const RoundSummaryModal: React.FC<RoundSummaryModalProps> = ({
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="round-summary-title"

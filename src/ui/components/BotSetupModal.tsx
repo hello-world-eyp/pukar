@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Bot, Users, Shield, Play, X, User } from 'lucide-react';
 import { BotGameConfig, BotPersonality, BOT_PROFILES } from '../../engine/bots/types';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 export interface BotSetupModalProps {
   isOpen: boolean;
@@ -32,6 +33,8 @@ export const BotSetupModal: React.FC<BotSetupModalProps> = ({
   const [seat3Personality, setSeat3Personality] = useState<BotPersonality>('the_long_term_guy');
   const [seat4Personality, setSeat4Personality] = useState<BotPersonality>('the_jadugar');
   const [seat5Personality, setSeat5Personality] = useState<BotPersonality>('smart_chacha');
+
+  const dialogRef = useDialogFocus({ isOpen, onClose });
 
   if (!isOpen) return null;
 
@@ -97,6 +100,7 @@ export const BotSetupModal: React.FC<BotSetupModalProps> = ({
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="bot-setup-title"

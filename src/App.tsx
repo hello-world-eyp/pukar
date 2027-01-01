@@ -42,6 +42,7 @@ import {
   useLocalGame,
   useTableShortcuts,
   useBotGame,
+  useDialogFocus,
 } from './ui/hooks';
 import {
   HelpCircle,
@@ -232,6 +233,11 @@ export function App({
     unclePukarChoiceData,
     setUnclePukarChoiceData,
   } = useGameModals();
+
+  const rulesDialogRef = useDialogFocus({
+    isOpen: isRulesModalOpen,
+    onClose: () => setIsRulesModalOpen(false),
+  });
 
   // 3. User feedback, toasts, and celebration overlays
   const {
@@ -1314,6 +1320,7 @@ export function App({
       {/* 6. Rules & Instructions Modal */}
       {isRulesModalOpen && (
         <div
+          ref={rulesDialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="rules-modal-title"

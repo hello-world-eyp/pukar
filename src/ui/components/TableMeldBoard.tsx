@@ -113,7 +113,7 @@ export const TableMeldBoard: React.FC<TableMeldBoardProps> = ({
         <button
           type="button"
           onClick={() => setMobileActiveTeam('A')}
-          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-black transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-1.5 cursor-pointer ${
+          className={`flex-1 min-h-[40px] py-2 px-3 rounded-lg text-xs font-black transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-1.5 cursor-pointer ${
             mobileActiveTeam === 'A'
               ? 'bg-blue-600 text-white shadow-md'
               : 'text-stone-700 hover:text-stone-950'
@@ -126,7 +126,7 @@ export const TableMeldBoard: React.FC<TableMeldBoardProps> = ({
         <button
           type="button"
           onClick={() => setMobileActiveTeam('B')}
-          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-black transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-1.5 cursor-pointer ${
+          className={`flex-1 min-h-[40px] py-2 px-3 rounded-lg text-xs font-black transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-1.5 cursor-pointer ${
             mobileActiveTeam === 'B'
               ? 'bg-amber-600 text-white shadow-md'
               : 'text-stone-700 hover:text-stone-950'

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Sparkles, Trophy, X } from 'lucide-react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 export interface PukarSlamOverlayProps {
   team: 'A' | 'B';
@@ -59,6 +60,7 @@ export const PukarSlamOverlay: React.FC<PukarSlamOverlayProps> = ({
 }) => {
   const [particles] = useState<BurstParticle[]>(() => generateParticles());
 
+  const dialogRef = useDialogFocus({ isOpen: true, onClose });
   const onCloseRef = React.useRef(onClose);
   onCloseRef.current = onClose;
   const onImpactRef = React.useRef(onImpact);
@@ -94,6 +96,7 @@ export const PukarSlamOverlay: React.FC<PukarSlamOverlayProps> = ({
 
   return (
     <div
+      ref={dialogRef}
       data-testid="pukar-slam-overlay"
       role="dialog"
       aria-modal="true"

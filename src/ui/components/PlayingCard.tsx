@@ -251,7 +251,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
       cornerRank: 'text-sm font-black tracking-tight',
       cornerSuit: 'text-sm font-bold leading-none',
       centerSuit: 'text-2xl font-bold',
-      badge: 'text-xs font-black px-1.5 py-px tracking-normal',
+      badge: 'text-xs font-black px-0.5 py-0 leading-none tracking-tighter',
       paddings: 'p-1',
     },
     md: {

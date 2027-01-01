@@ -781,7 +781,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
                   ? `Frustration is on cooldown (${frustrationRemainingSecs}s remaining)`
                   : 'Express your frustration!'
               }
-              className={`h-8 sm:h-8.5 min-w-[34px] sm:min-w-0 px-2 sm:px-2.5 text-xs sm:text-sm font-black rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm shrink-0 ${
+              className={`h-10 sm:h-8.5 min-w-[40px] sm:min-w-0 px-2 sm:px-2.5 text-xs sm:text-sm font-black rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm shrink-0 ${
                 isFrustratedOnCooldown || isChoosingPukar
                   ? 'bg-stone-300/80 text-stone-500 border border-stone-400 cursor-not-allowed opacity-75'
                   : 'bg-gradient-to-r from-orange-500 to-rose-600 hover:from-orange-600 hover:to-rose-700 text-white border border-rose-700 active:scale-95 shadow-orange-500/20 cursor-pointer'
@@ -804,7 +804,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
                 ? 'Show your hand cards'
                 : 'Hide your hand cards to view the table'
             }
-            className={`h-8 sm:h-8.5 min-w-[34px] sm:min-w-0 px-2 sm:px-3 text-xs sm:text-sm font-black rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer shadow-md shrink-0 ${
+            className={`h-10 sm:h-8.5 min-w-[40px] sm:min-w-0 px-2 sm:px-3 text-xs sm:text-sm font-black rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer shadow-md shrink-0 ${
               isCollapsed
                 ? 'bg-amber-400 hover:bg-amber-300 text-stone-950 border-2 border-amber-300 font-black shadow-amber-500/30 ring-2 ring-amber-400/60'
                 : 'bg-stone-900 hover:bg-stone-800 text-amber-300 hover:text-amber-200 border-2 border-amber-400/80 shadow-stone-950/40'
@@ -871,7 +871,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
       ) : (
         <div
           ref={trayRef}
-          className="relative w-full h-[148px] sm:h-[172px] min-h-[148px] sm:min-h-[172px] max-h-[148px] sm:max-h-[172px] wood-hand-slot rounded-xl sm:rounded-2xl p-2 sm:p-2.5 overflow-x-auto overflow-y-hidden pb-2 pt-2 sm:pt-2.5 scrollbar-thin scrollbar-thumb-stone-600 scrollbar-track-transparent shadow-inner group"
+          className="relative w-full h-[166px] sm:h-[192px] min-h-[166px] sm:min-h-[192px] max-h-[166px] sm:max-h-[192px] wood-hand-slot rounded-xl sm:rounded-2xl p-2 sm:p-2.5 overflow-x-auto overflow-y-hidden pb-2 pt-6 sm:pt-7 scrollbar-thin scrollbar-thumb-stone-600 scrollbar-track-transparent shadow-inner group"
           tabIndex={0}
           aria-label="Hand Cards"
         >

@@ -303,7 +303,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
         <button
           type="button"
           onClick={onOpenRules}
-          className="text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-4 cursor-pointer"
+          className="text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-4 cursor-pointer min-h-[32px] py-1.5 px-2 inline-flex items-center"
         >
           Read Complete Game Rules &amp; Scoring Matrix
         </button>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Clock, Sparkles, Layers, CheckCircle2 } from 'lucide-react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 export interface UnclePukarChoiceModalProps {
   isOpen: boolean;
@@ -28,6 +29,8 @@ export const UnclePukarChoiceModal: React.FC<UnclePukarChoiceModalProps> = ({
   });
 
   const [selectedDeckIndex, setSelectedDeckIndex] = useState<number | null>(null);
+  // Move & trap focus inside dialog, without Escape auto-picking a deck
+  const dialogRef = useDialogFocus({ isOpen });
 
   useEffect(() => {
     if (!isOpen) return;
@@ -60,6 +63,7 @@ export const UnclePukarChoiceModal: React.FC<UnclePukarChoiceModalProps> = ({
 
   return (
     <div
+      ref={dialogRef}
       data-testid="uncle-pukar-choice-modal"
       role="dialog"
       aria-modal="true"

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Users, Shield, Sparkles, X, Play, RotateCcw } from 'lucide-react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 export interface GameSetupModalProps {
   isOpen: boolean;
@@ -43,6 +44,8 @@ export const GameSetupModal: React.FC<GameSetupModalProps> = ({
       }
     }
   }, [isOpen, initialPlayerCount, initialPlayerNames]);
+
+  const dialogRef = useDialogFocus({ isOpen, onClose });
 
   if (!isOpen) return null;
 
@@ -89,6 +92,7 @@ export const GameSetupModal: React.FC<GameSetupModalProps> = ({
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="setup-modal-title"

@@ -224,7 +224,7 @@ export const CenterTable: React.FC<CenterTableProps> = ({
               type="button"
               onClick={handleDrawStock}
               disabled={!drawStockAllowed || actualStockCount === 0}
-              className={`w-full h-7 px-1 rounded-lg text-xs font-extrabold transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-1 shadow-sm ${
+              className={`w-full h-10 px-2 rounded-lg text-xs font-extrabold transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-1 shadow-sm ${
                 drawStockAllowed && actualStockCount > 0
                   ? 'btn-game-primary cursor-pointer'
                   : 'bg-stone-300 text-stone-500 cursor-not-allowed opacity-60'
@@ -268,19 +268,21 @@ export const CenterTable: React.FC<CenterTableProps> = ({
                 <button
                   type="button"
                   onClick={handleOpenPeek}
-                  className="text-xs font-black text-amber-900 leading-tight flex items-center gap-0.5 cursor-pointer"
+                  className="text-xs font-black text-amber-900 leading-tight flex items-center gap-0.5 cursor-pointer min-h-[28px] py-1 px-1.5 -ml-1.5 rounded-md hover:bg-amber-100/70"
                 >
                   <span>Pile</span>
                   <ZoomIn className="w-3 h-3 text-amber-700" />
                 </button>
-                <span className="text-xs font-extrabold text-stone-600">{discardPile.length} cards</span>
+                <span className="text-xs font-extrabold text-stone-600">
+                  {discardPile.length === 1 ? '1 card' : `${discardPile.length} cards`}
+                </span>
               </div>
             </div>
             <button
               type="button"
               onClick={handleDrawDiscard}
               disabled={!drawDiscardAllowed || discardPile.length === 0}
-              className={`w-full h-7 px-1 rounded-lg text-xs font-black transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-1 shadow-sm ${
+              className={`w-full h-10 px-2 rounded-lg text-xs font-black transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-1 shadow-sm ${
                 drawDiscardAllowed && discardPile.length > 0
                   ? 'btn-game-amber cursor-pointer'
                   : 'bg-stone-300 text-stone-500 cursor-not-allowed opacity-60'

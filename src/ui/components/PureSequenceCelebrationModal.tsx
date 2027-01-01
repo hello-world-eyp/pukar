@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Download, RotateCcw, X, Sparkles, Volume2, VolumeX, Play, Pause } from 'lucide-react';
 import { isSoundEnabled } from '../sound';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 export interface PureSequenceCelebrationModalProps {
   team?: 'A' | 'B';
@@ -19,6 +20,7 @@ export const PureSequenceCelebrationModal: React.FC<PureSequenceCelebrationModal
   onClose,
   autoCloseOnEnd = false,
 }) => {
+  const dialogRef = useDialogFocus({ isOpen: true, onClose });
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(!isSoundEnabled());
@@ -104,6 +106,7 @@ export const PureSequenceCelebrationModal: React.FC<PureSequenceCelebrationModal
 
   return (
     <div
+      ref={dialogRef}
       data-testid="pure-sequence-celebration-modal"
       role="dialog"
       aria-label="500 Points Celebration"

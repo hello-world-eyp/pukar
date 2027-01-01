@@ -206,7 +206,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
           <div className="flex md:hidden w-full min-h-[36px] items-center justify-center gap-1.5 flex-nowrap">
             <div
               title="Your turn to draw! Click the Stock Deck or Discard Pile to draw a card."
-              className="h-9 flex-1 min-w-0 flex items-center justify-center gap-1 px-2 rounded-lg bg-amber-100 border border-amber-400 text-amber-950 text-xs font-black shadow-sm animate-pulse"
+              className="h-10 flex-1 min-w-0 flex items-center justify-center gap-1 px-2 rounded-lg bg-amber-100 border border-amber-400 text-amber-950 text-xs font-black shadow-sm animate-pulse"
             >
               <MousePointerClick className="w-3.5 h-3.5 text-amber-700 shrink-0" />
               <span className="truncate">Draw First</span>
@@ -217,7 +217,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
               data-testid="btn-play-meld"
               disabled={true}
               title="Please draw a card from the Stock deck or Discard pile first!"
-              className="h-9 flex-1 min-w-0 px-2 rounded-lg font-black text-xs flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60"
+              className="h-10 flex-1 min-w-0 px-2 rounded-lg font-black text-xs flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60"
             >
               <Sparkles className="w-3.5 h-3.5 text-stone-400 shrink-0" />
               <span className="truncate">
@@ -230,7 +230,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
               data-testid="btn-discard"
               disabled={true}
               title="Please draw a card first before discarding!"
-              className="h-9 flex-1 min-w-0 px-2 rounded-lg font-black text-xs flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60"
+              className="h-10 flex-1 min-w-0 px-2 rounded-lg font-black text-xs flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60"
             >
               <Trash2 className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">Discard</span>
@@ -252,7 +252,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
                   ? meldValidation.error
                   : undefined
               }
-              className={`h-9 md:h-10 flex-1 md:flex-initial px-2 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm md:shadow-md min-w-0 md:shrink-0 ${
+              className={`h-10 md:h-10 flex-1 md:flex-initial px-2 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm md:shadow-md min-w-0 md:shrink-0 ${
                 canPlayNewMeld
                   ? 'btn-game-primary cursor-pointer'
                   : 'bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60'
@@ -322,7 +322,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
               disabled={!canDiscard}
               onClick={handleDiscardClick}
               title={discardTooltip}
-              className={`h-9 md:h-10 flex-1 md:flex-initial px-2 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm md:shadow-md min-w-0 md:shrink-0 md:min-w-fit ${
+              className={`h-10 md:h-10 flex-1 md:flex-initial px-2 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm md:shadow-md min-w-0 md:shrink-0 md:min-w-fit ${
                 canDiscard
                   ? 'btn-game-danger cursor-pointer'
                   : 'bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60'
