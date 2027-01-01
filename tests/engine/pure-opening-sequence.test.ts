@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { Card, Suit, Rank } from '../../src/engine/types';
+import { Card, GameState, Suit, Rank } from '../../src/engine/types';
 import { validateNewMeld, isPureRun } from '../../src/engine/meld-validator';
 import { pukarReducer } from '../../src/engine/reducer';
 import { dealInitialState } from '../../src/engine/deck';
@@ -304,8 +304,12 @@ describe('Pure Opening Sequence Rule (Per Team)', () => {
       const meldId = openResult.state.melds.A[0].id;
       expect(openResult.state.melds.A[0].isPure).toBe(true);
 
-      // 2. Add wildcard 2♠ to that pure sequence, making it dirty (isPure = false)
-      const addWildResult = pukarReducer(openResult.state, {
+      // 2. On a SUBSEQUENT turn, add wildcard 2♠ to that pure sequence, making it dirty (isPure = false)
+      const nextTurnState: GameState = {
+        ...openResult.state,
+        turnCount: (openResult.state.turnCount ?? 1) + 1,
+      };
+      const addWildResult = pukarReducer(nextTurnState, {
         type: 'ADD_TO_MELD',
         meldId,
         cardIds: [wild2s.id],
@@ -383,6 +387,68 @@ describe('Pure Opening Sequence Rule (Per Team)', () => {
         'deck-1-SPADES-4',
         'deck-1-HEARTS-2',
       ]);
+    });
+
+    it('rejects adding a joker or wildcard to a team opening pure sequence on the same turn it was created, then allows it on the next turn (snap 96->97 regression)', () => {
+      const state = dealInitialState(4);
+      state.phase = 'MELD';
+      state.turnPhase = 'MELD';
+      state.currentPlayerIndex = 3; // Harsh (Team B)
+      state.players[3].team = 'B';
+      state.melds.B = [];
+
+      const s3 = makeCard('s3', 'SPADES', 3);
+      const s4 = makeCard('s4', 'SPADES', 4);
+      const s5 = makeCard('s5', 'SPADES', 5);
+      const s6 = makeCard('s6', 'SPADES', 6);
+      const jk = makeCard('jk', null, 0, true);
+      const extra = makeCard('d9', 'DIAMONDS', 9);
+      state.players[3].hand = [s3, s4, s5, s6, jk, extra];
+
+      // 1. Open Team B's very first pure sequence (3♠-4♠-5♠)
+      const openRes = pukarReducer(state, {
+        type: 'PLAY_NEW_MELD',
+        cardIds: ['s3', 's4', 's5'],
+      });
+      expect(openRes.error).toBeUndefined();
+      const meld = openRes.state.melds.B[0];
+      expect(meld.isPure).toBe(true);
+      expect(meld.isOpeningPureMeld).toBe(true);
+      expect(meld.openedOnTurn).toBe(state.turnCount ?? 1);
+
+      // 2. Same turn: adding a Natural Joker MUST be rejected
+      const sameTurnJokerRes = pukarReducer(openRes.state, {
+        type: 'ADD_TO_MELD',
+        meldId: meld.id,
+        cardIds: ['jk'],
+      });
+      expect(sameTurnJokerRes.error).toMatch(/opening pure sequence/i);
+      expect(sameTurnJokerRes.state.melds.B[0].isPure).toBe(true);
+      expect(sameTurnJokerRes.state.melds.B[0].cards).toHaveLength(3);
+
+      // 3. Same turn: adding a natural card (6♠) MUST still be allowed
+      const sameTurnNaturalRes = pukarReducer(openRes.state, {
+        type: 'ADD_TO_MELD',
+        meldId: meld.id,
+        cardIds: ['s6'],
+      });
+      expect(sameTurnNaturalRes.error).toBeUndefined();
+      expect(sameTurnNaturalRes.state.melds.B[0].isPure).toBe(true);
+      expect(sameTurnNaturalRes.state.melds.B[0].cards).toHaveLength(4);
+
+      // 4. Next turn (after turnCount increments): adding the Natural Joker IS allowed
+      const nextTurnState: GameState = {
+        ...sameTurnNaturalRes.state,
+        turnCount: (sameTurnNaturalRes.state.turnCount ?? 1) + 1,
+      };
+      const nextTurnJokerRes = pukarReducer(nextTurnState, {
+        type: 'ADD_TO_MELD',
+        meldId: meld.id,
+        cardIds: ['jk'],
+      });
+      expect(nextTurnJokerRes.error).toBeUndefined();
+      expect(nextTurnJokerRes.state.melds.B[0].isPure).toBe(false);
+      expect(nextTurnJokerRes.state.melds.B[0].cards).toHaveLength(5);
     });
   });
 });

@@ -375,6 +375,9 @@ function handlePlayNewMeld(
     slots: meldValidation.slots,
   });
 
+  const isOpeningPureMeld = state.melds[team].length === 0 && Boolean(meldValidation.isPure);
+  const openingTurnCount = state.turnCount ?? 1;
+
   const newMeld: Meld = {
     id: meldId,
     team,
@@ -386,6 +389,7 @@ function handlePlayNewMeld(
     isPure: meldValidation.isPure,
     isPure13: scoreInfo.isPure13,
     points: scoreInfo.points,
+    ...(isOpeningPureMeld ? { isOpeningPureMeld: true, openedOnTurn: openingTurnCount } : {}),
   };
 
   const updatedMelds = {
@@ -505,6 +509,25 @@ function handleAddToMeld(
     ? existingMeld.cards.filter((c) => c.id !== validation.pickedUpCard!.id)
     : existingMeld.cards;
 
+  const currentTurn = state.turnCount ?? 1;
+  const nextIsPure =
+    existingMeld.type === 'RUN'
+      ? isPureRun([...meldCardsWithoutPickedUp, ...cardsToAdd], validation.updatedSlots)
+      : false;
+
+  if (
+    existingMeld.isOpeningPureMeld &&
+    existingMeld.openedOnTurn !== undefined &&
+    existingMeld.openedOnTurn === currentTurn &&
+    !nextIsPure
+  ) {
+    return {
+      state,
+      error:
+        "Cannot add a joker or wildcard to your team's opening pure sequence on the same turn it was created",
+    };
+  }
+
   const updatedMeld: Meld = {
     ...existingMeld,
     cards: [...meldCardsWithoutPickedUp, ...cardsToAdd],
@@ -513,7 +536,7 @@ function handleAddToMeld(
   const scoreInfo = evaluateMeldScore(updatedMeld);
   updatedMeld.points = scoreInfo.points;
   updatedMeld.isClean = scoreInfo.description.includes('Clean');
-  updatedMeld.isPure = updatedMeld.type === 'RUN' ? isPureRun(updatedMeld.cards, updatedMeld.slots) : false;
+  updatedMeld.isPure = nextIsPure;
   updatedMeld.isPure13 = scoreInfo.isPure13;
 
   const updatedMelds = {
@@ -556,7 +579,6 @@ function handleAddToMeld(
     };
   }
 
-  const currentTurn = state.turnCount ?? 1;
   const currentIdx = state.currentPlayerIndex;
   let updatedAdditions = state.meldCardAdditions ? [...state.meldCardAdditions] : [];
   if (validation.pickedUpCard) {

@@ -623,8 +623,9 @@ describe('Suited Rank 2 + Joker Run Validation & Dynamics', () => {
       expect(s2Slot1?.representedRank).toBe(2);
       expect(s2Slot1?.isWildcard).toBe(false);
 
-      // 2. Add J to meld (no 10 yet) -> becomes 100 pts dirty run, 2♠ moves to 10
-      const r2 = pukarReducer(r1.state, {
+      // 2. On a subsequent turn, add J to meld (no 10 yet) -> becomes 100 pts dirty run, 2♠ moves to 10
+      const nextTurnState = { ...r1.state, turnCount: (r1.state.turnCount ?? 1) + 1 };
+      const r2 = pukarReducer(nextTurnState, {
         type: 'ADD_TO_MELD',
         meldId,
         cardIds: [sJ.id],

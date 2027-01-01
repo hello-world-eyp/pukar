@@ -58,6 +58,8 @@ export interface Meld {
   isPure?: boolean;
   isPure13?: boolean;
   points?: number;
+  isOpeningPureMeld?: boolean;
+  openedOnTurn?: number;
 }
 
 export type TurnPhase = 'DRAW' | 'MELD' | 'DISCARD';

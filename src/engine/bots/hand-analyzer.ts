@@ -78,7 +78,12 @@ export function findCandidateRunsInSuit(
   suitedCards: Card[],
   suit: Suit,
   wildcards: Card[],
-  options?: { isCloseToPukar?: boolean; isFinalTurn?: boolean }
+  options?: {
+    isCloseToPukar?: boolean;
+    isFinalTurn?: boolean;
+    partnerCardCount?: number;
+    partnerKnownCards?: Card[];
+  }
 ): CandidateMeld[] {
   const candidateMelds: CandidateMeld[] = [];
   const seenCardSets = new Set<string>();
@@ -159,8 +164,17 @@ export function findCandidateRunsInSuit(
         const naturalJokers = wildcards.filter((c) => isNaturalJoker(c));
         const crossSuit2s = wildcards.filter((c) => c.rank === 2 && c.suit !== suit);
 
+        const partnerHasSuitConnector =
+          options?.partnerCardCount !== undefined &&
+          options.partnerCardCount <= 8 &&
+          (options.partnerKnownCards || []).some(
+            (pc) => pc.suit === suit && !isWildcard(pc)
+          );
+
         const allowCrossSuit2 =
-          (Boolean(options?.isCloseToPukar) || Boolean(options?.isFinalTurn)) &&
+          (Boolean(options?.isCloseToPukar) ||
+            Boolean(options?.isFinalTurn) ||
+            partnerHasSuitConnector) &&
           suited2s.length === 0 &&
           naturalJokers.length === 0;
 
@@ -276,7 +290,13 @@ export function findCandidateSets(hand: Card[], wildcards: Card[]): CandidateMel
  */
 export function findPotentialNewMelds(
   hand: Card[],
-  options?: { requirePure?: boolean; isCloseToPukar?: boolean; isFinalTurn?: boolean }
+  options?: {
+    requirePure?: boolean;
+    isCloseToPukar?: boolean;
+    isFinalTurn?: boolean;
+    partnerCardCount?: number;
+    partnerKnownCards?: Card[];
+  }
 ): CandidateMeld[] {
   const isCloseToPukar = options?.isCloseToPukar ?? (hand.length <= 3);
   const isFinalTurn = options?.isFinalTurn ?? false;
@@ -286,7 +306,12 @@ export function findPotentialNewMelds(
   const suits: Suit[] = ['SPADES', 'HEARTS', 'DIAMONDS', 'CLUBS'];
   for (const suit of suits) {
     const suitedCards = hand.filter((c) => c.suit === suit);
-    const runs = findCandidateRunsInSuit(suitedCards, suit, wildcards, { isCloseToPukar, isFinalTurn });
+    const runs = findCandidateRunsInSuit(suitedCards, suit, wildcards, {
+      isCloseToPukar,
+      isFinalTurn,
+      partnerCardCount: options?.partnerCardCount,
+      partnerKnownCards: options?.partnerKnownCards,
+    });
     candidateMelds.push(...runs);
   }
 
@@ -333,6 +358,7 @@ export function shouldHoldNewRunToExtendExistingSequence(
     isCloseToPukar?: boolean;
     partnerCardCount?: number;
     partnerKnownCards?: Card[];
+    handSize?: number;
   }
 ): boolean {
   if (candidateMeld.type !== 'RUN' || !candidateMeld.suit) {
@@ -409,15 +435,32 @@ export function shouldHoldNewRunToExtendExistingSequence(
     }
   } else {
     // Overlapping ranks: duplicate cards in the same suit
-    // If the existing primary run is incomplete (< 7 cards), do NOT open a duplicate sequence!
-    // The priority is growing smaller sequences to larger ones (>= 7 cards for 100/200 pts).
-    // Opening duplicate sequences fragments suit cards and wastes wildcards.
-    // Only allow opening if very close to Pukar (options?.isCloseToPukar), guaranteed Pukar, or final turn.
+    // If the existing primary run is incomplete (< 7 cards), normally avoid opening a duplicate sequence.
+    // However, allow opening when:
+    // - bot is close to Pukar / guaranteed Pukar / final turn, OR
+    // - partner is known (from memory) to hold cards connecting to this duplicate run so they can reduce hand size, OR
+    // - bot's hand is bloated (>= 10 cards) so duplicate cards aren't hoarded indefinitely.
+    const partnerConnectsToCandidate = (options?.partnerKnownCards || []).some((c) => {
+      if (c.suit !== candidateMeld.suit) return false;
+      return (
+        c.rank === minCandidateRank - 1 ||
+        c.rank === maxCandidateRank + 1 ||
+        candidateRanks.includes(c.rank)
+      );
+    });
+    const partnerNeedsHelpShedding =
+      options?.partnerCardCount !== undefined &&
+      options.partnerCardCount <= 8 &&
+      partnerConnectsToCandidate;
+    const isHandBloated = options?.handSize !== undefined && options.handSize >= 10;
+
     if (
       !isLargestRunComplete &&
       !options?.isCloseToPukar &&
       !options?.canGuaranteePukar &&
-      !options?.isFinalTurn
+      !options?.isFinalTurn &&
+      !partnerNeedsHelpShedding &&
+      !isHandBloated
     ) {
       return true; // HOLD
     }
@@ -433,16 +476,21 @@ export function shouldHoldNewRunToExtendExistingSequence(
   // If gap is within connecting distance (gap <= 2, or gap <= 3 if existing run is substantial >= 6 cards):
   const maxAllowedGap = largestRun.cards.length >= 6 ? 3 : 2;
   if (gap <= maxAllowedGap) {
-    const isPartnerCloseToPukar =
-      options?.partnerCardCount !== undefined && options.partnerCardCount <= 3;
     const partnerHasConnectingCard = (options?.partnerKnownCards || []).some(
       (c) =>
         (c.suit === candidateMeld.suit && missingRanks.includes(c.rank)) ||
         isWildcard(c)
     );
+    const isPartnerCloseToPukar =
+      options?.partnerCardCount !== undefined &&
+      options.partnerCardCount <= (partnerHasConnectingCard ? 6 : 3);
+    const isHandBloatedPure =
+      options?.handSize !== undefined &&
+      options.handSize >= 11 &&
+      candidateMeld.isPure;
 
-    // Only open if partner has guaranteed connecting card AND is close to Pukar
-    if (isPartnerCloseToPukar && partnerHasConnectingCard) {
+    // Open if partner has connecting card and can benefit, or if holding a pure run with a bloated hand
+    if ((isPartnerCloseToPukar && partnerHasConnectingCard) || isHandBloatedPure) {
       return false; // Allowed to open
     }
 
@@ -468,9 +516,12 @@ export function findPotentialAdditionsToMelds(
   const additions: CandidateAddition[] = [];
 
   for (const meld of tableMelds) {
+    // A run is clean/pure for wildcard protection whenever it contains zero wildcard slots
+    // (NOTE: meld.isClean is only true at 7+ cards for Clean 7 scoring, so 3-6 card pure runs
+    // have isPure === true and isClean === false).
     const isCleanRun =
       meld.type === 'RUN' &&
-      meld.isClean !== false &&
+      meld.isPure !== false &&
       (!meld.slots || !meld.slots.some((s) => s.isWildcard));
 
     // 1. Check single card additions
@@ -995,6 +1046,7 @@ function internalFindBestMeldPlan(
             canGuaranteePukar: options?.canGuaranteePukar,
             partnerCardCount: options?.partnerCardCount,
             partnerKnownCards: options?.partnerKnownCards,
+            handSize: hand.length,
           })
         ) {
           continue;
@@ -1011,6 +1063,8 @@ function internalFindBestMeldPlan(
     requirePure,
     isCloseToPukar,
     isFinalTurn,
+    partnerCardCount: options?.partnerCardCount,
+    partnerKnownCards: options?.partnerKnownCards,
   });
   // Sort candidate melds: pure melds always take precedence over dirty melds, then by score descending
   potentialMelds.sort((a, b) => {
@@ -1029,6 +1083,8 @@ function internalFindBestMeldPlan(
       requirePure: false,
       isCloseToPukar,
       isFinalTurn,
+      partnerCardCount: options?.partnerCardCount,
+      partnerKnownCards: options?.partnerKnownCards,
     });
     dirtyMelds.sort((a, b) => b.score - a.score);
     stageCandidateMelds(dirtyMelds);
@@ -1849,6 +1905,7 @@ export interface DiscardPickupOptions {
   nextOpponentCardCount?: number;
   lastDiscarderTeam?: import('../types').Team;
   botTeam?: import('../types').Team;
+  myRecentDiscards?: Card[];
 }
 
 /**
@@ -2023,8 +2080,39 @@ export function hasConnectingCardsForJoker(cards: Card[]): boolean {
 }
 
 /**
+ * Determines whether a bot with 2 cards is mathematically lacking enough cards
+ * to lay down a new meld (3+ cards) AND keep 1 card to discard (needs 4+ cards after drawing).
+ *
+ * When a bot has 2 cards and neither can be added to an existing team meld on the table,
+ * drawing 1 card from the stock only yields 3 cards — so even if it draws the exact card
+ * it needs (e.g. a Joker or connector), it cannot lay down a sequence because 0 cards would
+ * remain to discard. In this state, it must pick up from a multi-card discard pile (>= 2 cards)
+ * at least once to have enough cards for a show.
+ */
+export function isLackingCardsForShow(
+  hand: Card[],
+  teamMelds: Meld[]
+): boolean {
+  if (hand.length !== 2) {
+    return false;
+  }
+
+  // If any card in hand can already be added to an existing team meld,
+  // the bot is not stuck — it can add that card and discard the other.
+  const canAddToTeamMeld = teamMelds.some((meld) =>
+    hand.some((card) => canAddCardsToMeld(meld, [card]).valid)
+  );
+  if (canAddToTeamMeld) {
+    return false;
+  }
+
+  return true;
+}
+
+/**
  * Evaluates whether a bot is very close to declaring Pukar or finishing the round:
  * - Hand length <= 2 (1 or 2 cards left in hand) unless holding stranded jokers
+ *   or lacking enough cards to form a show (2 cards with no playable team meld addition)
  * - Hand length < 7 with high connectivity (deadwood <= 2, or nearly all cards connect towards Pukar)
  */
 export function isBotCloseToPukar(
@@ -2047,8 +2135,12 @@ export function isBotCloseToPukar(
     return false;
   }
 
-  // 1 or 2 cards left is normally close to Pukar / endgame (as long as not stuck with unplayable jokers)
+  // 1 or 2 cards left is normally close to Pukar / endgame (as long as not stuck with unplayable jokers
+  // and not lacking enough cards to do a show)
   if (hand.length <= 2) {
+    if (isLackingCardsForShow(hand, teamMelds)) {
+      return false;
+    }
     return true;
   }
 
@@ -2379,12 +2471,11 @@ export function evaluateDiscardPilePickup(
   // -------------------------------------------------------------------------
   // JOKER HEIST / REPLACEMENT OPPORTUNITY:
   // If the top discard card (or any card in the pile) can replace a Normal Joker
-  // in ANY table meld (team melds or opponent melds), it retrieves a 100-pt Joker
-  // into the bot's hand! This is a massive swing (+100 heist points + wildcard in hand).
+  // in an OWN-TEAM table meld, it retrieves a 100-pt Joker into the bot's hand!
+  // (Adding to / replacing Jokers in opponent melds is disallowed by reducer.ts.)
   // Priority: unconditionally grab it unless bot has 1 card with 0 pukars.
   // -------------------------------------------------------------------------
-  const allTableMelds = options.allTableMelds || [...teamMelds, ...opponentMelds];
-  const canRetrieveJokerFromTable = allTableMelds.some((meld) => {
+  const canRetrieveJokerFromTable = teamMelds.some((meld) => {
     if (pileLength === 1) {
       const res = canAddCardsToMeld(meld, [topCard]);
       return res.valid && Boolean(res.pickedUpCard);
@@ -2441,6 +2532,17 @@ export function evaluateDiscardPilePickup(
     opponentMelds,
     options.opponentWants
   );
+
+  // -------------------------------------------------------------------------
+  // LACKING CARDS FOR A SHOW GUARD (All Bots):
+  // If the bot has 2 cards and cannot add either card to an existing team meld,
+  // drawing 1 card from the stock only yields 3 cards — not enough to lay down
+  // a 3-card meld AND keep 1 card to discard (requires 4+ cards total).
+  // Pick up from a multi-card discard pile (>= 2 cards) so the bot isn't stuck.
+  // -------------------------------------------------------------------------
+  if (isLackingCardsForShow(hand, teamMelds) && pileLength >= 2) {
+    return true;
+  }
 
   // Check if bot is close to Pukar
   const closeToPukar = isBotCloseToPukar(hand, teamMelds, requirePure);
@@ -2546,6 +2648,28 @@ export function evaluateDiscardPilePickup(
   // That is a wasted oportunity and no bot should be doing that."
   // -------------------------------------------------------------------------
   if (pileLength === 1) {
+    // Smart Chacha re-pick guard: do not immediately re-pick a single card she just discarded
+    // unless it forms an immediate meld, direct table add, milestone, or Joker heist (checked above).
+    if (
+      options.personality === 'SMART_CHACHA' &&
+      options.myRecentDiscards &&
+      options.myRecentDiscards.length > 0
+    ) {
+      const matchesOwnRecentDiscard = options.myRecentDiscards.some(
+        (d) => d.id === topCard.id || (d.suit === topCard.suit && d.rank === topCard.rank)
+      );
+      if (matchesOwnRecentDiscard) {
+        const isDirectAdd = teamMelds.some((m) => canAddCardsToMeld(m, [topCard]).valid);
+        const testMelds = findPotentialNewMelds([...hand, topCard], { requirePure });
+        const formsImmediateMeld = testMelds.some((m) =>
+          m.cards.some((c) => c.id === topCard.id)
+        );
+        if (!isDirectAdd && !formsImmediateMeld && !isMilestoneCard) {
+          return false;
+        }
+      }
+    }
+
     const helps = doesCardHelpBot(
       topCard,
       hand,
@@ -2660,6 +2784,9 @@ export function evaluateDiscardPilePickup(
       if (hand.length <= 14) return true;
     } else if (options.personality === 'THE_JADUGAR') {
       // The Jadugar requires an immediate meld or direct table add to hoard 3+ cards
+    } else if (options.personality === 'SMART_CHACHA' && hand.length >= 12) {
+      // Smart Chacha bloat ceiling: avoid scooping 3+ cards for loose connectors when hand is already 12+.
+      // (She still falls through to check immediate melds/additions below.)
     } else {
       // Must have at least 1 connecting card or sequence value in the pile to take 3+ cards
       const hasConnectionInPile = discardPile.some((c) =>
@@ -2742,8 +2869,8 @@ export function evaluateDiscardPilePickup(
     }
   }
 
-  // Smart Chacha opponent denial for >= 4 cards
-  if (options.personality === 'SMART_CHACHA' && options.opponentWants && hand.length > 4) {
+  // Smart Chacha opponent denial for >= 4 cards (avoid bloating past 12 cards without an immediate meld)
+  if (options.personality === 'SMART_CHACHA' && options.opponentWants && hand.length > 4 && hand.length < 12) {
     if (pileLength >= 4) {
       const oppWantsCard = discardPile.some((c) => {
         const k = c.suit ? `${c.suit}_${c.rank}` : 'WILD';

@@ -399,6 +399,7 @@ describe('Bot Personality Strategies', () => {
       state.players[1].hand = [
         makeCard('h1', 'SPADES', 4),
         makeCard('h2', 'HEARTS', 9),
+        makeCard('h3', 'SPADES', 14),
       ];
       state.discardPile = [
         makeCard('dp1', 'CLUBS', 3),
@@ -925,10 +926,11 @@ describe('Bot Personality Strategies', () => {
 
     it('The Long-Term Guy and Smart Chacha both leave unhelpful opponent junk in discard (zero sequence value)', () => {
       const state = createTestState();
-      // Player has hand [4♠, 9♥]
+      // Player has hand [4♠, 9♥, A♠] (3 cards so bot is not mathematically stuck for a show)
       state.players[1].hand = [
         makeCard('h1', 'SPADES', 4),
         makeCard('h2', 'HEARTS', 9),
+        makeCard('h3', 'SPADES', 14),
       ];
       // Discard pile is 3 unhelpful opponent cards: 3♣, 7♦, 11♣
       state.discardPile = [
@@ -1362,6 +1364,7 @@ describe('Bot Personality Strategies', () => {
       state.players[1].hand = [
         makeCard('h1', 'SPADES', 4),
         makeCard('h2', 'HEARTS', 9),
+        makeCard('h3', 'SPADES', 14),
       ];
       state.discardPile = [
         makeCard('dp1', 'CLUBS', 3),
