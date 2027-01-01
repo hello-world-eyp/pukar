@@ -16,6 +16,8 @@ import {
   evaluateDeadwoodAndDiscard,
   evaluateDiscardPilePickup,
   shouldHoldNewRunToExtendExistingSequence,
+  collectTableCardIds,
+  filterActivePartnerKnownCards,
   CandidateMeld,
   countTwosInMeld,
 } from '../hand-analyzer';
@@ -92,10 +94,14 @@ export function decideTheLongTermGuyTurn(
   const partnerCardCount = partner
     ? ((partner as any).cardCount ?? partner.hand?.length ?? 0)
     : undefined;
+  const tableCardIds = collectTableCardIds(state.melds);
   const partnerPickups = partnerIndex >= 0 && memory ? (memory.bottomPickupsByPlayer[partnerIndex] || []) : [];
   const partnerDiscards = partnerIndex >= 0 && memory ? (memory.discardsByPlayer[partnerIndex] || []) : [];
-  const partnerDiscardIds = new Set(partnerDiscards.map((c) => c.id));
-  const partnerKnownCards = partnerPickups.filter((c) => !partnerDiscardIds.has(c.id));
+  const partnerKnownCards = filterActivePartnerKnownCards(
+    partnerPickups,
+    partnerDiscards,
+    tableCardIds
+  );
 
   let meldActions: GameAction[] = [];
   let usedCardIds = new Set<string>();
@@ -169,9 +175,12 @@ export function decideTheLongTermGuyTurn(
             if (validation.valid && validation.updatedSlots) {
               // Safety guard: ensure no sequence's points are reduced unless canGuaranteePukar is true
               const scoreBefore = evaluateMeldScore(targetMeld).points;
+              const meldCardsWithoutPickedUp = validation.pickedUpCard
+                ? targetMeld.cards.filter((c) => c.id !== validation.pickedUpCard!.id)
+                : targetMeld.cards;
               const nextVirtualMeld: Meld = {
                 ...targetMeld,
-                cards: [...targetMeld.cards, ...addition.cards],
+                cards: [...meldCardsWithoutPickedUp, ...addition.cards],
                 slots: validation.updatedSlots,
               };
               const scoreAfter = evaluateMeldScore(nextVirtualMeld).points;

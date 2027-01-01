@@ -47,6 +47,39 @@ export interface HandEvaluation {
 }
 
 /**
+ * Collects all card IDs currently present on the table across all team melds
+ * (checking both meld.cards and meld.slots for consistency).
+ */
+export function collectTableCardIds(
+  melds: Record<string, Meld[]> | undefined
+): Set<string> {
+  const tableCardIds = new Set<string>();
+  if (!melds) return tableCardIds;
+  for (const meldList of Object.values(melds)) {
+    for (const m of meldList || []) {
+      m.cards?.forEach((c) => c && tableCardIds.add(c.id));
+      m.slots?.forEach((s) => s.card && tableCardIds.add(s.card.id));
+    }
+  }
+  return tableCardIds;
+}
+
+/**
+ * Filters a partner's logged bottom pickups down to cards still plausibly in hand
+ * (excludes cards the partner discarded or that are already melded on the table).
+ */
+export function filterActivePartnerKnownCards(
+  partnerPickups: Card[],
+  partnerDiscards: Card[],
+  tableCardIds: Set<string>
+): Card[] {
+  const partnerDiscardIds = new Set(partnerDiscards.map((c) => c.id));
+  return partnerPickups.filter(
+    (c) => !partnerDiscardIds.has(c.id) && !tableCardIds.has(c.id)
+  );
+}
+
+/**
  * Counts the number of rank 2 cards present in a meld (checking unique card IDs across cards and slots).
  */
 export function countTwosInMeld(meld: Meld): number {
@@ -1398,22 +1431,44 @@ export function evaluateDeadwoodAndDiscard(
     let completesOpponentPure13 = false;
     let completesOpponentClean7 = false;
     let completesOpponent7 = false;
+    let feedsOpponentJokerHeist = false;
+    let restoresOpponentPureLen5Plus = false;
 
     if (options?.opponentMelds) {
       for (const oppMeld of options.opponentMelds) {
-        const validation = canAddCardsToMeld(oppMeld, [card]);
+        const oppMeldCards =
+          oppMeld.cards && oppMeld.cards.length > 0
+            ? oppMeld.cards
+            : oppMeld.slots?.map((s) => s.card) || [];
+        const normalizedOppMeld =
+          oppMeld.cards && oppMeld.cards.length > 0
+            ? oppMeld
+            : { ...oppMeld, cards: oppMeldCards };
+        const validation = canAddCardsToMeld(normalizedOppMeld, [card]);
         if (validation.valid && validation.updatedSlots) {
           feedsOpponentMeld = true;
-          const currentScore = evaluateMeldScore(oppMeld);
-          const oppMeldCards = oppMeld.cards || oppMeld.slots?.map((s) => s.card) || [];
+          const currentScore = evaluateMeldScore(normalizedOppMeld);
           const meldCardsWithoutPickedUp = validation.pickedUpCard
             ? oppMeldCards.filter((c) => c.id !== validation.pickedUpCard!.id)
             : oppMeldCards;
+          const nextOppCards = [...meldCardsWithoutPickedUp, card];
           const nextScore = evaluateMeldScore({
             ...oppMeld,
-            cards: [...meldCardsWithoutPickedUp, card],
+            cards: nextOppCards,
             slots: validation.updatedSlots,
           });
+
+          if (validation.pickedUpCard && isNaturalJoker(validation.pickedUpCard)) {
+            feedsOpponentJokerHeist = true;
+            if (
+              oppMeld.type === 'RUN' &&
+              !isPureRun(oppMeldCards, oppMeld.slots) &&
+              isPureRun(nextOppCards, validation.updatedSlots) &&
+              validation.updatedSlots.length >= 5
+            ) {
+              restoresOpponentPureLen5Plus = true;
+            }
+          }
 
           if (
             (nextScore.points === 500 && currentScore.points < 500) ||
@@ -1427,8 +1482,10 @@ export function evaluateDeadwoodAndDiscard(
             completesOpponent7 = true;
           }
         }
+        const replacedJokerInPlace = validation.valid && Boolean(validation.pickedUpCard);
+        const oppSlots = oppMeld.slots || [];
         if (oppMeld.type === 'RUN' && card.suit && oppMeld.suit === card.suit) {
-          const ranks = oppMeld.slots.map((s) => s.representedRank).sort((a, b) => a - b);
+          const ranks = oppSlots.map((s) => s.representedRank).sort((a, b) => a - b);
           if (ranks.length > 0) {
             const minR = ranks[0];
             const maxR = ranks[ranks.length - 1];
@@ -1438,14 +1495,16 @@ export function evaluateDeadwoodAndDiscard(
               (card.rank === 14 && minR === 2)
             ) {
               feedsOpponentMeld = true;
-              if (ranks.length === 12 && (oppMeld.isClean || !oppMeld.slots.some((s) => s.isWildcard))) {
-                completesOpponentPure13 = true;
-                break;
-              } else if (ranks.length === 6) {
-                if (oppMeld.isClean || !oppMeld.slots.some((s) => s.isWildcard)) {
-                  completesOpponentClean7 = true;
-                } else {
-                  completesOpponent7 = true;
+              if (!replacedJokerInPlace) {
+                if (ranks.length === 12 && (oppMeld.isClean || !oppSlots.some((s) => s.isWildcard))) {
+                  completesOpponentPure13 = true;
+                  break;
+                } else if (ranks.length === 6) {
+                  if (oppMeld.isClean || !oppSlots.some((s) => s.isWildcard)) {
+                    completesOpponentClean7 = true;
+                  } else {
+                    completesOpponent7 = true;
+                  }
                 }
               }
             }
@@ -1453,12 +1512,12 @@ export function evaluateDeadwoodAndDiscard(
         } else if (oppMeld.type === 'SET') {
           const setRank =
             oppMeld.rank ??
-            oppMeld.slots.find((s) => !s.isWildcard)?.representedRank ??
+            oppSlots.find((s) => !s.isWildcard)?.representedRank ??
             oppMeld.cards?.find((c) => !isWildcard(c))?.rank;
           if (setRank !== undefined && card.rank === setRank) {
             feedsOpponentMeld = true;
-            if (oppMeld.slots.length === 6) {
-              const hasWildcard = oppMeld.slots.some((s) => s.isWildcard) || isWildcard(card);
+            if (!replacedJokerInPlace && oppSlots.length === 6) {
+              const hasWildcard = oppSlots.some((s) => s.isWildcard) || isWildcard(card);
               if (hasWildcard) {
                 completesOpponent7 = true;
               } else {
@@ -1470,14 +1529,38 @@ export function evaluateDeadwoodAndDiscard(
       }
     }
 
+    const hasCriticalDenialReason =
+      completesOpponentPure13 ||
+      completesOpponentClean7 ||
+      feedsOpponentJokerHeist ||
+      completesOpponent7;
+
     if (completesOpponentPure13) {
       score += 50000;
       reason = 'Critical milestone denial: completes opponent 500-point Pure 13';
     } else if (completesOpponentClean7) {
-      score += (options?.personality === 'CHEETAH' && isCloseToPukar) ? 60 : 2500;
-      reason = (options?.personality === 'CHEETAH' && isCloseToPukar)
-        ? 'Cheetah aggressive rush: completes opponent 200-point Clean 7'
-        : 'Milestone denial: completes opponent 200-point Clean 7';
+      if (options?.personality === 'CHEETAH' && isCloseToPukar) {
+        score += feedsOpponentJokerHeist && restoresOpponentPureLen5Plus ? 80 : 60;
+        reason = feedsOpponentJokerHeist
+          ? 'Cheetah aggressive rush: completes opponent Clean 7 and feeds Natural Joker heist'
+          : 'Cheetah aggressive rush: completes opponent 200-point Clean 7';
+      } else {
+        score += 2500 + (feedsOpponentJokerHeist ? (restoresOpponentPureLen5Plus ? 300 : 150) : 0);
+        reason = feedsOpponentJokerHeist
+          ? 'Milestone denial: completes opponent 200-point Clean 7 and feeds Natural Joker heist'
+          : 'Milestone denial: completes opponent 200-point Clean 7';
+      }
+    } else if (feedsOpponentJokerHeist) {
+      if (options?.personality === 'CHEETAH' && isCloseToPukar) {
+        score += restoresOpponentPureLen5Plus ? 80 : 60;
+        reason = 'Cheetah aggressive rush: feeds opponent Natural Joker heist';
+      } else if (restoresOpponentPureLen5Plus) {
+        score += 1800 + (completesOpponent7 ? 200 : 0);
+        reason = 'Critical denial: feeds opponent Natural Joker heist and restores pure run';
+      } else {
+        score += completesOpponent7 ? 1350 : 1000;
+        reason = 'Critical denial: feeds opponent Natural Joker heist';
+      }
     } else if (completesOpponent7) {
       score += (options?.personality === 'CHEETAH' && isCloseToPukar) ? 30 : 1200;
       reason = (options?.personality === 'CHEETAH' && isCloseToPukar)
@@ -1531,7 +1614,9 @@ export function evaluateDeadwoodAndDiscard(
     );
     if (hasAdjacentNeighbor) {
       score += 70;
-      reason = 'Connected to same-suit adjacent card';
+      if (!hasCriticalDenialReason) {
+        reason = 'Connected to same-suit adjacent card';
+      }
     }
 
     // b. Inside-run gap neighbor (difference 2 in same suit, or Ace with 3)
@@ -1545,19 +1630,38 @@ export function evaluateDeadwoodAndDiscard(
     );
     if (hasGapNeighbor) {
       score += 45;
-      reason = hasAdjacentNeighbor ? reason : 'Connected to same-suit gap card';
+      if (!hasCriticalDenialReason) {
+        reason = hasAdjacentNeighbor ? reason : 'Connected to same-suit gap card';
+      }
     }
 
-    // c. Pair or Triplet in hand (same rank)
-    const sameRankCount = hand.filter(
-      (other) => other.id !== card.id && other.rank === card.rank && !isWildcard(other)
-    ).length;
+    // c. Pair or Triplet in hand (same rank, DISTINCT non-wildcard suits — exact duplicates cannot form a set)
+    const distinctOtherSuitsOfSameRank =
+      isWildcard(card) || card.suit === null
+        ? new Set<Suit>()
+        : new Set(
+            hand
+              .filter(
+                (other) =>
+                  other.id !== card.id &&
+                  other.rank === card.rank &&
+                  !isWildcard(other) &&
+                  other.suit !== null &&
+                  other.suit !== card.suit
+              )
+              .map((other) => other.suit as Suit)
+          );
+    const sameRankCount = distinctOtherSuitsOfSameRank.size;
     if (sameRankCount >= 2) {
       score += 85;
-      reason = 'Part of triplet/set in hand';
+      if (!hasCriticalDenialReason) {
+        reason = 'Part of triplet/set in hand';
+      }
     } else if (sameRankCount === 1) {
       score += 55;
-      reason = hasAdjacentNeighbor ? reason : 'Part of pair in hand';
+      if (!hasCriticalDenialReason) {
+        reason = hasAdjacentNeighbor ? reason : 'Part of pair in hand';
+      }
     }
 
     // d. Rank 4 low-sequence bridge protection:
@@ -1571,7 +1675,9 @@ export function evaluateDeadwoodAndDiscard(
       );
       if (connectsLowRun) {
         score += 50;
-        reason = 'Rank 4 bridge for low sequence';
+        if (!hasCriticalDenialReason) {
+          reason = 'Rank 4 bridge for low sequence';
+        }
       }
     }
 

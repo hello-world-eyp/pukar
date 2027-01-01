@@ -15,6 +15,8 @@ import {
   findBestMeldPlan,
   evaluateDeadwoodAndDiscard,
   evaluateDiscardPilePickup,
+  collectTableCardIds,
+  filterActivePartnerKnownCards,
 } from '../hand-analyzer';
 
 export function decideFastChachiTurn(
@@ -82,10 +84,14 @@ export function decideFastChachiTurn(
   const partnerCardCount = partner
     ? ((partner as any).cardCount ?? partner.hand?.length ?? 0)
     : undefined;
+  const tableCardIds = collectTableCardIds(state.melds);
   const partnerPickups = partnerIndex >= 0 && memory ? (memory.bottomPickupsByPlayer[partnerIndex] || []) : [];
   const partnerDiscards = partnerIndex >= 0 && memory ? (memory.discardsByPlayer[partnerIndex] || []) : [];
-  const partnerDiscardIds = new Set(partnerDiscards.map((c) => c.id));
-  const partnerKnownCards = partnerPickups.filter((c) => !partnerDiscardIds.has(c.id));
+  const partnerKnownCards = filterActivePartnerKnownCards(
+    partnerPickups,
+    partnerDiscards,
+    tableCardIds
+  );
 
   const isCloseToPukar = hand.length <= 3;
   const isFinalTurn =
