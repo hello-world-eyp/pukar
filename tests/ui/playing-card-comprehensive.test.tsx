@@ -5,6 +5,9 @@ import {
   getRankLabel,
   getSuitSymbol,
   isRedSuit,
+  getAllCanonicalCardKeys,
+  preloadCardImages,
+  CARD_BACK_KEY,
 } from '../../src/ui/components/PlayingCard';
 import { Card, Suit, Rank } from '../../src/engine/types';
 
@@ -213,8 +216,32 @@ describe('Comprehensive PlayingCard Component (src/ui/components/PlayingCard.tsx
       const html = renderToString(<PlayingCard card={jokerCard} />);
 
       expect(html).toContain('src="/cards/joker.png"');
+      expect(html).toContain('srcSet="/cards/joker.webp"');
       expect(html).toContain('Joker');
       expect(html).toContain('★');
+    });
+
+    it('renders WebP <source> with PNG fallback for face cards and card backs', () => {
+      const kingCard = makeCard('CLUBS', 13);
+      const faceHtml = renderToString(<PlayingCard card={kingCard} />);
+      expect(faceHtml).toContain('type="image/webp"');
+      expect(faceHtml).toContain('srcSet="/cards/Clubs/K.webp"');
+      expect(faceHtml).toContain('src="/cards/Clubs/K.png"');
+      expect(faceHtml).not.toContain('transition-opacity duration-200');
+
+      const backHtml = renderToString(<PlayingCard card={kingCard} faceDown />);
+      expect(backHtml).toContain('srcSet="/cards/card_back.webp"');
+      expect(backHtml).toContain('src="/cards/card_back.png"');
+    });
+
+    it('exports all 54 canonical card image keys and handles SSR preload safely', () => {
+      const keys = getAllCanonicalCardKeys();
+      expect(keys).toHaveLength(54);
+      expect(keys).toContain(CARD_BACK_KEY);
+      expect(keys).toContain('joker');
+      expect(keys).toContain('Spades/Q');
+      expect(keys).toContain('Diamonds/K');
+      expect(() => preloadCardImages()).not.toThrow();
     });
   });
 });

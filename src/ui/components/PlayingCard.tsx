@@ -46,6 +46,64 @@ export function isRedSuit(suit: Suit | null | undefined): boolean {
   return suit === 'HEARTS' || suit === 'DIAMONDS';
 }
 
+export const CARD_BACK_KEY = 'card_back';
+
+const CANONICAL_SUITS = ['Spades', 'Hearts', 'Diamonds', 'Clubs'] as const;
+const CANONICAL_RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'] as const;
+
+const loadedCardKeys = new Set<string>();
+const failedWebpKeys = new Set<string>();
+let preloadStarted = false;
+
+export function getAllCanonicalCardKeys(): string[] {
+  const keys: string[] = [CARD_BACK_KEY, 'joker'];
+  for (const suit of CANONICAL_SUITS) {
+    for (const rank of CANONICAL_RANKS) {
+      keys.push(`${suit}/${rank}`);
+    }
+  }
+  return keys;
+}
+
+export function isCardImageLoaded(key: string): boolean {
+  return loadedCardKeys.has(key);
+}
+
+/**
+ * Eagerly preloads and decodes all canonical playing card assets into the browser
+ * cache and records them in `loadedCardKeys` so `<PlayingCard>` renders artwork on
+ * its very first paint without flashing the HTML/CSS fallback.
+ */
+export function preloadCardImages(): void {
+  if (preloadStarted) return;
+  if (typeof window === 'undefined' || typeof Image === 'undefined') return;
+  preloadStarted = true;
+
+  const preloadKey = (key: string, useWebp: boolean) => {
+    if (loadedCardKeys.has(key)) return;
+    const ext = useWebp ? 'webp' : 'png';
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      loadedCardKeys.add(key);
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+    };
+    img.onerror = () => {
+      if (useWebp) {
+        failedWebpKeys.add(key);
+        preloadKey(key, false);
+      }
+    };
+    img.src = `/cards/${key}.${ext}`;
+  };
+
+  for (const key of getAllCanonicalCardKeys()) {
+    preloadKey(key, true);
+  }
+}
+
 export const PlayingCard: React.FC<PlayingCardProps> = ({
   card,
   size = 'md',
@@ -85,14 +143,28 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
   const suitSymbol = getSuitSymbol(card.suit);
   const isRed = isRedSuit(card.suit);
 
-  const [imgLoaded, setImgLoaded] = React.useState(false);
-  const [imgError, setImgError] = React.useState(false);
-  const [srcIndex, setSrcIndex] = React.useState(0);
-
   const suitCapitalized = card.suit
     ? card.suit.charAt(0).toUpperCase() + card.suit.slice(1).toLowerCase()
     : '';
   const suitLower = card.suit ? card.suit.toLowerCase() : '';
+
+  const canonicalKey = faceDown
+    ? CARD_BACK_KEY
+    : isJoker
+    ? 'joker'
+    : card.suit
+    ? `${suitCapitalized}/${rankStr}`
+    : null;
+
+  const [imgLoaded, setImgLoaded] = React.useState<boolean>(() =>
+    canonicalKey ? loadedCardKeys.has(canonicalKey) : false
+  );
+  const [imgError, setImgError] = React.useState(false);
+  const [srcIndex, setSrcIndex] = React.useState(0);
+  const [disableWebp, setDisableWebp] = React.useState<boolean>(() =>
+    canonicalKey ? failedWebpKeys.has(canonicalKey) : false
+  );
+  const prevCanonicalKeyRef = React.useRef<string | null>(canonicalKey);
 
   const candidateSources = React.useMemo(() => {
     if (isJoker) {
@@ -118,15 +190,27 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
   }, [isJoker, card.suit, suitCapitalized, suitLower, rankStr]);
 
   React.useEffect(() => {
+    if (prevCanonicalKeyRef.current === canonicalKey) return;
+    prevCanonicalKeyRef.current = canonicalKey;
     setSrcIndex(0);
-    setImgLoaded(false);
+    setImgLoaded(canonicalKey ? loadedCardKeys.has(canonicalKey) : false);
     setImgError(false);
-  }, [card.id, card.suit, card.rank]);
+    setDisableWebp(canonicalKey ? failedWebpKeys.has(canonicalKey) : false);
+  }, [canonicalKey]);
 
   const currentSrc = candidateSources[srcIndex] ?? null;
+  const webpSrc =
+    canonicalKey && srcIndex === 0 && !disableWebp
+      ? `/cards/${canonicalKey}.webp`
+      : null;
 
   const handleImageError = () => {
     try {
+      if (srcIndex === 0 && !disableWebp && canonicalKey) {
+        failedWebpKeys.add(canonicalKey);
+        setDisableWebp(true);
+        return;
+      }
       if (srcIndex + 1 < candidateSources.length) {
         setSrcIndex((prev) => prev + 1);
       } else {
@@ -139,6 +223,9 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
 
   const handleImageLoad = () => {
     try {
+      if (canonicalKey) {
+        loadedCardKeys.add(canonicalKey);
+      }
       setImgLoaded(true);
     } catch {
       // ignore
@@ -146,8 +233,13 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
   };
 
   const handleImageRef = (imgElement: HTMLImageElement | null) => {
-    if (imgElement && imgElement.complete && imgElement.naturalWidth > 0 && !imgLoaded) {
-      setImgLoaded(true);
+    if (imgElement && imgElement.complete && imgElement.naturalWidth > 0) {
+      if (canonicalKey) {
+        loadedCardKeys.add(canonicalKey);
+      }
+      if (!imgLoaded) {
+        setImgLoaded(true);
+      }
     }
   };
 
@@ -225,6 +317,21 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
     : `${rankStr} of ${card.suit ?? 'Unknown'}${actingAsWild ? ' (Wild)' : ''}${isCardNew ? ' (New)' : ''}`;
 
   if (faceDown) {
+    const isBackImageActive = imgLoaded && !imgError;
+
+    const handleBackError = () => {
+      try {
+        if (!disableWebp) {
+          failedWebpKeys.add(CARD_BACK_KEY);
+          setDisableWebp(true);
+        } else {
+          setImgError(true);
+        }
+      } catch {
+        setImgError(true);
+      }
+    };
+
     return (
       <div
         role={isClickable ? 'button' : undefined}
@@ -238,16 +345,33 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
           isClickable ? 'cursor-pointer hover:-translate-y-1.5 hover:shadow-xl' : ''
         } ${isSelected ? 'ring-4 ring-amber-400 border-2 border-yellow-400 -translate-y-2.5 card-selected-glow' : ''} ${className}`}
       >
-        <img
-          src="/cards/card_back.png"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover rounded-[inherit] pointer-events-none select-none z-10"
-          onError={(e) => {
-            (e.currentTarget as HTMLElement).style.display = 'none';
-          }}
-        />
-        <div className="w-full h-full rounded-[inherit] bg-gradient-to-br from-blue-900 via-indigo-950 to-blue-950 p-1 border-2 border-amber-500/40 flex items-center justify-center overflow-hidden shadow-inner">
+        {!imgError && (
+          <picture
+            key={disableWebp ? 'card-back-png' : 'card-back-webp'}
+            className="absolute inset-0 w-full h-full rounded-[inherit] pointer-events-none select-none z-10"
+          >
+            {!disableWebp && (
+              <source srcSet="/cards/card_back.webp" type="image/webp" />
+            )}
+            <img
+              ref={handleImageRef}
+              src="/cards/card_back.png"
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              onLoad={handleImageLoad}
+              onError={handleBackError}
+              className={`w-full h-full object-cover rounded-[inherit] pointer-events-none select-none ${
+                imgLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          </picture>
+        )}
+        <div
+          className={`w-full h-full rounded-[inherit] bg-gradient-to-br from-blue-900 via-indigo-950 to-blue-950 p-1 border-2 border-amber-500/40 flex items-center justify-center overflow-hidden shadow-inner ${
+            isBackImageActive ? 'opacity-0' : ''
+          }`}
+        >
           <div className="w-full h-full rounded-[inherit] border border-blue-400/40 border-dashed flex items-center justify-center bg-blue-900/40">
             <span className="text-amber-200/90 font-serif text-sm font-black tracking-widest select-none drop-shadow">
               PUKAR
@@ -289,18 +413,24 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
     >
       {/* Card Illustration Asset */}
       {currentSrc && !imgError && (
-        <img
-          key={currentSrc}
-          ref={handleImageRef}
-          src={currentSrc}
-          alt=""
-          aria-hidden="true"
-          onLoad={handleImageLoad}
-          onError={handleImageError}
-          className={`absolute inset-0 w-full h-full object-cover rounded-[inherit] pointer-events-none select-none z-0 transition-opacity duration-200 ${
-            imgLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
+        <picture
+          key={webpSrc ?? currentSrc}
+          className="absolute inset-0 w-full h-full rounded-[inherit] pointer-events-none select-none z-0"
+        >
+          {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
+          <img
+            ref={handleImageRef}
+            src={currentSrc}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            onLoad={handleImageLoad}
+            onError={handleImageError}
+            className={`w-full h-full object-cover rounded-[inherit] pointer-events-none select-none ${
+              imgLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        </picture>
       )}
 
       {/* Wildcard Badge */}
@@ -322,59 +452,60 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
         </span>
       )}
 
-      {/* Top-Left Corner Index */}
+      {/* Fallback Card Face (clipped strictly inside the card frame so corners can never overflow) */}
       <div
-        className={`relative z-10 self-start flex flex-col items-center leading-none pl-0.5 pt-0.5 ${colorClass} ${
-          isImageActive ? 'opacity-0 pointer-events-none select-none' : ''
+        className={`absolute inset-0 rounded-[inherit] overflow-hidden pointer-events-none select-none z-10 flex flex-col justify-between ${sizeStyles.paddings} ${
+          isImageActive ? 'opacity-0' : ''
         }`}
       >
-        <span className={sizeStyles.cornerRank}>{rankStr}</span>
-        <span className={sizeStyles.cornerSuit}>{suitSymbol}</span>
-      </div>
+        {/* Top-Left Corner Index */}
+        <div
+          className={`relative z-10 self-start flex flex-col items-center leading-none pl-0.5 pt-0.5 ${colorClass}`}
+        >
+          <span className={sizeStyles.cornerRank}>{rankStr}</span>
+          <span className={sizeStyles.cornerSuit}>{suitSymbol}</span>
+        </div>
 
-      {/* Center Symbol */}
-      <div
-        className={`self-center leading-none ${colorClass} ${
-          isImageActive ? 'opacity-0 pointer-events-none select-none' : ''
-        }`}
-      >
-        {isJoker ? (
-          <div className="flex flex-col items-center justify-center">
-            <span className={sizeStyles.centerSuit}>★</span>
-            {size !== 'sm' && (
-              <span className="text-[11px] sm:text-xs tracking-wider font-black uppercase text-amber-700">
-                Joker
-              </span>
-            )}
-          </div>
-        ) : card.rank === 13 ? (
-          <div className="flex flex-col items-center justify-center">
-            <span className="text-xl sm:text-2xl leading-none opacity-90 select-none">♔</span>
-            <span className={`${sizeStyles.centerSuit} -mt-1 sm:-mt-1.5`}>{suitSymbol}</span>
-          </div>
-        ) : card.rank === 12 ? (
-          <div className="flex flex-col items-center justify-center">
-            <span className="text-xl sm:text-2xl leading-none opacity-90 select-none">♕</span>
-            <span className={`${sizeStyles.centerSuit} -mt-1 sm:-mt-1.5`}>{suitSymbol}</span>
-          </div>
-        ) : card.rank === 11 ? (
-          <div className="flex flex-col items-center justify-center">
-            <span className="text-xl sm:text-2xl leading-none opacity-90 select-none">⚔</span>
-            <span className={`${sizeStyles.centerSuit} -mt-1 sm:-mt-1.5`}>{suitSymbol}</span>
-          </div>
-        ) : (
-          <span className={sizeStyles.centerSuit}>{suitSymbol}</span>
-        )}
-      </div>
+        {/* Center Symbol (absolutely centered so it never pushes corners outside the card) */}
+        <div
+          className={`absolute inset-0 flex items-center justify-center leading-none ${colorClass}`}
+        >
+          {isJoker ? (
+            <div className="flex flex-col items-center justify-center">
+              <span className={sizeStyles.centerSuit}>★</span>
+              {size !== 'sm' && (
+                <span className="text-[11px] sm:text-xs tracking-wider font-black uppercase text-amber-700">
+                  Joker
+                </span>
+              )}
+            </div>
+          ) : card.rank === 13 ? (
+            <div className="flex flex-col items-center justify-center">
+              <span className={`${size === 'sm' ? 'text-sm leading-none' : 'text-xl sm:text-2xl leading-none'} opacity-90 select-none`}>♔</span>
+              <span className={`${size === 'sm' ? 'text-lg font-bold leading-none' : sizeStyles.centerSuit} -mt-0.5 sm:-mt-1`}>{suitSymbol}</span>
+            </div>
+          ) : card.rank === 12 ? (
+            <div className="flex flex-col items-center justify-center">
+              <span className={`${size === 'sm' ? 'text-sm leading-none' : 'text-xl sm:text-2xl leading-none'} opacity-90 select-none`}>♕</span>
+              <span className={`${size === 'sm' ? 'text-lg font-bold leading-none' : sizeStyles.centerSuit} -mt-0.5 sm:-mt-1`}>{suitSymbol}</span>
+            </div>
+          ) : card.rank === 11 ? (
+            <div className="flex flex-col items-center justify-center">
+              <span className={`${size === 'sm' ? 'text-sm leading-none' : 'text-xl sm:text-2xl leading-none'} opacity-90 select-none`}>⚔</span>
+              <span className={`${size === 'sm' ? 'text-lg font-bold leading-none' : sizeStyles.centerSuit} -mt-0.5 sm:-mt-1`}>{suitSymbol}</span>
+            </div>
+          ) : (
+            <span className={sizeStyles.centerSuit}>{suitSymbol}</span>
+          )}
+        </div>
 
-      {/* Bottom-Right Corner Index (Inverted) */}
-      <div
-        className={`relative z-10 self-end flex flex-col items-center leading-none rotate-180 pr-0.5 pb-0.5 ${colorClass} ${
-          isImageActive ? 'opacity-0 pointer-events-none select-none' : ''
-        }`}
-      >
-        <span className={sizeStyles.cornerRank}>{rankStr}</span>
-        <span className={sizeStyles.cornerSuit}>{suitSymbol}</span>
+        {/* Bottom-Right Corner Index (Inverted) */}
+        <div
+          className={`relative z-10 self-end flex flex-col items-center leading-none rotate-180 pr-0.5 pb-0.5 ${colorClass}`}
+        >
+          <span className={sizeStyles.cornerRank}>{rankStr}</span>
+          <span className={sizeStyles.cornerSuit}>{suitSymbol}</span>
+        </div>
       </div>
     </div>
   );

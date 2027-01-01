@@ -9,6 +9,7 @@ import { ScoreboardPage } from './ui/components/ScoreboardPage';
 import { TableMeldBoard } from './ui/components/TableMeldBoard';
 import { CenterTable } from './ui/components/CenterTable';
 import { PlayerHand } from './ui/components/PlayerHand';
+import { preloadCardImages } from './ui/components/PlayingCard';
 import { ActionControls } from './ui/components/ActionControls';
 import { DevInspector } from './ui/components/DevInspector';
 import { RoundSummaryModal } from './ui/components/RoundSummaryModal';
@@ -190,6 +191,11 @@ export function App({
       setCurrentScreen('GAME');
     }
   }, [appMode, multiplayerHook.isInGame]);
+
+  // Eagerly preload and decode all card artwork so faces and backs paint on frame 1
+  useEffect(() => {
+    preloadCardImages();
+  }, []);
 
   // When active multiplayer game is closed by the host or server, transition player back to MENU screen
   useEffect(() => {
