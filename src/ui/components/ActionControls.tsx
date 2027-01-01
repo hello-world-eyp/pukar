@@ -179,7 +179,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
     return (
       <div
         data-testid="action-controls"
-        className={`h-8 md:h-10 flex items-center justify-center gap-1 sm:gap-2 flex-nowrap min-w-0 ${className}`}
+        className={`w-full md:w-auto min-h-[36px] md:h-10 flex items-center justify-center gap-1 sm:gap-2 flex-nowrap min-w-0 ${className}`}
       >
         {/* Waiting for Turn indicator when disabled */}
         {disabled && (
@@ -192,22 +192,23 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
           </div>
         )}
 
-        {/* DESKTOP DRAW GUIDANCE (md: and up - pristine centered banner, exactly as perfected) */}
+        {/* DESKTOP DRAW GUIDANCE (md: and up - concise on tablet/laptop, full on xl+) */}
         {!disabled && isDrawPhase && (
-          <div className="hidden md:flex h-9 sm:h-10 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 rounded-xl bg-amber-100 border-2 border-amber-400 text-amber-950 text-xs sm:text-sm font-black shadow-md animate-pulse shrink-0">
+          <div className="hidden md:flex h-9 sm:h-10 max-w-full min-w-0 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 rounded-xl bg-amber-100 border-2 border-amber-400 text-amber-950 text-xs sm:text-sm font-black shadow-md animate-pulse">
             <MousePointerClick className="w-4 h-4 text-amber-700 shrink-0" />
-            <span className="truncate">YOUR TURN: DRAW • Click Deck or Pile</span>
+            <span className="truncate xl:hidden">Draw: Deck or Pile</span>
+            <span className="truncate hidden xl:inline">YOUR TURN: DRAW • Click Deck or Pile</span>
           </div>
         )}
 
-        {/* MOBILE DRAW PHASE CONTROLS (<768px: compact one-line row with Draw indicator + Sequence & Discard placeholders) */}
+        {/* MOBILE DRAW PHASE CONTROLS (<768px: dedicated full-width Row 2 inside wood tray header) */}
         {!disabled && isDrawPhase && (
-          <div className="flex md:hidden h-8 items-center justify-center gap-1 flex-nowrap shrink-0 max-w-full">
+          <div className="flex md:hidden w-full min-h-[36px] items-center justify-center gap-1.5 flex-nowrap">
             <div
               title="Your turn to draw! Click the Stock Deck or Discard Pile to draw a card."
-              className="h-7 flex items-center gap-1 px-1.5 rounded-lg bg-amber-100 border border-amber-400 text-amber-950 text-xs font-black shadow-sm animate-pulse shrink-0"
+              className="h-9 flex-1 min-w-0 flex items-center justify-center gap-1 px-2 rounded-lg bg-amber-100 border border-amber-400 text-amber-950 text-xs font-black shadow-sm animate-pulse"
             >
-              <MousePointerClick className="w-3 h-3 text-amber-700 shrink-0" />
+              <MousePointerClick className="w-3.5 h-3.5 text-amber-700 shrink-0" />
               <span className="truncate">Draw First</span>
             </div>
 
@@ -216,11 +217,11 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
               data-testid="btn-play-meld"
               disabled={true}
               title="Please draw a card from the Stock deck or Discard pile first!"
-              className="h-7 px-1.5 rounded-lg font-black text-xs flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm shrink-0 bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60"
+              className="h-9 flex-1 min-w-0 px-2 rounded-lg font-black text-xs flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60"
             >
-              <Sparkles className="w-3 h-3 text-emerald-200 shrink-0" />
+              <Sparkles className="w-3.5 h-3.5 text-stone-400 shrink-0" />
               <span className="truncate">
-                {selectedCardCount >= 3 ? 'Play (Draw 1st)' : 'Play Sequence'}
+                {selectedCardCount >= 3 ? 'Play (Draw)' : 'Sequence'}
               </span>
             </button>
 
@@ -229,9 +230,9 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
               data-testid="btn-discard"
               disabled={true}
               title="Please draw a card first before discarding!"
-              className="h-7 px-1.5 rounded-lg font-black text-xs flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm shrink-0 min-w-fit bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60"
+              className="h-9 flex-1 min-w-0 px-2 rounded-lg font-black text-xs flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60"
             >
-              <Trash2 className="w-3 h-3 shrink-0" />
+              <Trash2 className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">Discard</span>
             </button>
           </div>
@@ -239,7 +240,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
 
         {/* MELD / DISCARD PHASE ACTIONS (Active for both desktop & mobile) */}
         {!disabled && !isDrawPhase && (
-          <div className="h-8 md:h-10 flex items-center justify-center gap-1 sm:gap-1.5 md:gap-2 flex-nowrap shrink-0 max-w-full">
+          <div className="w-full md:w-auto min-h-[36px] md:h-10 flex items-center justify-center gap-1.5 md:gap-2 flex-nowrap max-w-full">
             {/* Play New Sequence Button */}
             <button
               type="button"
@@ -251,7 +252,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
                   ? meldValidation.error
                   : undefined
               }
-              className={`h-7 md:h-10 px-1.5 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm md:shadow-md shrink-0 ${
+              className={`h-9 md:h-10 flex-1 md:flex-initial px-2 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm md:shadow-md min-w-0 md:shrink-0 ${
                 canPlayNewMeld
                   ? 'btn-game-primary cursor-pointer'
                   : 'bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60'
@@ -321,7 +322,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
               disabled={!canDiscard}
               onClick={handleDiscardClick}
               title={discardTooltip}
-              className={`h-7 md:h-10 px-1.5 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm md:shadow-md shrink-0 min-w-fit ${
+              className={`h-9 md:h-10 flex-1 md:flex-initial px-2 sm:px-2.5 md:px-3.5 rounded-lg md:rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1 md:gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm md:shadow-md min-w-0 md:shrink-0 md:min-w-fit ${
                 canDiscard
                   ? 'btn-game-danger cursor-pointer'
                   : 'bg-stone-200 text-stone-500 border border-stone-300 cursor-not-allowed opacity-60'

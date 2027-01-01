@@ -194,8 +194,8 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
         isConsolidated ? 'overflow-x-hidden' : 'overflow-x-auto'
       }`}
     >
-      {/* MOBILE BAR (<768px): Logo + Active Player + Hamburger Toggle */}
-      <div className="flex md:hidden items-center justify-between w-full gap-2">
+      {/* MOBILE / TABLET BAR (<1024px): Logo + Active Player + Hamburger Toggle */}
+      <div className="flex lg:hidden items-center justify-between w-full gap-2">
         {/* Left: Logo & Title (clickable to return to home screen) */}
         <button
           type="button"
@@ -250,8 +250,8 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
         </div>
       </div>
 
-      {/* DESKTOP NAVBAR (md: and up - untouched layout with full controls) */}
-      <div className="hidden md:flex items-center justify-between w-full gap-4">
+      {/* DESKTOP NAVBAR (lg: and up - full controls without tablet clipping) */}
+      <div className="hidden lg:flex items-center justify-between w-full gap-4">
         {/* =====================================================================
             1. LEFT: LOGO, TITLE, AND NAVIGATION PILLS
         ====================================================================== */}
@@ -680,7 +680,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
       {isMobileMenuOpen && (
         <div
           data-testid="mobile-menu-drawer"
-          className="fixed inset-0 z-50 md:hidden bg-slate-950/80 backdrop-blur-sm flex flex-col justify-start animate-fade-in"
+          className="fixed inset-0 z-50 lg:hidden bg-slate-950/80 backdrop-blur-sm flex flex-col justify-start animate-fade-in"
           onClick={() => setIsMobileMenuOpen(false)}
         >
           <div

@@ -142,7 +142,7 @@ describe('Mobile Responsiveness & Viewport Adaptations', () => {
   });
 
   describe('6. TopNavBar Mobile Header & Hamburger Drawer', () => {
-    it('renders mobile bar with hamburger toggle (md:hidden) and preserves desktop navbar (hidden md:flex)', () => {
+    it('renders mobile/tablet bar with hamburger toggle (lg:hidden) and preserves desktop navbar (hidden lg:flex)', () => {
       const html = renderToString(
         <TopNavBar
           activeTab="table"
@@ -152,11 +152,11 @@ describe('Mobile Responsiveness & Viewport Adaptations', () => {
           currentPlayerIndex={0}
         />
       );
-      // Mobile header toggle button
+      // Mobile/tablet header toggle button
       expect(html).toContain('data-testid="btn-mobile-menu-toggle"');
-      expect(html).toContain('flex md:hidden');
+      expect(html).toContain('flex lg:hidden');
       // Desktop navbar container
-      expect(html).toContain('hidden md:flex');
+      expect(html).toContain('hidden lg:flex');
     });
   });
 

@@ -636,11 +636,11 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
       data-testid="player-hand"
       className={`w-full wood-hand-tray rounded-xl sm:rounded-2xl p-2 sm:p-2.5 shadow-2xl flex flex-col gap-1.5 text-stone-900 ${className}`}
     >
-      {/* HAND TOOLBAR & STATUS (STRICT ONE LINE) */}
-      <div className="relative flex flex-nowrap items-center justify-between gap-1 sm:gap-2 border-b border-[#a47b4e]/40 pb-1.5 w-full overflow-x-hidden overflow-y-hidden">
+      {/* HAND TOOLBAR & STATUS (2 clean rows on mobile <768px; strict 1 line on md+) */}
+      <div className="relative flex flex-wrap md:flex-nowrap items-center justify-between gap-y-1.5 gap-x-1 sm:gap-2 border-b border-[#a47b4e]/40 pb-1.5 w-full">
         {/* PLAYER IDENTITY & CARD COUNTS */}
         {/* Mobile Compact Identity (<768px): Team-ring Avatar + Name + Card Count + Selected Count */}
-        <div className="flex md:hidden items-center gap-1.5 shrink-0 min-w-0">
+        <div className="order-1 flex md:hidden items-center gap-1.5 shrink-0 min-w-0">
           <div
             className={`relative w-7 h-7 rounded-full bg-stone-900 text-stone-100 border-2 border-white flex items-center justify-center font-black text-xs shrink-0 shadow-sm ${
               playerTeam === 'A'
@@ -680,7 +680,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
         </div>
 
         {/* Desktop Full Identity (md: and up - 100% untouched) */}
-        <div className="hidden md:flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div className="order-1 hidden md:flex items-center gap-2 sm:gap-2.5 shrink-0">
           <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-stone-900 text-stone-100 border-2 border-white flex items-center justify-center font-black text-sm sm:text-base shrink-0 shadow-md">
             {playerName ? playerName.charAt(0).toUpperCase() : 'P'}
           </div>
@@ -746,15 +746,15 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
           </div>
         </div>
 
-        {/* CONTEXTUAL ACTION CONTROLS SLOT (CENTER INLINE ROW) */}
+        {/* CONTEXTUAL ACTION CONTROLS SLOT (Row 2 full-width on mobile; center inline on md+) */}
         {!isChoosingPukar && actionsSlot && (
-          <div className="flex items-center justify-center my-0 flex-1 min-w-0 max-w-xl mx-1 md:mx-auto h-8 md:h-9 overflow-visible md:overflow-hidden">
+          <div className="order-3 md:order-2 flex items-center justify-center my-0 w-full md:w-auto md:flex-1 min-w-0 max-w-full md:max-w-xl mx-0 md:mx-auto min-h-[36px] md:h-10 overflow-visible">
             {actionsSlot}
           </div>
         )}
 
         {/* RIGHT ACTIONS: CLEAR SELECTION + FRUSTRATION BUTTON + HIDE HAND */}
-        <div className="shrink-0 flex items-center justify-end gap-1 sm:gap-2 h-8 sm:h-9 z-10">
+        <div className="order-2 md:order-3 shrink-0 flex items-center justify-end gap-1.5 sm:gap-2 h-8 sm:h-9 z-10">
           {!isChoosingPukar && selectedCardIds.length > 0 && (
             <button
               type="button"
@@ -781,7 +781,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
                   ? `Frustration is on cooldown (${frustrationRemainingSecs}s remaining)`
                   : 'Express your frustration!'
               }
-              className={`h-7 sm:h-8.5 px-1.5 sm:px-2.5 text-xs sm:text-sm font-black rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm shrink-0 ${
+              className={`h-8 sm:h-8.5 min-w-[34px] sm:min-w-0 px-2 sm:px-2.5 text-xs sm:text-sm font-black rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm shrink-0 ${
                 isFrustratedOnCooldown || isChoosingPukar
                   ? 'bg-stone-300/80 text-stone-500 border border-stone-400 cursor-not-allowed opacity-75'
                   : 'bg-gradient-to-r from-orange-500 to-rose-600 hover:from-orange-600 hover:to-rose-700 text-white border border-rose-700 active:scale-95 shadow-orange-500/20 cursor-pointer'
@@ -804,7 +804,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
                 ? 'Show your hand cards'
                 : 'Hide your hand cards to view the table'
             }
-            className={`h-7 sm:h-8.5 px-1.5 sm:px-3 text-xs sm:text-sm font-black rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer shadow-md shrink-0 ${
+            className={`h-8 sm:h-8.5 min-w-[34px] sm:min-w-0 px-2 sm:px-3 text-xs sm:text-sm font-black rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer shadow-md shrink-0 ${
               isCollapsed
                 ? 'bg-amber-400 hover:bg-amber-300 text-stone-950 border-2 border-amber-300 font-black shadow-amber-500/30 ring-2 ring-amber-400/60'
                 : 'bg-stone-900 hover:bg-stone-800 text-amber-300 hover:text-amber-200 border-2 border-amber-400/80 shadow-stone-950/40'

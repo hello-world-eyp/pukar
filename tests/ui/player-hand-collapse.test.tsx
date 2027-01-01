@@ -118,8 +118,8 @@ describe('PlayerHand Collapsible / Hideable Hand Cards', () => {
       expect(html).toContain('data-testid="btn-toggle-hand-collapse"');
       expect(html).not.toContain('data-testid="btn-tray-quick-collapse"');
 
-      // Verify no horizontal scrollbars on header
-      expect(html).toContain('overflow-x-hidden');
+      // Verify responsive wrapping toolbar with no horizontal scrollbars
+      expect(html).toContain('flex-wrap md:flex-nowrap');
       expect(html).not.toContain('scrollbar-none');
     });
 
@@ -134,8 +134,8 @@ describe('PlayerHand Collapsible / Hideable Hand Cards', () => {
       expect(html).toContain('data-testid="btn-toggle-hand-collapse"');
       expect(html).not.toContain('data-testid="btn-tray-quick-collapse"');
 
-      // Verify no horizontal scrollbars on header
-      expect(html).toContain('overflow-x-hidden');
+      // Verify responsive wrapping toolbar with no horizontal scrollbars
+      expect(html).toContain('flex-wrap md:flex-nowrap');
       expect(html).not.toContain('scrollbar-none');
     });
 
@@ -196,8 +196,8 @@ describe('PlayerHand Collapsible / Hideable Hand Cards', () => {
       expect(html).toContain('data-testid="btn-toggle-hand-collapse"');
       expect(html).not.toContain('data-testid="btn-tray-quick-collapse"');
 
-      // Verify no horizontal scrollbars on header
-      expect(html).toContain('overflow-x-hidden');
+      // Verify responsive wrapping toolbar with no horizontal scrollbars
+      expect(html).toContain('flex-wrap md:flex-nowrap');
       expect(html).not.toContain('scrollbar-none');
     });
   });
