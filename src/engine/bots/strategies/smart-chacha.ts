@@ -9,7 +9,12 @@
  */
 import { GameAction, GameState, Team, Meld, Card, isWildcard, isNaturalJoker } from '../../types';
 import { BotMemory, BotTurnPlan } from '../types';
-import { canAddCardsToMeld } from '../../meld-validator';
+import {
+  canAddCardsToMeld,
+  evaluateMeldScore,
+  getRunCandidateOptions,
+  getAddToRunCandidateOptions,
+} from '../../meld-validator';
 import {
   findBestMeldPlan,
   findPotentialNewMelds,
@@ -308,24 +313,95 @@ export function decideSmartChachaTurn(
         partnerCardCount,
       });
   const meldActions: GameAction[] = [];
+  const usedCardIdsAfterFilter = new Set<string>(meldPlan.usedCardIds);
+
+  // Build lookup of active partner-known cards (exclude cards already on the table)
+  const tableCardIdsForJoker = new Set<string>();
+  for (const mList of Object.values(state.melds || {})) {
+    for (const m of mList as Meld[]) {
+      m.cards?.forEach((c) => tableCardIdsForJoker.add(c.id));
+    }
+  }
+  const activePartnerKnownCards = partnerKnownCards.filter(
+    (c) => !tableCardIdsForJoker.has(c.id) && !isWildcard(c)
+  );
 
   for (const newMeld of meldPlan.meldsToPlay) {
+    let jokerRepresentedRank: number | undefined;
+    if (newMeld.type === 'RUN' && activePartnerKnownCards.length > 0) {
+      const jokerOptions = getRunCandidateOptions(newMeld.cards);
+      if (jokerOptions.length > 1) {
+        const partnerMatch = jokerOptions.find((opt) =>
+          activePartnerKnownCards.some((pc) => pc.suit === opt.suit && pc.rank === opt.rank)
+        );
+        if (partnerMatch) {
+          jokerRepresentedRank = partnerMatch.rank;
+        }
+      }
+    }
     meldActions.push({
       type: 'PLAY_NEW_MELD',
       cardIds: newMeld.cards.map((c) => c.id),
+      ...(jokerRepresentedRank !== undefined ? { jokerRepresentedRank } : {}),
     });
   }
 
   for (const addition of meldPlan.additionsToPlay) {
+    const targetMeld = myTeamMelds.find((m) => m.id === addition.meldId);
+    let jokerRepresentedRank: number | undefined;
+
+    if (targetMeld && targetMeld.type === 'RUN') {
+      const addCards = addition.cards;
+      if (activePartnerKnownCards.length > 0) {
+        const jokerOptions = getAddToRunCandidateOptions(targetMeld, addCards);
+        if (jokerOptions.length > 1) {
+          const partnerMatch = jokerOptions.find((opt) =>
+            activePartnerKnownCards.some((pc) => pc.suit === opt.suit && pc.rank === opt.rank)
+          );
+          if (partnerMatch) {
+            jokerRepresentedRank = partnerMatch.rank;
+          }
+        }
+      }
+
+      // Ace-on-2 hold rule: Sid avoids locking a natural suited 2 by playing Ace-low on it
+      // unless it achieves a guaranteed 100/200/500 pt score, close to Pukar, or final turn.
+      const addsAce = addCards.some((c) => c.rank === 14 && !isWildcard(c));
+      if (addsAce && !isFinalTurn && !isCloseToPukar) {
+        const validation = canAddCardsToMeld(targetMeld, addCards, jokerRepresentedRank);
+        if (validation.valid && validation.updatedSlots) {
+          const hasNaturalTwo = targetMeld.slots.some(
+            (s) => s.card.rank === 2 && s.representedRank === 2 && !s.isWildcard
+          );
+          const placesAceLow = validation.updatedSlots.some(
+            (s) => s.card.rank === 14 && s.representedRank === 1 && !s.isWildcard
+          );
+          if (hasNaturalTwo && placesAceLow) {
+            const scoreAfter = evaluateMeldScore({
+              ...targetMeld,
+              cards: [...targetMeld.cards, ...addCards],
+              slots: validation.updatedSlots,
+            }).points;
+            if (scoreAfter < 100) {
+              // Hold the Ace for longer and preserve the flying 2!
+              addition.cardIds.forEach((id) => usedCardIdsAfterFilter.delete(id));
+              continue;
+            }
+          }
+        }
+      }
+    }
+
     meldActions.push({
       type: 'ADD_TO_MELD',
       meldId: addition.meldId,
       cardIds: addition.cardIds,
+      ...(jokerRepresentedRank !== undefined ? { jokerRepresentedRank } : {}),
     });
   }
 
   // 3. DISCARD PHASE DECISION
-  const remainingHand = hand.filter((c) => !meldPlan.usedCardIds.has(c.id));
+  const remainingHand = hand.filter((c) => !usedCardIdsAfterFilter.has(c.id));
   const candidatePool = remainingHand.length > 0 ? remainingHand : hand;
   const partnerLikelyWants = new Set<string>();
   const protectedCardIds = new Set<string>();

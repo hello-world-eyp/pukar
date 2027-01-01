@@ -1022,4 +1022,192 @@ describe('Discard Pickup Optimization & Incidents (Game 1 & Game 2 Scenarios)', 
       expect(decideBotTurn(stateOppConnect as GameState, 1, 'fast_chachi', memory).discardAction.cardId).not.toBe('h3');
     });
   });
+
+  describe('Sid (Smart Chacha) Ace-on-2 Hold & Predictive Partner Joker Placement', () => {
+    it('holds Ace instead of playing Ace-low on natural 2 when it does not guarantee 100/200 pts (snap 94->95 regression)', () => {
+      const memory = createInitialBotMemory();
+      const teamAHearts: Meld = {
+        id: 'meld-r7-A-1',
+        team: 'A',
+        type: 'RUN',
+        suit: 'HEARTS',
+        cards: [
+          makeCard('h2', 'HEARTS', 2),
+          makeCard('h3', 'HEARTS', 3),
+          makeCard('h4', 'HEARTS', 4),
+        ],
+        slots: [
+          { card: makeCard('h2', 'HEARTS', 2), representedRank: 2, representedSuit: 'HEARTS', isWildcard: false },
+          { card: makeCard('h3', 'HEARTS', 3), representedRank: 3, representedSuit: 'HEARTS', isWildcard: false },
+          { card: makeCard('h4', 'HEARTS', 4), representedRank: 4, representedSuit: 'HEARTS', isWildcard: false },
+        ],
+        isPure: true,
+        isClean: false,
+        isPure13: false,
+        points: 0,
+      };
+
+      const state: any = {
+        round: 7,
+        phase: 'MELD',
+        turnPhase: 'MELD',
+        roundStatus: 'PLAYING',
+        playerCount: 4,
+        currentPlayerIndex: 2,
+        players: [
+          { id: 'p0', name: 'You', team: 'A', hand: [makeCard('a1', 'CLUBS', 3)] },
+          { id: 'p1', name: 'Chachi', team: 'B', hand: [makeCard('b1', 'DIAMONDS', 3)] },
+          {
+            id: 'p2',
+            name: 'Sid',
+            team: 'A',
+            hand: [
+              makeCard('h14', 'HEARTS', 14), // Ace-low would lock natural 2♥ for 0 points!
+              makeCard('c14', 'CLUBS', 14),
+              makeCard('h8', 'HEARTS', 8),
+              makeCard('s4', 'SPADES', 4),
+              makeCard('s6', 'SPADES', 6),
+              makeCard('s14', 'SPADES', 14),
+            ],
+          },
+          { id: 'p3', name: 'Harsh', team: 'B', hand: [makeCard('b2', 'DIAMONDS', 5)] },
+        ],
+        melds: { A: [teamAHearts], B: [] },
+        hasOpened: { A: true, B: false },
+        discardPile: [],
+        stockDeck: [makeCard('stock1', 'CLUBS', 5)],
+        pukarPool: [],
+      };
+
+      const plan = decideSmartChachaTurn(state as GameState, 2, memory);
+      const addsAceLow = plan.meldActions.some(
+        (a) => a.type === 'ADD_TO_MELD' && a.meldId === 'meld-r7-A-1' && a.cardIds.includes('h14')
+      );
+      expect(addsAceLow).toBe(false);
+    });
+
+    it('plays Ace-low on natural 2 when it guarantees a 200-pt Clean 7', () => {
+      const memory = createInitialBotMemory();
+      const teamAHearts6: Meld = {
+        id: 'meld-r7-A-6',
+        team: 'A',
+        type: 'RUN',
+        suit: 'HEARTS',
+        cards: [2, 3, 4, 5, 6, 7].map((r) => makeCard(`h${r}`, 'HEARTS', r as Rank)),
+        slots: [2, 3, 4, 5, 6, 7].map((r) => ({
+          card: makeCard(`h${r}`, 'HEARTS', r as Rank),
+          representedRank: r,
+          representedSuit: 'HEARTS' as const,
+          isWildcard: false,
+        })),
+        isPure: true,
+        isClean: false,
+        isPure13: false,
+        points: 0,
+      };
+
+      const state: any = {
+        round: 7,
+        phase: 'MELD',
+        turnPhase: 'MELD',
+        roundStatus: 'PLAYING',
+        playerCount: 4,
+        currentPlayerIndex: 2,
+        players: [
+          { id: 'p0', name: 'You', team: 'A', hand: [makeCard('a1', 'CLUBS', 3)] },
+          { id: 'p1', name: 'Chachi', team: 'B', hand: [makeCard('b1', 'DIAMONDS', 3)] },
+          {
+            id: 'p2',
+            name: 'Sid',
+            team: 'A',
+            hand: [
+              makeCard('h14', 'HEARTS', 14), // Completes 7-card pure run -> +200 pts!
+              makeCard('c4', 'CLUBS', 4),
+              makeCard('d8', 'DIAMONDS', 8),
+              makeCard('s10', 'SPADES', 10),
+              makeCard('s12', 'SPADES', 12),
+            ],
+          },
+          { id: 'p3', name: 'Harsh', team: 'B', hand: [makeCard('b2', 'DIAMONDS', 5)] },
+        ],
+        melds: { A: [teamAHearts6], B: [] },
+        hasOpened: { A: true, B: false },
+        discardPile: [],
+        stockDeck: [makeCard('stock1', 'CLUBS', 5)],
+        pukarPool: [],
+      };
+
+      const plan = decideSmartChachaTurn(state as GameState, 2, memory);
+      const addsAceLow = plan.meldActions.some(
+        (a) => a.type === 'ADD_TO_MELD' && a.meldId === 'meld-r7-A-6' && a.cardIds.includes('h14')
+      );
+      expect(addsAceLow).toBe(true);
+    });
+
+    it('designates a Natural Joker as the partner-known rank (e.g. 5♠ in 3♠-4♠-JK) to pass the Joker to partner', () => {
+      const memory = createInitialBotMemory();
+      // Partner (p0) picked up 5♠ from the bottom!
+      memory.bottomPickupsByPlayer[0] = [makeCard('p0-s5', 'SPADES', 5)];
+
+      const existingPure: Meld = {
+        id: 'meld-teamA-open',
+        team: 'A',
+        type: 'RUN',
+        suit: 'HEARTS',
+        cards: [makeCard('h7', 'HEARTS', 7), makeCard('h8', 'HEARTS', 8), makeCard('h9', 'HEARTS', 9)],
+        slots: [7, 8, 9].map((r) => ({
+          card: makeCard(`h${r}`, 'HEARTS', r as Rank),
+          representedRank: r,
+          representedSuit: 'HEARTS' as const,
+          isWildcard: false,
+        })),
+        isPure: true,
+        isClean: false,
+        isPure13: false,
+        points: 0,
+      };
+
+      const state: any = {
+        round: 1,
+        phase: 'MELD',
+        turnPhase: 'MELD',
+        roundStatus: 'PLAYING',
+        playerCount: 4,
+        currentPlayerIndex: 2,
+        players: [
+          { id: 'p0', name: 'You', team: 'A', hand: [makeCard('p0-s5', 'SPADES', 5), makeCard('a2', 'CLUBS', 8)] },
+          { id: 'p1', name: 'Chachi', team: 'B', hand: [makeCard('b1', 'DIAMONDS', 3)] },
+          {
+            id: 'p2',
+            name: 'Sid',
+            team: 'A',
+            hand: [
+              makeCard('s3', 'SPADES', 3),
+              makeCard('s4', 'SPADES', 4),
+              makeCard('jk', null, 0, true),
+              makeCard('d9', 'DIAMONDS', 9),
+              makeCard('c11', 'CLUBS', 11),
+            ],
+          },
+          { id: 'p3', name: 'Harsh', team: 'B', hand: [makeCard('b2', 'DIAMONDS', 5)] },
+        ],
+        melds: { A: [existingPure], B: [] },
+        hasOpened: { A: true, B: false },
+        discardPile: [],
+        stockDeck: [makeCard('stock1', 'CLUBS', 5)],
+        pukarPool: [makeCard('p1', 'HEARTS', 14)],
+      };
+
+      const plan = decideSmartChachaTurn(state as GameState, 2, memory);
+      const spadesMeldAction = plan.meldActions.find(
+        (a) =>
+          a.type === 'PLAY_NEW_MELD' &&
+          a.cardIds.includes('s3') &&
+          a.cardIds.includes('s4') &&
+          a.cardIds.includes('jk')
+      );
+      expect(spadesMeldAction).toBeDefined();
+      expect((spadesMeldAction as any).jokerRepresentedRank).toBe(5);
+    });
+  });
 });
