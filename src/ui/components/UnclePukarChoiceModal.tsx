@@ -100,7 +100,7 @@ export const UnclePukarChoiceModal: React.FC<UnclePukarChoiceModalProps> = ({
             className="flex items-center gap-2 bg-slate-900/90 border border-amber-400/40 px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl shadow-inner shadow-amber-500/10 shrink-0"
           >
             <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400 animate-spin-slow" />
-            <span className="font-mono text-base sm:text-2xl font-extrabold text-amber-300 tracking-wider">
+            <span className="pukar-num text-base sm:text-2xl font-extrabold text-amber-300 tracking-wider">
               {currentTime}
             </span>
           </div>

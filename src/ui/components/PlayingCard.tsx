@@ -373,7 +373,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
           }`}
         >
           <div className="w-full h-full rounded-[inherit] border border-blue-400/40 border-dashed flex items-center justify-center bg-blue-900/40">
-            <span className="text-amber-200/90 font-serif text-sm font-black tracking-widest select-none drop-shadow">
+            <span className="text-amber-200/90 font-sans text-sm font-black tracking-widest select-none drop-shadow">
               PUKAR
             </span>
           </div>

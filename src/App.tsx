@@ -179,9 +179,6 @@ export function App({
   // Multiplayer game lifecycle hook
   const defaultMultiplayerHook = useMultiplayerGame({
     autoConnect: !multiplayerGameHook && appMode === 'MULTIPLAYER',
-    onServerMessage: (msg) => {
-      voiceChatRef.current?.handleServerMessage(msg);
-    },
   });
   const multiplayerHook = multiplayerGameHook ?? defaultMultiplayerHook;
 
@@ -271,10 +268,37 @@ export function App({
     triggerSound,
   });
 
+  // Active multiplayer peer IDs in room (excluding self)
+  const peerIds = useMemo(() => {
+    if (appMode !== 'MULTIPLAYER' || (!multiplayerHook.roomCode && !multiplayerHook.isInGame)) {
+      return [];
+    }
+    const ids = new Set<string>();
+    multiplayerHook.lobbySeats.forEach((seat) => {
+      if (seat.playerId && seat.playerId !== multiplayerHook.myPlayerId && seat.isConnected) {
+        ids.add(seat.playerId);
+      }
+    });
+    multiplayerHook.gameState?.players?.forEach((p) => {
+      if (p.id && p.id !== multiplayerHook.myPlayerId) {
+        ids.add(p.id);
+      }
+    });
+    return Array.from(ids);
+  }, [
+    appMode,
+    multiplayerHook.roomCode,
+    multiplayerHook.isInGame,
+    multiplayerHook.lobbySeats,
+    multiplayerHook.myPlayerId,
+    multiplayerHook.gameState,
+  ]);
+
   // Peer-to-peer WebRTC voice communication with host moderation
   const voiceChat = useVoiceChat({
     myPlayerId: multiplayerHook.myPlayerId,
     isHost: multiplayerHook.isHost,
+    peerIds,
     sendClientMessage: multiplayerHook.sendClientMessage,
     onAdminToast: (msg) => setExhaustNotification(msg),
   });
@@ -1386,13 +1410,13 @@ export function App({
                     <strong className="text-white font-bold">Round Conclusion:</strong> When the Pukar pool is exhausted and a player empties their hand, that player goes out (+50 pts) and the round terminates immediately.
                   </li>
                   <li>
-                    <strong className="text-white font-bold">Pure Sequence:</strong> 7+ consecutive natural cards (0 wildcards) = <span className="text-emerald-400 font-extrabold font-mono text-base sm:text-lg">+200 pts</span>.
+                    <strong className="text-white font-bold">Pure Sequence:</strong> 7+ consecutive natural cards (0 wildcards) = <span className="text-emerald-400 font-extrabold pukar-num text-base sm:text-lg">+200 pts</span>.
                   </li>
                   <li>
-                    <strong className="text-white font-bold">Impure Sequence:</strong> 7+ cards with 1 wildcard = <span className="text-amber-400 font-extrabold font-mono text-base sm:text-lg">+100 pts</span>.
+                    <strong className="text-white font-bold">Impure Sequence:</strong> 7+ cards with 1 wildcard = <span className="text-amber-400 font-extrabold pukar-num text-base sm:text-lg">+100 pts</span>.
                   </li>
                   <li>
-                    <strong className="text-white font-bold">Complete Sequence:</strong> Full 13 natural cards in suit (2-to-A) = <span className="text-emerald-400 font-extrabold font-mono text-base sm:text-lg">+500 pts</span>.
+                    <strong className="text-white font-bold">Complete Sequence:</strong> Full 13 natural cards in suit (2-to-A) = <span className="text-emerald-400 font-extrabold pukar-num text-base sm:text-lg">+500 pts</span>.
                   </li>
                 </ul>
               </div>

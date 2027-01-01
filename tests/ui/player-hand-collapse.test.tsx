@@ -69,7 +69,7 @@ describe('PlayerHand Collapsible / Hideable Hand Cards', () => {
       { id: 'p2', name: 'Player 2', team: 'B' as const, cardCount: 13 },
     ];
 
-    it('renders "Hide Cards" in TopNavBar when onToggleHandCollapse is provided and hand is expanded', () => {
+    it('does not render "Hide Cards" in desktop TopNavBar to keep top menu clean', () => {
       const html = renderToString(
         <TopNavBar
           activeTab="table"
@@ -82,12 +82,12 @@ describe('PlayerHand Collapsible / Hideable Hand Cards', () => {
         />
       );
 
-      expect(html).toContain('data-testid="btn-top-nav-toggle-hand"');
-      expect(html).toContain('aria-label="Hide Cards"');
-      expect(html).toContain('Hide Cards');
+      expect(html).not.toContain('data-testid="btn-top-nav-toggle-hand"');
+      expect(html).not.toContain('aria-label="Hide Cards"');
+      expect(html).not.toContain('Hide Cards');
     });
 
-    it('renders "Show Cards" in TopNavBar when hand is collapsed', () => {
+    it('does not render "Show Cards" in desktop TopNavBar when hand is collapsed', () => {
       const html = renderToString(
         <TopNavBar
           activeTab="table"
@@ -100,20 +100,20 @@ describe('PlayerHand Collapsible / Hideable Hand Cards', () => {
         />
       );
 
-      expect(html).toContain('data-testid="btn-top-nav-toggle-hand"');
-      expect(html).toContain('aria-label="Show Cards"');
-      expect(html).toContain('Show Cards');
+      expect(html).not.toContain('data-testid="btn-top-nav-toggle-hand"');
+      expect(html).not.toContain('aria-label="Show Cards"');
+      expect(html).not.toContain('Show Cards');
     });
   });
 
   describe('App Integration - Hand Collapse across BOTS, LOCAL, and MULTIPLAYER Modes', () => {
-    it('renders both TopNavBar and PlayerHand collapse buttons in BOTS mode with zero scrollbars on header', () => {
+    it('renders clean TopNavBar without hide cards and keeps PlayerHand collapse button in BOTS mode', () => {
       const html = renderToString(
         <App initialScreen="GAME" initialMode="BOTS" />
       );
 
       expect(html).toContain('data-testid="top-nav-bar"');
-      expect(html).toContain('data-testid="btn-top-nav-toggle-hand"');
+      expect(html).not.toContain('data-testid="btn-top-nav-toggle-hand"');
       expect(html).toContain('data-testid="player-hand"');
       expect(html).toContain('data-testid="btn-toggle-hand-collapse"');
       expect(html).not.toContain('data-testid="btn-tray-quick-collapse"');
@@ -123,13 +123,13 @@ describe('PlayerHand Collapsible / Hideable Hand Cards', () => {
       expect(html).not.toContain('scrollbar-none');
     });
 
-    it('renders both TopNavBar and PlayerHand collapse buttons in LOCAL Pass & Play mode with zero scrollbars on header', () => {
+    it('renders clean TopNavBar without hide cards and keeps PlayerHand collapse button in LOCAL Pass & Play mode', () => {
       const html = renderToString(
         <App initialScreen="GAME" initialMode="LOCAL" />
       );
 
       expect(html).toContain('data-testid="top-nav-bar"');
-      expect(html).toContain('data-testid="btn-top-nav-toggle-hand"');
+      expect(html).not.toContain('data-testid="btn-top-nav-toggle-hand"');
       expect(html).toContain('data-testid="player-hand"');
       expect(html).toContain('data-testid="btn-toggle-hand-collapse"');
       expect(html).not.toContain('data-testid="btn-tray-quick-collapse"');
@@ -139,7 +139,7 @@ describe('PlayerHand Collapsible / Hideable Hand Cards', () => {
       expect(html).not.toContain('scrollbar-none');
     });
 
-    it('renders both TopNavBar and PlayerHand collapse buttons in MULTIPLAYER mode with zero scrollbars on header', () => {
+    it('renders clean TopNavBar without hide cards and keeps PlayerHand collapse button in MULTIPLAYER mode', () => {
       const mockMultiplayerHook: any = {
         connectionStatus: 'CONNECTED',
         roomCode: 'TEST',
@@ -191,7 +191,7 @@ describe('PlayerHand Collapsible / Hideable Hand Cards', () => {
       );
 
       expect(html).toContain('data-testid="top-nav-bar"');
-      expect(html).toContain('data-testid="btn-top-nav-toggle-hand"');
+      expect(html).not.toContain('data-testid="btn-top-nav-toggle-hand"');
       expect(html).toContain('data-testid="player-hand"');
       expect(html).toContain('data-testid="btn-toggle-hand-collapse"');
       expect(html).not.toContain('data-testid="btn-tray-quick-collapse"');

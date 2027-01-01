@@ -11,7 +11,7 @@ import {
   getBiggestHeistAward,
   getChiefFeederAward,
 } from '../../engine/match-analytics';
-import { Trophy, Crown, TrendingUp, Shield, Zap, Flame } from 'lucide-react';
+import { Trophy, Crown, TrendingUp, Shield, Zap, Flame, Star, Target, Gift, Sparkles } from 'lucide-react';
 
 export interface MatchAnalyticsViewProps {
   matchStats?: MatchStats;
@@ -116,14 +116,15 @@ export const MatchAnalyticsView: React.FC<MatchAnalyticsViewProps> = ({
               <Trophy className="w-4 h-4 fill-amber-400 text-amber-400" />
               <span>Match MVP</span>
             </div>
-            <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
-              ★ Top Performer
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 inline-flex items-center gap-1">
+              <Star className="w-3 h-3 fill-amber-300 text-amber-300" aria-hidden="true" />
+              <span>Top Performer</span>
             </span>
           </div>
 
           <div className="my-3.5 flex items-center gap-3.5">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-600 text-slate-950 flex items-center justify-center font-black text-2xl shadow-lg shrink-0">
-              👑
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-600 text-slate-950 flex items-center justify-center shadow-lg shrink-0">
+              <Crown className="w-7 h-7" aria-hidden="true" />
             </div>
             <div className="min-w-0">
               <div className="text-lg font-black text-white truncate">
@@ -136,26 +137,26 @@ export const MatchAnalyticsView: React.FC<MatchAnalyticsViewProps> = ({
             </div>
           </div>
 
-          <div className="text-[11px] text-slate-300 bg-slate-950/70 rounded-xl p-3 border border-slate-800 flex flex-col gap-1.5">
+          <div className="text-xs text-slate-300 bg-slate-950/70 rounded-xl p-3 border border-slate-800 flex flex-col gap-1.5">
             <div className="flex justify-between items-center">
               <span className="text-slate-400">Points Contributed:</span>
-              <span className="font-bold text-emerald-400 font-mono text-xs">{`+${mvp?.pointsContributed ?? 0}`}</span>
+              <span className="font-bold text-emerald-400 tabular-nums text-xs">{`+${mvp?.pointsContributed ?? 0}`}</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-slate-400">Jokers Stolen:</span>
-              <span className="font-bold text-amber-300 font-mono text-xs">{mvp?.jokersStolen ?? 0}</span>
+              <span className="font-bold text-purple-300 tabular-nums text-xs">{mvp?.jokersStolen ?? 0}</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-slate-400">Pukars Claimed:</span>
-              <span className="font-bold text-cyan-300 font-mono text-xs">{mvp?.pukarsClaimed ?? 0}</span>
+              <span className="font-bold text-amber-300 tabular-nums text-xs">{mvp?.pukarsClaimed ?? 0}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-slate-400">Sequences Melded:</span>
-              <span className="font-bold text-indigo-300 font-mono text-xs">{mvp?.meldsCreated ?? 0}</span>
+              <span className="text-slate-400">Sequences Placed:</span>
+              <span className="font-bold text-blue-300 tabular-nums text-xs">{mvp?.meldsCreated ?? 0}</span>
             </div>
             <div className="flex justify-between items-center pt-1 border-t border-slate-800 text-slate-200 font-semibold">
               <span className="text-slate-400">Impact Score:</span>
-              <span className="font-black text-amber-300 font-mono text-xs">{mvp?.compositeScore ?? 0} pts</span>
+              <span className="font-black text-amber-300 tabular-nums text-xs">{mvp?.compositeScore ?? 0} pts</span>
             </div>
           </div>
         </div>
@@ -171,14 +172,15 @@ export const MatchAnalyticsView: React.FC<MatchAnalyticsViewProps> = ({
               <Zap className="w-4 h-4 text-purple-400" />
               <span>Biggest Heist</span>
             </div>
-            <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40">
-              🃏 Joker Thief
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 inline-flex items-center gap-1">
+              <Sparkles className="w-3 h-3" aria-hidden="true" />
+              <span>Joker Thief</span>
             </span>
           </div>
 
           <div className="my-3.5 flex items-center gap-3.5">
-            <div className="w-14 h-14 rounded-2xl bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center font-black text-2xl shadow-lg shrink-0">
-              🎭
+            <div className="w-14 h-14 rounded-2xl bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center shadow-lg shrink-0">
+              <Star className="w-7 h-7" aria-hidden="true" />
             </div>
             <div className="min-w-0">
               <div className="text-lg font-black text-white truncate">
@@ -191,14 +193,14 @@ export const MatchAnalyticsView: React.FC<MatchAnalyticsViewProps> = ({
             </div>
           </div>
 
-          <div className="text-[11px] text-slate-300 bg-slate-950/70 rounded-xl p-3 border border-slate-800 flex flex-col gap-1.5">
+          <div className="text-xs text-slate-300 bg-slate-950/70 rounded-xl p-3 border border-slate-800 flex flex-col gap-1.5">
             <div className="flex justify-between items-center">
               <span className="text-slate-400">Total Heists:</span>
-              <span className="font-bold text-purple-300 font-mono text-xs">
+              <span className="font-bold text-purple-300 tabular-nums text-xs">
                 {heist ? `${heist.jokersStolen} Jokers Snatched` : '0 Jokers'}
               </span>
             </div>
-            <p className="text-slate-400 text-[10px] leading-snug pt-1 border-t border-slate-800">
+            <p className="text-slate-400 text-xs leading-snug pt-1 border-t border-slate-800">
               Replaced Natural Jokers on table sequences to snatch wildcards directly into hand!
             </p>
           </div>
@@ -215,13 +217,13 @@ export const MatchAnalyticsView: React.FC<MatchAnalyticsViewProps> = ({
               <Crown className="w-4 h-4 text-blue-400" />
               <span>Longest Run</span>
             </div>
-            <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/40">
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/40 tabular-nums">
               {longestSeq ? `${longestSeq.cardCount} Cards` : 'None'}
             </span>
           </div>
 
           <div className="my-3.5 flex items-center gap-3.5">
-            <div className="w-14 h-14 rounded-2xl bg-blue-500/20 border border-blue-400/40 text-blue-300 flex items-center justify-center font-black text-2xl shadow-lg shrink-0">
+            <div className="w-14 h-14 rounded-2xl bg-blue-500/20 border border-blue-400/40 text-blue-300 flex items-center justify-center font-black text-2xl shadow-lg shrink-0" aria-hidden="true">
               ♠
             </div>
             <div className="min-w-0">
@@ -235,10 +237,10 @@ export const MatchAnalyticsView: React.FC<MatchAnalyticsViewProps> = ({
             </div>
           </div>
 
-          <div className="text-[11px] text-slate-300 bg-slate-950/70 rounded-xl p-3 border border-slate-800 flex flex-col gap-2">
-            <div className="flex items-center justify-between text-slate-400 text-[10px] font-semibold">
+          <div className="text-xs text-slate-300 bg-slate-950/70 rounded-xl p-3 border border-slate-800 flex flex-col gap-2">
+            <div className="flex items-center justify-between text-slate-400 text-xs font-semibold">
               <span>Sequence Cards</span>
-              <span>{longestSeq?.cardCount ?? 0} total</span>
+              <span className="tabular-nums">{longestSeq?.cardCount ?? 0} total</span>
             </div>
             {longestSeq && longestSeq.cards && longestSeq.cards.length > 0 ? (
               <div className="flex items-center gap-1.5 flex-wrap max-h-20 overflow-y-auto scrollbar-thin">
@@ -259,7 +261,7 @@ export const MatchAnalyticsView: React.FC<MatchAnalyticsViewProps> = ({
                   return (
                     <span
                       key={`${c.id}-${i}`}
-                      className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded border text-[11px] font-bold shadow-sm ${
+                      className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded border text-xs font-bold shadow-sm ${
                         c.rank === 0
                           ? 'bg-amber-950/40 border-amber-500/40 text-amber-300'
                           : isRed
@@ -268,7 +270,7 @@ export const MatchAnalyticsView: React.FC<MatchAnalyticsViewProps> = ({
                       }`}
                     >
                       <span>{rankText}</span>
-                      <span className="text-[10px]">{suitIcon}</span>
+                      <span className="text-xs">{suitIcon}</span>
                     </span>
                   );
                 })}
@@ -292,14 +294,15 @@ export const MatchAnalyticsView: React.FC<MatchAnalyticsViewProps> = ({
               <Flame className="w-4 h-4 text-rose-400" />
               <span>Chief Feeder</span>
             </div>
-            <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40">
-              🎁 Generous Discarder
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 inline-flex items-center gap-1">
+              <Gift className="w-3 h-3" aria-hidden="true" />
+              <span>Generous Discarder</span>
             </span>
           </div>
 
           <div className="my-3.5 flex items-center gap-3.5">
-            <div className="w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-300 flex items-center justify-center font-black text-2xl shadow-lg shrink-0">
-              🎯
+            <div className="w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-300 flex items-center justify-center shadow-lg shrink-0">
+              <Target className="w-7 h-7" aria-hidden="true" />
             </div>
             <div className="min-w-0">
               <div className="text-lg font-black text-white truncate">
@@ -312,14 +315,14 @@ export const MatchAnalyticsView: React.FC<MatchAnalyticsViewProps> = ({
             </div>
           </div>
 
-          <div className="text-[11px] text-slate-300 bg-slate-950/70 rounded-xl p-3 border border-slate-800 flex flex-col gap-1.5">
+          <div className="text-xs text-slate-300 bg-slate-950/70 rounded-xl p-3 border border-slate-800 flex flex-col gap-1.5">
             <div className="flex justify-between items-center">
               <span className="text-slate-400">Cards Scooped:</span>
-              <span className="font-bold text-rose-300 font-mono text-xs">
+              <span className="font-bold text-rose-300 tabular-nums text-xs">
                 {feeder ? `${feeder.cardsFed} cards given to opponents` : '0 cards'}
               </span>
             </div>
-            <p className="text-slate-400 text-[10px] leading-snug pt-1 border-t border-slate-800">
+            <p className="text-slate-400 text-xs leading-snug pt-1 border-t border-slate-800">
               Discards that were scooped up by opposing players from the bottom pile.
             </p>
           </div>
@@ -340,14 +343,14 @@ export const MatchAnalyticsView: React.FC<MatchAnalyticsViewProps> = ({
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-blue-500 inline-block shadow-sm shadow-blue-500/50" />
               <span className="text-blue-300">Team A</span>
-              <span className="text-white font-black ml-1 text-sm font-mono">
+              <span className="text-white font-black ml-1 text-sm tabular-nums">
                 ({totalScores?.A ?? timeline[timeline.length - 1]?.scoreA ?? 0} pts)
               </span>
             </div>
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-amber-400 inline-block shadow-sm shadow-amber-400/50" />
               <span className="text-amber-300">Team B</span>
-              <span className="text-white font-black ml-1 text-sm font-mono">
+              <span className="text-white font-black ml-1 text-sm tabular-nums">
                 ({totalScores?.B ?? timeline[timeline.length - 1]?.scoreB ?? 0} pts)
               </span>
             </div>
@@ -390,13 +393,13 @@ export const MatchAnalyticsView: React.FC<MatchAnalyticsViewProps> = ({
               />
 
               {/* Y Axis Labels */}
-              <text x={paddingX - 10} y={paddingYTop + 4} fill="#64748b" fontSize="11" textAnchor="end" fontWeight="bold">
+              <text x={paddingX - 10} y={paddingYTop + 4} fill="#94a3b8" fontSize="12" textAnchor="end" fontWeight="bold">
                 {maxScore}
               </text>
-              <text x={paddingX - 10} y={(chartHeight - paddingYBottom + paddingYTop) / 2 + 4} fill="#64748b" fontSize="11" textAnchor="end" fontWeight="bold">
+              <text x={paddingX - 10} y={(chartHeight - paddingYBottom + paddingYTop) / 2 + 4} fill="#94a3b8" fontSize="12" textAnchor="end" fontWeight="bold">
                 {Math.round(maxScore / 2)}
               </text>
-              <text x={paddingX - 10} y={chartHeight - paddingYBottom + 4} fill="#64748b" fontSize="11" textAnchor="end" fontWeight="bold">
+              <text x={paddingX - 10} y={chartHeight - paddingYBottom + 4} fill="#94a3b8" fontSize="12" textAnchor="end" fontWeight="bold">
                 0
               </text>
 
@@ -505,9 +508,9 @@ export const MatchAnalyticsView: React.FC<MatchAnalyticsViewProps> = ({
                     className="bg-slate-950/70 rounded-xl p-3 border border-slate-800 flex flex-col gap-1.5 shadow-sm"
                   >
                     <div className="flex items-center justify-between pb-1 border-b border-slate-800/80">
-                      <span className="text-[11px] font-black text-white">{`Round ${entry.round}`}</span>
+                      <span className="text-xs font-black text-white tabular-nums">{`Round ${entry.round}`}</span>
                       <span
-                        className={`text-[9px] font-black px-1.5 py-0.5 rounded ${
+                        className={`text-xs font-bold px-1.5 py-0.5 rounded ${
                           leader === 'A'
                             ? 'bg-blue-500/20 text-blue-300'
                             : leader === 'B'
@@ -520,18 +523,18 @@ export const MatchAnalyticsView: React.FC<MatchAnalyticsViewProps> = ({
                     </div>
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-blue-300 font-bold">Team A</span>
-                      <div className="flex items-center gap-1 font-mono">
+                      <div className="flex items-center gap-1 tabular-nums">
                         <span className="font-black text-white">{entry.scoreA}</span>
-                        <span className={`text-[10px] ${diffA >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                        <span className={`text-xs ${diffA >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                           {diffA >= 0 ? `+${diffA}` : diffA}
                         </span>
                       </div>
                     </div>
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-amber-300 font-bold">Team B</span>
-                      <div className="flex items-center gap-1 font-mono">
+                      <div className="flex items-center gap-1 tabular-nums">
                         <span className="font-black text-white">{entry.scoreB}</span>
-                        <span className={`text-[10px] ${diffB >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                        <span className={`text-xs ${diffB >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                           {diffB >= 0 ? `+${diffB}` : diffB}
                         </span>
                       </div>

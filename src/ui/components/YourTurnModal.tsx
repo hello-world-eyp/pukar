@@ -72,7 +72,7 @@ export const YourTurnModal: React.FC<YourTurnModalProps> = ({
         {/* Turn Title & Badges */}
         <div className="flex flex-col items-center gap-1.5">
           <div className="flex items-center gap-2">
-            <h2 className="text-2xl sm:text-3xl font-black tracking-wide text-amber-300 font-serif drop-shadow-md">
+            <h2 className="text-2xl sm:text-3xl font-black tracking-wide text-amber-300 font-sans drop-shadow-md">
               Your Turn!
             </h2>
             <span className="text-[10px] sm:text-xs font-black uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-sm">

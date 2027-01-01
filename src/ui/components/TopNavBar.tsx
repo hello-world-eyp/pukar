@@ -645,34 +645,6 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
           </button>
         )}
 
-        {/* Quick Toggle Hand Visibility */}
-        {onToggleHandCollapse && (
-          <button
-            type="button"
-            data-testid="btn-top-nav-toggle-hand"
-            onClick={onToggleHandCollapse}
-            className={`h-10 sm:h-11 px-3 sm:px-3.5 rounded-xl border transition-all flex items-center gap-1.5 cursor-pointer shrink-0 font-bold text-xs sm:text-sm shadow-sm ${
-              isHandCollapsed
-                ? 'bg-amber-400 text-stone-950 border-amber-300 ring-2 ring-amber-400/50 shadow-amber-500/30'
-                : 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800'
-            }`}
-            title={isHandCollapsed ? 'Show your hand cards' : 'Hide your hand cards to view the table'}
-            aria-label={isHandCollapsed ? 'Show Cards' : 'Hide Cards'}
-          >
-            {isHandCollapsed ? (
-              <>
-                <Eye className="w-4 h-4 text-stone-950 shrink-0" />
-                <span className="hidden sm:inline">Show Cards</span>
-              </>
-            ) : (
-              <>
-                <EyeOff className="w-4 h-4 text-slate-300 shrink-0" />
-                <span className="hidden sm:inline">Hide Cards</span>
-              </>
-            )}
-          </button>
-        )}
-
         {/* Menu Button if provided */}
         {onExitToMenu && (
           <button
@@ -818,7 +790,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
                       )}
                       <span>Voice Chat</span>
                     </div>
-                    <span className="text-xs font-mono font-bold">
+                    <span className="text-xs font-bold">
                       {!voiceChat.isVoiceActive
                         ? 'Join Voice'
                         : voiceChat.isMuted
@@ -841,7 +813,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
                       {isMuted ? <VolumeX className="w-4 h-4 text-red-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
                       <span>Game Sound</span>
                     </div>
-                    <span className="text-xs font-mono">{isMuted ? 'Muted' : 'Enabled'}</span>
+                    <span className="text-xs font-semibold">{isMuted ? 'Muted' : 'Enabled'}</span>
                   </button>
                 )}
 
@@ -859,7 +831,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
                       {isHandCollapsed ? <Eye className="w-4 h-4 text-amber-400" /> : <EyeOff className="w-4 h-4 text-stone-400" />}
                       <span>Hand Cards</span>
                     </div>
-                    <span className="text-xs font-mono">{isHandCollapsed ? 'Hidden (Tap to show)' : 'Visible'}</span>
+                    <span className="text-xs font-semibold">{isHandCollapsed ? 'Hidden (Tap to show)' : 'Visible'}</span>
                   </button>
                 )}
 

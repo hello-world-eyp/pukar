@@ -124,7 +124,7 @@ export const SequenceZoomModal: React.FC<SequenceZoomModalProps> = ({
                     : description}
                 </span>
                 <span>•</span>
-                <span className="text-emerald-400 font-mono font-bold">{`${points} pts`}</span>
+                <span className="text-emerald-400 pukar-num font-bold">{`${points} pts`}</span>
               </p>
             </div>
           </div>

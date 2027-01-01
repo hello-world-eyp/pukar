@@ -186,8 +186,8 @@ export const RoundSummaryModal: React.FC<RoundSummaryModalProps> = ({
               <span className="font-bold text-slate-200">
                 {`Cards held by players when Round ${round} concluded`}
               </span>
-              <span className="text-slate-400 italic">
-                Revealed for all players at round end
+              <span className="text-emerald-300 font-semibold">
+                No penalty in Pukar · card values shown for reference only
               </span>
             </div>
 
@@ -232,7 +232,7 @@ export const RoundSummaryModal: React.FC<RoundSummaryModalProps> = ({
                               <span className="font-extrabold text-slate-100 text-sm">
                                 {player.name}
                               </span>
-                              <span className="text-[10px] font-bold text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
+                              <span className="text-xs font-bold text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
                                 {`Seat ${players.indexOf(player) + 1}`}
                               </span>
                             </div>
@@ -240,15 +240,18 @@ export const RoundSummaryModal: React.FC<RoundSummaryModalProps> = ({
                             <div className="flex items-center gap-2">
                               {hand.length === 0 ? (
                                 <span className="text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-600/40 px-2.5 py-0.5 rounded-full">
-                                  ✨ Hand Cleared (0 cards)
+                                  Hand Cleared (0 cards)
                                 </span>
                               ) : (
                                 <>
-                                  <span className="text-xs font-bold text-slate-300 bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-700">
+                                  <span className="text-xs font-bold text-slate-300 bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-700 tabular-nums">
                                     {`${hand.length} card${hand.length === 1 ? '' : 's'}`}
                                   </span>
-                                  <span className="text-xs font-mono font-bold text-amber-300 bg-amber-950/40 px-2 py-0.5 rounded-full border border-amber-600/30">
-                                    {`${deadwoodPts} pts`}
+                                  <span
+                                    title="Card face value only — no point deduction in Pukar"
+                                    className="text-xs tabular-nums font-bold text-amber-300 bg-amber-950/40 px-2.5 py-0.5 rounded-full border border-amber-600/30"
+                                  >
+                                    {`${deadwoodPts} pts (no penalty)`}
                                   </span>
                                 </>
                               )}
@@ -317,7 +320,7 @@ export const RoundSummaryModal: React.FC<RoundSummaryModalProps> = ({
                               <span className="font-extrabold text-slate-100 text-sm">
                                 {player.name}
                               </span>
-                              <span className="text-[10px] font-bold text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
+                              <span className="text-xs font-bold text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
                                 {`Seat ${players.indexOf(player) + 1}`}
                               </span>
                             </div>
@@ -325,15 +328,18 @@ export const RoundSummaryModal: React.FC<RoundSummaryModalProps> = ({
                             <div className="flex items-center gap-2">
                               {hand.length === 0 ? (
                                 <span className="text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-600/40 px-2.5 py-0.5 rounded-full">
-                                  ✨ Hand Cleared (0 cards)
+                                  Hand Cleared (0 cards)
                                 </span>
                               ) : (
                                 <>
-                                  <span className="text-xs font-bold text-slate-300 bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-700">
+                                  <span className="text-xs font-bold text-slate-300 bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-700 tabular-nums">
                                     {`${hand.length} card${hand.length === 1 ? '' : 's'}`}
                                   </span>
-                                  <span className="text-xs font-mono font-bold text-amber-300 bg-amber-950/40 px-2 py-0.5 rounded-full border border-amber-600/30">
-                                    {`${deadwoodPts} pts`}
+                                  <span
+                                    title="Card face value only — no point deduction in Pukar"
+                                    className="text-xs tabular-nums font-bold text-amber-300 bg-amber-950/40 px-2.5 py-0.5 rounded-full border border-amber-600/30"
+                                  >
+                                    {`${deadwoodPts} pts (no penalty)`}
                                   </span>
                                 </>
                               )}
@@ -413,7 +419,7 @@ export const RoundSummaryModal: React.FC<RoundSummaryModalProps> = ({
                         <CheckCircle2 className="w-3 h-3 text-blue-400 shrink-0" />
                         <span className="truncate">{item.evaluation.description}</span>
                       </span>
-                      <span className="font-mono font-bold text-blue-300">{`+${item.evaluation.points}`}</span>
+                      <span className="tabular-nums font-bold text-blue-300">{`+${item.evaluation.points}`}</span>
                     </div>
                   ))
                 )}
@@ -424,7 +430,7 @@ export const RoundSummaryModal: React.FC<RoundSummaryModalProps> = ({
                     <Trophy className="w-3 h-3 text-amber-400 shrink-0" />
                     <span>{`Claimed Pukars (${pukarsA} × 50)`}</span>
                   </span>
-                  <span className="font-mono font-bold text-amber-400">{`+${pukarPointsA}`}</span>
+                  <span className="tabular-nums font-bold text-amber-400">{`+${pukarPointsA}`}</span>
                 </div>
               </div>
 
@@ -432,11 +438,11 @@ export const RoundSummaryModal: React.FC<RoundSummaryModalProps> = ({
               <div className="mt-auto pt-3 border-t border-slate-700 flex flex-col gap-1">
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-300">
                   <span>{`Round ${round} Points:`}</span>
-                  <span className="font-mono font-black text-sm text-slate-100">{`+${roundScores.A}`}</span>
+                  <span className="tabular-nums font-black text-sm text-slate-100">{`+${roundScores.A}`}</span>
                 </div>
                 <div className="flex items-center justify-between text-xs font-extrabold text-blue-300">
                   <span>Total Cumulative Score:</span>
-                  <span className="font-mono font-black text-base text-blue-200">{`${totalScores.A} pts`}</span>
+                  <span className="tabular-nums font-black text-base text-blue-200">{`${totalScores.A} pts`}</span>
                 </div>
               </div>
             </div>
@@ -478,7 +484,7 @@ export const RoundSummaryModal: React.FC<RoundSummaryModalProps> = ({
                         <CheckCircle2 className="w-3 h-3 text-amber-400 shrink-0" />
                         <span className="truncate">{item.evaluation.description}</span>
                       </span>
-                      <span className="font-mono font-bold text-amber-300">{`+${item.evaluation.points}`}</span>
+                      <span className="tabular-nums font-bold text-amber-300">{`+${item.evaluation.points}`}</span>
                     </div>
                   ))
                 )}
@@ -489,7 +495,7 @@ export const RoundSummaryModal: React.FC<RoundSummaryModalProps> = ({
                     <Trophy className="w-3 h-3 text-amber-400 shrink-0" />
                     <span>{`Claimed Pukars (${pukarsB} × 50)`}</span>
                   </span>
-                  <span className="font-mono font-bold text-amber-400">{`+${pukarPointsB}`}</span>
+                  <span className="tabular-nums font-bold text-amber-400">{`+${pukarPointsB}`}</span>
                 </div>
               </div>
 
@@ -497,11 +503,11 @@ export const RoundSummaryModal: React.FC<RoundSummaryModalProps> = ({
               <div className="mt-auto pt-3 border-t border-slate-700 flex flex-col gap-1">
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-300">
                   <span>{`Round ${round} Points:`}</span>
-                  <span className="font-mono font-black text-sm text-slate-100">{`+${roundScores.B}`}</span>
+                  <span className="tabular-nums font-black text-sm text-slate-100">{`+${roundScores.B}`}</span>
                 </div>
                 <div className="flex items-center justify-between text-xs font-extrabold text-amber-300">
                   <span>Total Cumulative Score:</span>
-                  <span className="font-mono font-black text-base text-amber-200">{`${totalScores.B} pts`}</span>
+                  <span className="tabular-nums font-black text-base text-amber-200">{`${totalScores.B} pts`}</span>
                 </div>
               </div>
             </div>

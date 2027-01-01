@@ -227,16 +227,16 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
       {/* =====================================================================
           1. HEADER CONTROLS BAR
       ====================================================================== */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 p-4 sm:p-5 rounded-2xl shadow-xl backdrop-blur-md">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pukar-panel p-4 sm:p-5 backdrop-blur-md">
         <div className="flex items-center gap-3 sm:gap-4">
           <button
             type="button"
             data-testid="btn-back-to-table"
             onClick={onBackToTable}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm border border-slate-700 transition-all cursor-pointer shadow-sm hover:scale-105 active:scale-95"
+            className="pukar-btn-secondary hover:scale-105 active:scale-95"
             title="Return to Table"
           >
-            <ArrowLeft className="w-4 h-4 text-lime-400" />
+            <ArrowLeft className="w-4 h-4 text-amber-400" />
             <span>Back to Table</span>
           </button>
 
@@ -246,7 +246,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
               <h1 className="text-lg sm:text-2xl font-black tracking-tight text-white">
                 Scoreboard & Breakdown
               </h1>
-              <span className="text-xs font-black uppercase px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-amber-300">
+              <span className="text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-amber-300 tabular-nums">
                 {`Round ${round}`}
               </span>
               {roundStatus === 'ROUND_OVER' ? (
@@ -275,7 +275,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
             type="button"
             data-testid="btn-open-rules-from-scoreboard"
             onClick={onOpenRules}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs sm:text-sm font-bold transition-all cursor-pointer"
+            className="pukar-btn-secondary"
           >
             <HelpCircle className="w-4 h-4 text-amber-400" />
             <span>Scoring Rules Guide</span>
@@ -362,7 +362,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
 
             {/* Total Points */}
             <div className="text-right">
-              <div className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+              <div className="text-3xl sm:text-4xl font-black text-white tracking-tight tabular-nums">
                 {totalScores.A}
               </div>
               <div className="text-xs font-bold text-blue-300 uppercase tracking-wider">
@@ -375,20 +375,20 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
           <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
             <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
               <div className="text-xs text-slate-400 font-semibold">Current Round</div>
-              <div className="text-base sm:text-lg font-black text-blue-300">
+              <div className="text-base sm:text-lg font-black text-blue-300 tabular-nums">
                 +{roundScores.A}
               </div>
             </div>
             <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
               <div className="text-xs text-slate-400 font-semibold">Pukars Claimed</div>
-              <div className="text-base sm:text-lg font-black text-amber-300 flex items-center justify-center gap-1">
+              <div className="text-base sm:text-lg font-black text-amber-300 flex items-center justify-center gap-1 tabular-nums">
                 <Trophy className="w-3.5 h-3.5 text-amber-400" />
                 {pukarsClaimed.A} ({pukarPointsA} pts)
               </div>
             </div>
             <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
               <div className="text-xs text-slate-400 font-semibold">Sequences</div>
-              <div className="text-base sm:text-lg font-black text-slate-100 flex items-center justify-center gap-1">
+              <div className="text-base sm:text-lg font-black text-slate-100 flex items-center justify-center gap-1 tabular-nums">
                 <Layers className="w-3.5 h-3.5 text-blue-400" />
                 {listA.length} ({meldPointsA} pts)
               </div>
@@ -429,7 +429,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
 
             {/* Total Points */}
             <div className="text-right">
-              <div className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+              <div className="text-3xl sm:text-4xl font-black text-white tracking-tight tabular-nums">
                 {totalScores.B}
               </div>
               <div className="text-xs font-bold text-amber-300 uppercase tracking-wider">
@@ -442,20 +442,20 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
           <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
             <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
               <div className="text-xs text-slate-400 font-semibold">Current Round</div>
-              <div className="text-base sm:text-lg font-black text-amber-300">
+              <div className="text-base sm:text-lg font-black text-amber-300 tabular-nums">
                 +{roundScores.B}
               </div>
             </div>
             <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
               <div className="text-xs text-slate-400 font-semibold">Pukars Claimed</div>
-              <div className="text-base sm:text-lg font-black text-amber-300 flex items-center justify-center gap-1">
+              <div className="text-base sm:text-lg font-black text-amber-300 flex items-center justify-center gap-1 tabular-nums">
                 <Trophy className="w-3.5 h-3.5 text-amber-400" />
                 {pukarsClaimed.B} ({pukarPointsB} pts)
               </div>
             </div>
             <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
               <div className="text-xs text-slate-400 font-semibold">Sequences</div>
-              <div className="text-base sm:text-lg font-black text-slate-100 flex items-center justify-center gap-1">
+              <div className="text-base sm:text-lg font-black text-slate-100 flex items-center justify-center gap-1 tabular-nums">
                 <Layers className="w-3.5 h-3.5 text-amber-400" />
                 {listB.length} ({meldPointsB} pts)
               </div>
@@ -480,17 +480,17 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
           </span>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 shadow-xl overflow-hidden">
+        <div className="pukar-table-wrap">
           <div className="overflow-x-auto scrollbar-thin">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse">
+            <table className="pukar-table">
               <thead>
-                <tr className="bg-slate-950/80 text-slate-400 uppercase text-[11px] font-black tracking-wider border-b border-slate-800">
-                  <th className="py-3 px-4">Round</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 text-blue-300">Team A Score</th>
-                  <th className="py-3 px-4 text-amber-300">Team B Score</th>
-                  <th className="py-3 px-4">Round Result</th>
-                  <th className="py-3 px-4 text-right">Cumulative Standings</th>
+                <tr className="pukar-table-head">
+                  <th className="pukar-table-cell">Round</th>
+                  <th className="pukar-table-cell">Status</th>
+                  <th className="pukar-table-cell text-blue-300">Team A Score</th>
+                  <th className="pukar-table-cell text-amber-300">Team B Score</th>
+                  <th className="pukar-table-cell">Round Result</th>
+                  <th className="pukar-table-cell text-right">Cumulative Standings</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/60">
@@ -505,11 +505,11 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
                     }`}
                   >
                     {/* Round Label */}
-                    <td className="py-3 px-4 font-black text-white whitespace-nowrap">
+                    <td className="py-3 px-4 font-black text-white whitespace-nowrap tabular-nums">
                       <div className="flex items-center gap-1.5">
                         <span>{`Round ${r.round}`}</span>
                         {r.isCurrent && (
-                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 text-amber-300">
+                          <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 text-amber-300">
                             Current
                           </span>
                         )}
@@ -519,17 +519,17 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
                     {/* Status Badge */}
                     <td className="py-3 px-4 whitespace-nowrap">
                       {r.status === 'COMPLETED' ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-950/80 border border-emerald-700/60 text-emerald-300">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-950/80 border border-emerald-700/60 text-emerald-300">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                           <span>Completed</span>
                         </span>
                       ) : r.status === 'FINAL_TURN' ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-950/80 border border-amber-700/60 text-amber-300 animate-pulse">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-950/80 border border-amber-700/60 text-amber-300">
                           <span>Final Turn</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-950/80 border border-sky-700/60 text-sky-300">
-                          <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-950/80 border border-sky-700/60 text-sky-300">
+                          <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
                           <span>In Progress</span>
                         </span>
                       )}
@@ -538,12 +538,12 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
                     {/* Team A Score */}
                     <td className="py-3 px-4 whitespace-nowrap">
                       <div className="flex flex-col">
-                        <span className="font-mono font-bold text-blue-300 text-sm sm:text-base">
+                        <span className="tabular-nums font-bold text-blue-300 text-sm sm:text-base">
                           {`+${r.scoreA} pts`}
                         </span>
                         {(r.pukarsA !== undefined || r.meldsA !== undefined) && (
-                          <span className="text-[11px] text-slate-400">
-                            {`${r.pukarsA ?? 0} Pukar • ${r.meldsA ?? 0} Melds`}
+                          <span className="text-xs text-slate-400 tabular-nums">
+                            {`${r.pukarsA ?? 0} Pukar • ${r.meldsA ?? 0} ${r.meldsA === 1 ? 'Sequence' : 'Sequences'}`}
                           </span>
                         )}
                       </div>
@@ -552,12 +552,12 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
                     {/* Team B Score */}
                     <td className="py-3 px-4 whitespace-nowrap">
                       <div className="flex flex-col">
-                        <span className="font-mono font-bold text-amber-300 text-sm sm:text-base">
+                        <span className="tabular-nums font-bold text-amber-300 text-sm sm:text-base">
                           {`+${r.scoreB} pts`}
                         </span>
                         {(r.pukarsB !== undefined || r.meldsB !== undefined) && (
-                          <span className="text-[11px] text-slate-400">
-                            {`${r.pukarsB ?? 0} Pukar • ${r.meldsB ?? 0} Melds`}
+                          <span className="text-xs text-slate-400 tabular-nums">
+                            {`${r.pukarsB ?? 0} Pukar • ${r.meldsB ?? 0} ${r.meldsB === 1 ? 'Sequence' : 'Sequences'}`}
                           </span>
                         )}
                       </div>
@@ -592,12 +592,12 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
 
                     {/* Cumulative Standings */}
                     <td className="py-3 px-4 text-right whitespace-nowrap">
-                      <div className="font-mono font-bold text-slate-200 text-xs sm:text-sm">
+                      <div className="tabular-nums font-bold text-slate-200 text-xs sm:text-sm">
                         <span className="text-blue-300">{r.cumA}</span>
                         <span className="text-slate-500 mx-1.5">vs</span>
                         <span className="text-amber-300">{r.cumB}</span>
                       </div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-xs text-slate-400 tabular-nums">
                         {r.cumA === r.cumB
                           ? 'Tied Match'
                           : r.cumA > r.cumB
@@ -613,10 +613,10 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
                   <td className="py-3 px-4 uppercase text-xs tracking-wider" colSpan={2}>
                     Match Total
                   </td>
-                  <td className="py-3 px-4 font-mono text-base text-blue-300">
+                  <td className="py-3 px-4 tabular-nums text-base text-blue-300">
                     {totalScores.A} pts
                   </td>
-                  <td className="py-3 px-4 font-mono text-base text-amber-300">
+                  <td className="py-3 px-4 tabular-nums text-base text-amber-300">
                     {totalScores.B} pts
                   </td>
                   <td className="py-3 px-4">
@@ -634,7 +634,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
                       <span className="text-xs text-slate-400">Tied Match</span>
                     )}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono text-xs sm:text-sm">
+                  <td className="py-3 px-4 text-right tabular-nums text-xs sm:text-sm">
                     {Math.abs(totalScores.A - totalScores.B) === 0
                       ? 'Level'
                       : `Diff: ${Math.abs(totalScores.A - totalScores.B)} pts`}
@@ -672,13 +672,13 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
               <span className="font-extrabold text-blue-300 text-sm sm:text-base">
                 Team A Sequences & Pukars
               </span>
-              <span className="text-xs font-black px-2 py-0.5 rounded bg-blue-900/60 text-blue-300 border border-blue-700/50">
+              <span className="text-xs font-black px-2 py-0.5 rounded bg-blue-900/60 text-blue-300 border border-blue-700/50 tabular-nums">
                 +{roundScores.A} pts
               </span>
             </div>
 
             <div className="flex flex-col gap-2 text-xs sm:text-sm">
-              <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                 Sequences ({listA.length}):
               </div>
               {meldDetailsA.length === 0 ? (
@@ -693,7 +693,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
                       <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                       <span className="truncate">{item.evaluation.description}</span>
                     </span>
-                    <span className="font-mono font-bold text-blue-300 shrink-0">
+                    <span className="tabular-nums font-bold text-blue-300 shrink-0">
                       +{item.evaluation.points} pts
                     </span>
                   </div>
@@ -706,7 +706,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
                   <Trophy className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>Pukar Bonuses ({pukarsClaimed.A} × 50 pts)</span>
                 </span>
-                <span className="font-mono font-bold text-amber-400 shrink-0">
+                <span className="tabular-nums font-bold text-amber-400 shrink-0">
                   +{pukarPointsA} pts
                 </span>
               </div>
@@ -722,13 +722,13 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
               <span className="font-extrabold text-amber-300 text-sm sm:text-base">
                 Team B Sequences & Pukars
               </span>
-              <span className="text-xs font-black px-2 py-0.5 rounded bg-amber-900/60 text-amber-300 border border-amber-700/50">
+              <span className="text-xs font-black px-2 py-0.5 rounded bg-amber-900/60 text-amber-300 border border-amber-700/50 tabular-nums">
                 +{roundScores.B} pts
               </span>
             </div>
 
             <div className="flex flex-col gap-2 text-xs sm:text-sm">
-              <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                 Sequences ({listB.length}):
               </div>
               {meldDetailsB.length === 0 ? (
@@ -743,7 +743,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
                       <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                       <span className="truncate">{item.evaluation.description}</span>
                     </span>
-                    <span className="font-mono font-bold text-amber-300 shrink-0">
+                    <span className="tabular-nums font-bold text-amber-300 shrink-0">
                       +{item.evaluation.points} pts
                     </span>
                   </div>
@@ -756,7 +756,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
                   <Trophy className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>Pukar Bonuses ({pukarsClaimed.B} × 50 pts)</span>
                 </span>
-                <span className="font-mono font-bold text-amber-400 shrink-0">
+                <span className="tabular-nums font-bold text-amber-400 shrink-0">
                   +{pukarPointsB} pts
                 </span>
               </div>
@@ -780,49 +780,49 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({
           <div className="p-3 rounded-xl bg-slate-900 border border-yellow-500/30 flex items-center justify-between">
             <div>
               <div className="font-bold text-yellow-300">Complete Sequence</div>
-              <div className="text-slate-400 text-[11px]">Same suit (2 to A), 0 wildcards/jokers</div>
+              <div className="text-slate-400 text-xs">Same suit (2 to A), 0 wildcards/jokers</div>
             </div>
-            <span className="font-black text-sm text-yellow-400 font-mono">500 pts</span>
+            <span className="font-black text-sm text-yellow-400 tabular-nums">500 pts</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-900 border border-emerald-500/30 flex items-center justify-between">
             <div>
               <div className="font-bold text-emerald-300">Pure Sequence / Set</div>
-              <div className="text-slate-400 text-[11px]">7+ cards, 0 wildcards/2s</div>
+              <div className="text-slate-400 text-xs">7+ cards, 0 wildcards/2s</div>
             </div>
-            <span className="font-black text-sm text-emerald-400 font-mono">200 pts</span>
+            <span className="font-black text-sm text-emerald-400 tabular-nums">200 pts</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-900 border border-blue-500/30 flex items-center justify-between">
             <div>
               <div className="font-bold text-blue-300">Impure Sequence / Set</div>
-              <div className="text-slate-400 text-[11px]">7+ cards, 1 wildcard used</div>
+              <div className="text-slate-400 text-xs">7+ cards, 1 wildcard used</div>
             </div>
-            <span className="font-black text-sm text-blue-400 font-mono">100 pts</span>
+            <span className="font-black text-sm text-blue-400 tabular-nums">100 pts</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-900 border border-amber-500/30 flex items-center justify-between">
             <div>
               <div className="font-bold text-amber-300">Claiming a Pukar Deck</div>
-              <div className="text-slate-400 text-[11px]">Hand emptied while Pukar exists</div>
+              <div className="text-slate-400 text-xs">Hand emptied while Pukar exists</div>
             </div>
-            <span className="font-black text-sm text-amber-400 font-mono">50 pts</span>
+            <span className="font-black text-sm text-amber-400 tabular-nums">50 pts</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-between">
             <div>
               <div className="font-bold text-slate-300">Incomplete Sequences</div>
-              <div className="text-slate-400 text-[11px]">Fewer than 7 cards</div>
+              <div className="text-slate-400 text-xs">Fewer than 7 cards</div>
             </div>
-            <span className="font-black text-sm text-slate-400 font-mono">0 pts</span>
+            <span className="font-black text-sm text-slate-400 tabular-nums">0 pts</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-between">
             <div>
               <div className="font-bold text-slate-300">Unmelded Hand Cards</div>
-              <div className="text-slate-400 text-[11px]">No point deduction in Pukar</div>
+              <div className="text-slate-400 text-xs">No point deduction in Pukar</div>
             </div>
-            <span className="font-black text-sm text-emerald-400 font-mono">0 penalty</span>
+            <span className="font-black text-sm text-emerald-400 tabular-nums">0 penalty</span>
           </div>
         </div>
       </div>

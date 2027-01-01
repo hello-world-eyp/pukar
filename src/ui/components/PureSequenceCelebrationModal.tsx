@@ -206,7 +206,7 @@ export const PureSequenceCelebrationModal: React.FC<PureSequenceCelebrationModal
             {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
           </button>
 
-          <span className="text-xs font-mono font-bold text-amber-400 min-w-[38px]">
+          <span className="text-xs pukar-num font-bold text-amber-400 min-w-[38px]">
             {currentTime.toFixed(1)}s
           </span>
 
@@ -227,7 +227,7 @@ export const PureSequenceCelebrationModal: React.FC<PureSequenceCelebrationModal
             />
           </div>
 
-          <span className="text-xs font-mono font-bold text-slate-400">
+          <span className="text-xs pukar-num font-bold text-slate-400">
             {duration.toFixed(1)}s
           </span>
         </div>

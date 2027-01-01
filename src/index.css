@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -14,6 +12,11 @@
     touch-action: manipulation;
   }
 
+  :focus-visible {
+    outline: 2px solid #fbbf24;
+    outline-offset: 2px;
+  }
+
   @media (max-width: 767px) {
     input[type="text"],
     input[type="number"],
@@ -23,6 +26,93 @@
     textarea {
       font-size: 16px !important;
     }
+  }
+}
+
+/* ============================================================================
+   PUKAR DESIGN SYSTEM — Reusable Bootstrap-style component classes
+   Keep UI surfaces, buttons, tables, badges, inputs, and numerals consistent.
+   ============================================================================ */
+@layer components {
+  /* Numeric alignment utility (Outfit tabular numerals instead of font-mono) */
+  .pukar-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Buttons */
+  .pukar-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition-[color,background-color,border-color,transform] duration-150 cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .pukar-btn-sm {
+    @apply px-3 py-1.5 text-xs rounded-lg;
+  }
+  .pukar-btn-primary {
+    @apply pukar-btn bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-500/70 shadow-sm;
+  }
+  .pukar-btn-secondary {
+    @apply pukar-btn bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 shadow-sm;
+  }
+  .pukar-btn-amber {
+    @apply pukar-btn bg-amber-500 hover:bg-amber-400 text-slate-950 border border-amber-400 shadow-sm;
+  }
+  .pukar-btn-danger {
+    @apply pukar-btn bg-rose-600 hover:bg-rose-500 text-white border border-rose-500/70 shadow-sm;
+  }
+  .pukar-btn-icon {
+    @apply inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer shrink-0 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Panels / Cards */
+  .pukar-panel {
+    @apply rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl;
+  }
+  .pukar-panel-inner {
+    @apply rounded-xl bg-slate-950/70 border border-slate-800;
+  }
+  .pukar-panel-team-a {
+    @apply rounded-2xl bg-slate-900/85 border border-blue-500/35 shadow-xl;
+  }
+  .pukar-panel-team-b {
+    @apply rounded-2xl bg-slate-900/85 border border-amber-500/35 shadow-xl;
+  }
+
+  /* Tables */
+  .pukar-table-wrap {
+    @apply rounded-2xl border border-slate-800 bg-slate-900/90 shadow-xl overflow-hidden;
+  }
+  .pukar-table {
+    @apply w-full text-left text-xs sm:text-sm border-collapse;
+  }
+  .pukar-table-head {
+    @apply bg-slate-950/80 text-slate-400 uppercase text-xs font-black tracking-wider border-b border-slate-800;
+  }
+  .pukar-table-cell {
+    @apply py-3 px-4 whitespace-nowrap;
+  }
+
+  /* Badges / Pills */
+  .pukar-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold whitespace-nowrap border;
+  }
+  .pukar-badge-team-a {
+    @apply pukar-badge bg-blue-950/70 text-blue-300 border-blue-500/40;
+  }
+  .pukar-badge-team-b {
+    @apply pukar-badge bg-amber-950/70 text-amber-300 border-amber-500/40;
+  }
+  .pukar-badge-ok {
+    @apply pukar-badge bg-emerald-950/80 text-emerald-300 border-emerald-700/60;
+  }
+  .pukar-badge-amber {
+    @apply pukar-badge bg-amber-950/80 text-amber-300 border-amber-600/50;
+  }
+  .pukar-badge-danger {
+    @apply pukar-badge bg-rose-950/80 text-rose-300 border-rose-700/60;
+  }
+
+  /* Form Controls */
+  .pukar-input {
+    @apply w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition-colors focus:border-amber-400 focus:ring-2 focus:ring-amber-400/30;
   }
 }
 

@@ -870,6 +870,19 @@ export function startServer(
                   isHardMuted: isLocked,
                   isSpeaking: effectiveMuted ? false : Boolean(msg.isSpeaking),
                 }));
+
+                // Send other room members' active voice states back to the sender
+                room.voiceStates.forEach((state, otherPlayerId) => {
+                  if (otherPlayerId !== session.playerId) {
+                    safeSend(ws, {
+                      type: 'VOICE_STATE_CHANGED',
+                      playerId: otherPlayerId,
+                      isMuted: state.isMuted,
+                      isHardMuted: state.isHardMuted,
+                      isSpeaking: state.isSpeaking,
+                    });
+                  }
+                });
                 break;
               }
 
